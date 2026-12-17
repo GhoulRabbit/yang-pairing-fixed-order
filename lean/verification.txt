@@ -1,0 +1,43 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Yang/Pair.lean  SHA-256 03de9458cfc3b2a7333c9c88d25ec8ae78d20830de52ba7290c91d5ec21d9ee6
+Yang/Counts.lean  SHA-256 f89131a441f784915624aebd40e63f907cfa9e657b38fda3ed3d5652db00ba38
+Yang/Gram.lean  SHA-256 80457e8f234ff67abb1feb151f367e77bf39a4f7a96cd1e89e0427d0696a14b0
+Yang/Transfer.lean  SHA-256 de92da3d21130e54b8f76f69443476b1ee10f599b7bababbaa1fa2aa17b1db25
+Yang/Exchange.lean  SHA-256 11afabad3ff647214ee2a538bf6cf61612232ba9d7f182d01942d49344ddea57
+Yang/Gaps.lean  SHA-256 c58af9ca55cac6e94f6badf192eaec96cad5e879eb6a590ba20e33ddc9486eb1
+Yang.lean  SHA-256 c6e6c55467030ee8b33bfbbbbeaa8451a97d883fa273621c63081cb575af0224
+
+Yang.exact_identity  [Classical.choice, Quot.sound, propext]
+Yang.site_bound  [Classical.choice, Quot.sound, propext]
+Yang.conditional_balance  [Classical.choice, Quot.sound, propext]
+Yang.fac_pos  [Classical.choice, Quot.sound, propext]
+Yang.fac_step  [Classical.choice, Quot.sound, propext]
+Yang.value_pos  [Classical.choice, Quot.sound, propext]
+Yang.ratio_source  [Classical.choice, Quot.sound, propext]
+Yang.ratio_order  [Classical.choice, Quot.sound, propext]
+Yang.site_count  [Classical.choice, Quot.sound, propext]
+Yang.decrement  [Classical.choice, Quot.sound, propext]
+Yang.geometric_gain  [Classical.choice, Quot.sound, propext]
+Yang.trace_expand  [Classical.choice, Quot.sound, propext]
+Yang.norm_square_trace  [Classical.choice, Quot.sound, propext]
+Yang.trace_estimate  [Classical.choice, Quot.sound, propext]
+Yang.gram_identity  [Classical.choice, Quot.sound, propext]
+Yang.hs2_swap  [Classical.choice, Quot.sound, propext]
+Yang.cross_gram  [Classical.choice, Quot.sound, propext]
+Yang.transition_bound  [Classical.choice, Quot.sound, propext]
+Yang.loss_split  [Classical.choice, Quot.sound, propext]
+Yang.transfer  [Classical.choice, Quot.sound, propext]
+Yang.locate  [Classical.choice, Quot.sound, propext]
+Yang.absorption  [Classical.choice, Quot.sound, propext]
+Yang.occupation  [Classical.choice, Quot.sound, propext]
+Yang.exchange  [Classical.choice, Quot.sound, propext]
+Yang.quantified  [Classical.choice, Quot.sound, propext]
+Yang.even_gap  [Classical.choice, Quot.sound, propext]
+Yang.odd_gap  [Classical.choice, Quot.sound, propext]
+Yang.zero_errors  [Classical.choice, Quot.sound, propext]
+
+6 proof modules, one aggregate import, 28 theorems.
+Exit status 0.

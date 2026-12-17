@@ -1,0 +1,7 @@
+Normal-order and Hodge tests: 212
+All monomial transitions in dimensions 1 through 8: 87380
+Double closures and singleton exchanges among these: 672 660
+Equality states with all eight parity choices: 960
+Two-body entries in the support calculation: 32718
+Polynomial coefficients and projection bounds, random forms: 360
+All finite checks passed.

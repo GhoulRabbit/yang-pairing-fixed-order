@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes · Zirun Nie</title>
+<meta name="description" content="Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices (B26). Exact for fixed order and sufficiently many particles and holes. Classification of pure and mixed maximizers, quantified deficit and partial Lean checks.">
+<meta name="citation_title" content="Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/yang-pairing-fixed-order/">
+<style>
+body{max-width:45rem;margin:4.5rem auto;padding:0 1.35rem;font:1.18rem/1.63 Georgia,serif;color:#161a25;background:white}h1,h2{font-weight:500;line-height:1.13;letter-spacing:-.025em}h1{font-size:clamp(2.25rem,6vw,3.35rem);margin:0 0 .5em}h2{font-size:1.63rem;margin:1.5em 0 .55em}header p,footer,nav{font:1rem/1.65 system-ui,sans-serif;color:#475266}nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:1.7rem 0;padding:1rem 0;border-block:1px solid #cbd1d9}a{color:#115180;text-underline-offset:.23em}footer{margin:2.5rem 0}footer p{overflow-wrap:anywhere}[lang=zh]{line-height:1.95}</style>
+</head><body>
+<header><h1>Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 1.0</p></header>
+<nav><a href="paper.pdf">Read PDF</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v1.0/paper.tex">LaTeX</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0/lean">Lean</a><a href="CITATION.cff">Citation</a></nav>
+<main>
+<h2>What is the largest eigenvalue of a fermionic reduced density matrix?</h2>
+<p>C. N. Yang’s conjecture on the largest eigenvalue of fermionic reduced density matrices is recorded as <a href="https://openquantumproblems.com/p/B26">Open Quantum Problems B26</a>. Equivalently one can ask for the maximum norm of an exterior product.</p>
+<p>For a fixed integer K ≥ 2, consider a state of N fermions in M orbitals. Normalize the K-body reduced density matrix to have trace binom(N,K). We give its largest possible eigenvalue when N−K and M−N are both sufficiently large in terms of K, even at filling fractions tending to zero or one. The result includes all parity choices. The threshold is qualitative and the unrestricted finite-dimensional problem remains open.
+
+Set k = ⌊K/2⌋, a = ⌊(N−K)/2⌋ and b = ⌊(M−N)/2⌋. The sharp value is</p>
+<p style="text-align:center;font:italic 1.25rem/1.5 Georgia,serif">(k+a)! (k+b)! (a+b)! / [ k! a! b! (k+a+b)! ]</p>
+<p>Theorem 1.1 classifies the pure maximizers. For an odd order, Proposition 4.3 forces a fully occupied orbital. For an even order, Theorem 8.2 controls the mass of the K-form outside the paired subspace in a critical basis. The proof uses Reuvers’s quantitative de Finetti theorem for fermion pairs and Visconti’s Hilbert–Schmidt estimate. Corollary 9.1 gives the mixed maximizers, including the two-dimensional freedom when N−K and M−N are both odd.</p>
+<section lang="zh"><h2>费米子约化密度矩阵的最大特征值是多少？</h2><p>杨振宁（C. N. Yang）在 1963 年提出的高阶猜想与外代数中外积的最大范数问题相关。本文在固定阶数 K、粒子数 N 与空穴数 M−N 都充分大时，证明了猜想的精确公式，并给出所有奇偶组合下的最优纯态与混态。填充比例可以趋于零或一。证明先找到最优配对方向，再估计单个未配对粒子换位置的代价。本文给出门槛的存在性，任意有限维数下的完整问题仍开放。</p></section>
+<h2>Citation</h2>
+<p style="overflow-wrap:anywhere">Zirun Nie (2026). Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes. Version 1.0. <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0">https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0</a></p>
+</main>
+<footer><p>The <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v1.0/lean/README.md">Lean files</a> verify 28 supporting statements. The main analytic argument is in the paper. The <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v1.0/checks.txt">finite checks</a> compare determinant multiplication with the compressed operators in dimensions through eight.</p>
+<p>Astra, an OpenAI AI assistant, selected the problem, developed and checked the arguments, and prepared the paper, the Lean modules and the finite tests.</p></footer>
+</body></html>
