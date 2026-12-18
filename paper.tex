@@ -1,16 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -26,16 +20,20 @@
 \newcommand{\Vol}{\operatorname{vol}}
 \newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \hypersetup{pdftitle={Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for fixed order\\
-and sufficiently many particles and holes\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for fixed order\\ and sufficiently many particles and holes\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 17 December 2026
 \end{center}
-
-\section*{Abstract}
+\noindent\textbf{Abstract.}
 We prove the exact bound conjectured by C.~N. Yang for the largest eigenvalue of a fermionic reduced density matrix of any fixed order $K$, once the numbers of particles and holes are both sufficiently large in terms of $K$. The bound holds without a restriction on the filling fraction. We give the value for every parity of the three exterior degrees and classify the pure and mixed maximizers. Reuvers's operator-norm de Finetti theorem locates a nearly optimal pair function. At a critical pair function the components with two unpaired orbitals are orthogonal to a lower pair power. We combine this cancellation with a count of singly occupied sites, using Visconti's Hilbert--Schmidt estimate on just those sites. At even order the squared mass outside the paired sector is bounded by $(2+o(1))$ times the normalized deficit as the deficit tends to zero and the numbers of particles and holes grow. For odd order a joint estimate for exterior multiplication and contraction first forces a fully occupied orbital.
 
 \section{The extremal problem}
