@@ -1,4 +1,4 @@
-# What the Lean files verify
+# Formal verification for fermionic reduced density matrices
 
 Use Lean 4.19.0 and Mathlib at the commit in [lakefile.toml](lakefile.toml). In this directory run
 
