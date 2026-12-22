@@ -36,7 +36,7 @@
 \noindent\textbf{Abstract.}
 We prove the exact bound conjectured by C.~N. Yang for the largest eigenvalue of a fermionic reduced density matrix of any fixed order $K$, once the numbers of particles and holes are both sufficiently large in terms of $K$. The bound holds without a restriction on the filling fraction. We give the value for every parity of the three exterior degrees and classify the pure and mixed maximizers. Reuvers's operator-norm de Finetti theorem locates a nearly optimal pair function. At a critical pair function the components with two unpaired orbitals are orthogonal to a lower pair power. We combine this cancellation with a count of singly occupied sites, using Visconti's Hilbert--Schmidt estimate on just those sites. At even order the squared mass outside the paired sector is bounded by $(2+o(1))$ times the normalized deficit as the deficit tends to zero and the numbers of particles and holes grow. For odd order a joint estimate for exterior multiplication and contraction first forces a fully occupied orbital.
 
-\section{The extremal problem}
+\section{Largest eigenvalues of fermionic reduced density matrices}
 
 Let $H$ be a complex Hilbert space of dimension $M$ and $2\le K\le N\le M$. We normalize exterior multiplication so that the increasing products of an orthonormal basis are orthonormal. For a form $p$ write $L_p X=p\wedge X$ and $a(p)=L_p^*$. The $K$-particle density matrix of a unit $N$-particle vector $Z$ is given by
 \[
@@ -647,7 +647,7 @@ Its one-particle occupations are $1$ on $v$ if present, $k/m$ on $U$, and zero o
 The Lean files check the squared identity used in Lemma~\ref{lem:subset}, the one-step ratios and parity count, the complex cross Gram inequality of Lemma~\ref{lem:transition}, the transfer of a squared loss in Lemma~\ref{lem:lower}, the weighted exchange estimates and the final scalar inequalities. The representation of exterior multiplication, the two cited analytic estimates, and the proof of the full extremal theorem are handled in the text. A separate finite test compares the signs of the compressed operators with determinant multiplication in all dimensions through eight.
 
 \section*{Acknowledgment}
-Astra, an OpenAI AI assistant, selected the question, developed the argument and the classification, checked the mathematical sources, and wrote the manuscript and its accompanying checks.
+Astra, an AI assistant from OpenAI, selected the question, developed the argument and the classification, checked the mathematical sources, and wrote the manuscript and its accompanying checks.
 
 \begin{thebibliography}{10}
 \bibitem{CLR} E.~A. Carlen, E.~H. Lieb and R.~Reuvers,
