@@ -1,4 +1,4 @@
-  Color -1    19 sectors
+Color -1    19 sectors
   Color  0    19 sectors
   Color  2    44 sectors
   341 positive definite blocks and negative controls
@@ -12,3 +12,40 @@ PASS K=7, N=14, even M>=24
   100 coefficient identities, target degree 5
   36 positive weights
 PASS K=5, N=14, even M>=24
+
+5,11,8  sectors 106, comparisons 48, weights 14, matching 22, orbits [51, 51]
+5,13,6  sectors 102, comparisons 47, weights 14, matching 22, orbits [51, 48]
+5,15,4  sectors 89, comparisons 54, weights 14, matching 22, orbits [51, 37]
+7,9,8  sectors 111, comparisons 0, weights 10, matching 0, orbits [137]
+7,11,6  sectors 122, comparisons 0, weights 10, matching 0, orbits [143]
+7,13,4  sectors 195, comparisons 63, weights 18, matching 30, orbits [144, 59]
+9,9,6  sectors 197, comparisons 0, weights 13, matching 0, orbits [262]
+9,11,4  sectors 227, comparisons 0, weights 13, matching 0, orbits [300]
+PASS all eight identities and their order of application in 24 orbitals
+
+  Color -1    25 sectors
+  Color  0    68 sectors
+  Color  2    58 sectors
+  302 positive definite blocks and negative controls
+  128 coefficient identities, target degree 6
+  50 positive weights
+PASS K=5, N=16, even M>=26
+  Color -1    23 sectors
+  Color  0    36 sectors
+  Color  2    61 sectors
+  240 positive definite blocks and negative controls
+  137 coefficient identities, target degree 5
+  30 positive weights
+PASS K=7, N=16, even M>=24
+
+7,11,8  sectors 122, comparisons 0, weights 10, matching 0, orbits [143]
+9,9,8  sectors 161, comparisons 0, weights 13, matching 0, orbits [262]
+7,13,6  sectors 197, comparisons 62, weights 20, matching 30, orbits [144, 103]
+5,13,8  sectors 106, comparisons 48, weights 14, matching 22, orbits [51, 51]
+6,9,11  sectors 153, comparisons 40, weights 20, matching 28, orbits [105, 109]
+5,15,6  sectors 102, comparisons 51, weights 14, matching 22, orbits [51, 48]
+4,9,13  sectors 58, comparisons 34, weights 14, matching 20, orbits [38, 38]
+4,5,17  sectors 56, comparisons 40, weights 14, matching 20, orbits [33, 38]
+4,7,15  sectors 59, comparisons 38, weights 14, matching 20, orbits [37, 38]
+4,11,11  sectors 58, comparisons 36, weights 14, matching 20, orbits [38, 38]
+PASS all ten identities and their order of application in 26 orbitals

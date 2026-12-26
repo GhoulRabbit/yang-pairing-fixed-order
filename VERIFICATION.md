@@ -1,19 +1,22 @@
 # Verification of the sharp bounds
 
-The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
+The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
 
 ## Reproduction
 
-The first three commands require Python 3.11 or later and its standard library. The last also uses NumPy. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
+The first six commands require Python 3.11 or later and its standard library. The last also uses NumPy. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
 
 ~~~sh
 python -B -S verify_finite.py
+python -B -S verify_24.py
+python -B -S verify_16.py 5 7
+python -B -S verify_26.py
 python -B checks.py
 python -B certificates.py
 python -B identities.py
 ~~~
 
-Expected outputs are [finite-checks.txt](finite-checks.txt), [checks.txt](checks.txt), [certificates.txt](certificates.txt) and [identities.txt](identities.txt). Each check exits with a nonzero status on failure.
+Expected outputs are [finite-checks.txt](finite-checks.txt) for the first four programs, [checks.txt](checks.txt), [certificates.txt](certificates.txt) and [identities.txt](identities.txt). Each check exits with a nonzero status on failure.
 
 ## Polynomial certificates for fourteen particles
 
@@ -42,6 +45,68 @@ SHA-256 of the two data files
 ~~~
 
 All other cuts and the even dimensions through 22 are handled in the proof of Theorem 13.1. The examples attain the maximum. Classification and quantitative stability belong to the separate large-parameter theorem.
+
+## Three-color comparisons in 24 orbitals
+
+Section 14 proves the formula for all cuts of every even particle number in 24 orbitals. Its first reduction uses the result through fourteen particles from Section 13, the cases of at most three particles in either odd slot, and the two-hole theorem. The checker [verify_24.py](verify_24.py) reads [orbitals24.json](orbitals24.json) and imports the elementary integer routines in [verify_finite.py](verify_finite.py). Run it with Python 3.11 or later, with assertions enabled and without third-party packages.
+
+~~~sh
+python -B -S verify_24.py
+~~~
+
+To verify a single split, add the two odd degrees, as in `python -B -S verify_24.py 5 15`. The full check requires the eight degree triples in the theorem in lexicographic order. It includes 1,149 Fischer tests, 212 comparison matrices, 106 positive weights and 96 signed relations. It rejects a zero last diagonal entry in each matrix of weights.
+
+The comparisons use three stages in dimension 24. Dividing the conjectured value for the comparison triple by that for the maximizing triple gives a rational number \(\alpha/\beta\). Each matrix comparison uses either the current split, a case already proved in an earlier stage, or an initial case through fourteen particles, at most three particles in an odd slot, two holes or a zero degree. The checker reconstructs the two odd degrees for each positive comparison triple and verifies the stage order. The two variable-dimension certificates in Section 13 are independent of this argument.
+
+### Layout of the 24-orbital data
+
+Each record starts with the three degrees \(p,q,r\). Slot 0 means the polynomial on \((x,x,y)\), slot 1 the polynomial on \((x,x,z)\). All indices are zero based. In each matrix of weights, multiply the entries of the first list by the record's `common` and replace the specified zeros by the entries from the second list. Read the lower triangle row by row. The matrix of weights must be positive definite.
+
+- `weights` stores the slot, moment index and weight. In each slot the first \(\lfloor p/2\rfloor+1\) moments are the self moments beginning at zero. The remaining indices give the mixed moments beginning at one. The checker reconstructs \(U,V\) in lowest terms and requires a strictly positive constant self weight in slot 0.
+- `matching` stores the family index, moment index and signed integer multiplier. Families 0 through 3 are in the order displayed after the certificate identity in the paper.
+- `sectors` stores the slot, shape \((c,u,v,h)\), divisor, row list and packed matrix. Each row gives occupancies \(A,C\) followed by the entries in that row of \(Q\). The degrees of the symmetric powers of the defining and cofactor representations are \(u,v\), respectively. The determinant exponent is \(h\).
+- `comparisons` has the same format with shape \((i,d_0,\text{kind},c)\) and each row indexed by the number \(k\) selected from the second input. The two kinds `prod` and `cont` use exterior multiplication and contraction, respectively. Here \(d_0\) is the degree of the first output color.
+
+The checker expands the Fischer polynomials at a product of two unitriangular matrices, recovers the coefficients by successive subtraction and multiplies by the table factorials. Each comparison is expanded independently from the degree marker. The substitutions for Hodge complements are applied before taking signed orbits. The remaining coefficients in every slot must vanish separately. The two matrix representations and the three stages are proved in the text.
+
+A separate local calculation compared the product, contraction and ordinary Gram formulas to exterior algebra on sparse complex inputs in dimensions seven through nine. All 2,880 scalar comparisons agreed. This check and the certificates for Section 14 have no Lean formalization.
+
+
+## Polynomial certificates for sixteen particles
+
+[verify_16.py](verify_16.py) checks [particles16-5.json](particles16-5.json) and [particles16-7.json](particles16-7.json). Its table format is that of Section 13 with column variable \(z\). In either record the two odd degrees give a fixed cut, with no comparison to any other cut. The proof for sixteen particles in 24 orbitals is already included in Section 14.
+
+| Cut | Degrees | First dimension | Reference dimension | Sectors | Positive definite matrices | Weights | Signed table orbits | Left degree |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 11, 5 | 26 | 28 | 151 | 302 | 50 | 128 | 6 |
+| 7 | 7, 9 | 24 | 24 | 120 | 240 | 30 | 137 | 5 |
+
+The dimension is the first dimension plus \(12z\). In a complemented color the first symmetric power is shifted by the difference between the actual and reference dimensions. At cut five this gives the factor \(\prod_{i=0}^{\ell-1}(T_{cc}+12z-2-i)\) for the diagonal \(T_{cc}\) of the reference table, with \(0\le\ell\le3\). At dimension 26 a negative total diagonal gives zero coefficient after Hodge complementation. Section 15 proves this endpoint rule. At cut seven the corresponding factor uses \(12z\) in place of \(12z-2\) and \(\ell\le2\).
+
+The checker expands all powers and checks the coefficient identities, row margins, nonnegativity of shifted powers, positivity of every matrix, a negative control for each matrix, all positive weights and the presence of a positive constant term on the zeroth self moment. No floating-point solver is needed.
+
+A second calculation constructed the full three-by-three exponent tables and verified the identities by interpolation. At cut five it checked 637 tables at ten distinct points, with residual degree at most nine. At cut seven it checked 734 tables at eight points, with residual degree at most seven. The coefficient checker supplied here suffices on its own.
+
+SHA-256 of the two data files
+
+~~~text
+f96ebc567200b14d014dffbd383cee196460100b9d3fc3acf183abba375240ac  particles16-5.json
+b30217b6ba3417f36e55a22a5c007e08b035f3e3e3b8f24f9aa6c2cfceac86cd  particles16-7.json
+~~~
+
+## Comparisons in 26 orbitals
+
+[verify_26.py](verify_26.py) checks [orbitals26.json](orbitals26.json) using the integer routines of [verify_finite.py](verify_finite.py). It uses the data format of the 24-orbital certificates. The ordered triple now specifies the repeated degree followed by the two possible third degrees. The repeated degree can be even. A row or column exchange of the two repeated colors has sign \((-1)^p\), and the checker retains all full contractions in the five records with even repeated degree.
+
+~~~sh
+python -B -S verify_26.py
+~~~
+
+The full check covers ten triples in six stages, with 1,072 Fischer tests, 349 comparisons, 147 positive weights and 182 signed relations. It checks the order of every comparison, rejects a zero last diagonal entry in each matrix of weights and tests the coefficient identity separately in each occupied slot. To inspect the comparison for the five-particle cut of eighteen particles, use `python -B -S verify_26.py 5 13`. For the nine-particle cut of twenty particles use `python -B -S verify_26.py 6 9`, since that record repeats the six-hole form.
+
+The initial cases include all triples of positive even degrees. The two smallest entries then sum to at most sixteen, so the consecutive-degree bound reduces the claim to the previously proved odd cuts in that range. For other triples the checker sorts the two odd degrees and uses this pair to determine the stage.
+
+The SHA-256 digest of `orbitals26.json` is `b720fd8241eff7b1e8f358d53aadfef0d1f549df977e6e9991507e7210a76aab`.
 
 ## Exact checks
 
@@ -74,7 +139,7 @@ All 1,756 matrix comparisons have residual below \(10^{-10}\) after division by 
 
 All six original modules and the aggregate import were rebuilt with Lean 4.19.0 using the Mathlib revision in [lakefile.toml](lean/lakefile.toml). The [verification record](lean/verification.txt) lists the SHA-256 digest of each source and the axioms reported by the kernel for all 28 named statements. The rebuilt record is byte-for-byte identical to the original. The allowed axioms were propext, Quot.sound and Classical.choice.
 
-The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2 and 13.1, and Corollary 12.1 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
+The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1 and 16.1, and Corollary 12.1 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
 
 ~~~sh
 cd lean
