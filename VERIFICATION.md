@@ -1,22 +1,24 @@
 # Verification of the sharp bounds
 
-The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
+The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. Theorem 17.1 uses three polynomial identities in the order nine, five, seven. Theorem 18.1 uses eleven further comparisons in 28 orbitals. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
 
 ## Reproduction
 
-The first six commands require Python 3.11 or later and its standard library. The last also uses NumPy. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
+The first eight commands require Python 3.11 or later and its standard library. The last also uses NumPy. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
 
 ~~~sh
 python -B -S verify_finite.py
 python -B -S verify_24.py
 python -B -S verify_16.py 5 7
 python -B -S verify_26.py
+python -B -S verify_18.py
+python -B -S verify_28.py
 python -B checks.py
 python -B certificates.py
 python -B identities.py
 ~~~
 
-Expected outputs are [finite-checks.txt](finite-checks.txt) for the first four programs, [checks.txt](checks.txt), [certificates.txt](certificates.txt) and [identities.txt](identities.txt). Each check exits with a nonzero status on failure.
+Expected outputs are [finite-checks.txt](finite-checks.txt) for the first six programs, [checks.txt](checks.txt), [certificates.txt](certificates.txt) and [identities.txt](identities.txt). Each check exits with a nonzero status on failure.
 
 ## Polynomial certificates for fourteen particles
 
@@ -108,6 +110,40 @@ The initial cases include all triples of positive even degrees. The two smallest
 
 The SHA-256 digest of `orbitals26.json` is `b720fd8241eff7b1e8f358d53aadfef0d1f549df977e6e9991507e7210a76aab`.
 
+## Polynomial certificates for eighteen particles
+
+[verify_18.py](verify_18.py) reads [particles18-9.json](particles18-9.json), [particles18-5.json](particles18-5.json) and [particles18-7.json](particles18-7.json). For all three identities the dimension is \(M=28+12z\), where \(6z\) is a nonnegative integer. The complementary margins refer to 30 orbitals, so the varying exponent in the first symmetric power receives an increment of \(12z-2\). The column variable is \(z\).
+
+| Cut | Repeated degree | Other degree | Fischer sectors | Comparisons | Positive definite blocks | Weights | Table orbits | Degree on left |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 9 | 9 | 9 | 133 | 0 | 553 | 13 | 262 | 4 |
+| 5 | 5 | 13 | 91 | 4 | 184 | 28 | 51 | 5 |
+| 7 | 7 | 11 | 115 | 4 | 579 | 30 | 143 | 5 |
+
+The checker uses the integer expansion of Sections 13 and 15, including the negative control on each positive definite block. At cut nine it constructs the alternating sums of row and column permutations for every table. Exchanging the repeated colors and transposing the table reduce these equations to 78 independent relations on 262 real orbits. Integer elimination checks that each coefficient of the difference of the two sides lies in the span of these relations. The averaging argument in Section 17 supplies the relations for a maximizing pair. No comparison with a different cut is needed there.
+
+The files for cuts five and seven include a scalar comparison and three matrix comparisons. The scalar leaves one particle out of two copies of the repeated form. It uses the bound for cut nine at cut five, then the bound for cut five at cut seven. The matrices use the Hodge complement of the other form and leave one, three or five particles in the first color. They compare with the same split or one with at most sixteen particles. The checker expands the varying binomial coefficient by falling products. For each orbit and each power of \(z\) the difference is exactly zero.
+
+A Fischer sector has factor `multiply` divided by `divide`. A comparison has divisor `divide` and numerator one, except for the matrix comparisons with three or five particles left in the first color. There the numerator is \((d_0+s)!\) in the notation of Section 17. Row labels for a matrix comparison select the exponents in the two-color projection, starting at zero. For the one-particle comparison only the first diagonal entry is used. The format of the polynomial columns and integer matrices agrees with Section 13.
+
+To test an individual identity, append its cut to the command, for example `python -B -S verify_18.py 7`. The deductions in the paper use all three identities in the displayed order. Sections 14 and 16 and Kuprel's result supply the smaller dimensions.
+
+SHA-256 digests follow in the order of application.
+
+~~~
+6dda28f1d6da506e5764f71ca196d82620c733ccf43998fbd6a019cd608d70f2  particles18-9.json
+d3a882ddd0c0b8d951bc6d52088a084012153f55b9dbb00ed682c62aa7a8f663  particles18-5.json
+900ee9613ae791d6595dc75c31e1e4cd8b340fca1370d12a2e865696f1e8eb54  particles18-7.json
+~~~
+
+## Comparisons in 28 orbitals
+
+[verify_28.py](verify_28.py) checks [orbitals28.json](orbitals28.json) with the integer routines in [verify_finite.py](verify_finite.py). The data format and unitriangular expansion are those of the 24-orbital certificates. All eleven triples require two slots. The repeated degree is even in eight triples, so those retain every full contraction. The check covers 1,365 Fischer tests, 473 comparisons, 190 positive weights and 274 signed relations.
+
+The program sorts the two odd degrees of each comparison target and checks the order of application in seven stages. The starting cases include odd degrees summing to at most eighteen. For all-even triples the two smallest degrees sum to at most eighteen, and the consecutive-degree bound applies. To check the nine-particle reduction of twenty fermions separately, use `python -B -S verify_28.py 8 9`. This record repeats the eight-hole form.
+
+The SHA-256 digest of `orbitals28.json` is `79843f521f23e79bd76ffbec863e464810e47f937a375acb2193e9fc81ac0721`.
+
 ## Exact checks
 
 [checks.py](checks.py) is the original finite test suite from [version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0). It uses signed determinants and Gaussian integers. It tests 87,380 basis transitions through eight orbitals, 960 paired examples covering all parity choices, two-body matrix entries in the support calculation and the projection of paired polynomials.
@@ -139,7 +175,7 @@ All 1,756 matrix comparisons have residual below \(10^{-10}\) after division by 
 
 All six original modules and the aggregate import were rebuilt with Lean 4.19.0 using the Mathlib revision in [lakefile.toml](lean/lakefile.toml). The [verification record](lean/verification.txt) lists the SHA-256 digest of each source and the axioms reported by the kernel for all 28 named statements. The rebuilt record is byte-for-byte identical to the original. The allowed axioms were propext, Quot.sound and Classical.choice.
 
-The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1 and 16.1, and Corollary 12.1 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
+The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1, 16.1, 17.1 and 18.1, and Corollary 12.1 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
 
 ~~~sh
 cd lean

@@ -1,12 +1,22 @@
 # Explicit thresholds for Yang's eigenvalue conjecture in all parities
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 27 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0)
+[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Version 3.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0) · [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0)
 
 ## Largest eigenvalues of fermionic reduced density matrices
 
 How large can the top eigenvalue of a fermionic reduced density matrix be? C. N. Yang’s conjecture is recorded as [Open Quantum Problems B26](https://openquantumproblems.com/p/B26). Equivalently, one asks for the largest squared norm of an exterior product of two unit forms.
+
+## All cuts through eighteen particles or 28 orbitals
+
+For even particle and orbital counts we prove the conjectured maximum for every cut if $N\le18$ or $M\le28$. In particular, Theorem 17.1 gives the sharp value for eighteen particles, every even $M=2m\ge18$ and $1\le K=2k+\tau\le18$, with $\tau\in\{0,1\}$. With trace $\binom{18}K$ the value is
+
+$$
+\frac{\binom{9-\tau}k\binom{m-9+k}k}{\binom{m-\tau}k}.
+$$
+
+At cut nine, rotating a maximizing pair in its two-dimensional span gives 78 independent linear relations after averaging. The [three polynomial certificates](VERIFICATION.md#polynomial-certificates-for-eighteen-particles) first give cut nine, then five and seven. For 28 orbitals Theorem 18.1 uses [eleven additional identities](VERIFICATION.md#comparisons-in-28-orbitals) in seven stages.
 
 ## All cuts through 26 orbitals
 
@@ -60,14 +70,14 @@ This gives the explicit threshold for odd order requested in B26. The general fi
 
 ## 费米子约化密度矩阵的最大特征值
 
-杨振宁的高阶最大特征值猜想问，给定轨道数、粒子数和约化阶数时，费米子约化密度矩阵的最大特征值能有多大。第 2 版给出奇数阶和偶数阶的显式门槛，允许阶数随粒子、空穴数增长。在此范围内，文中分类全部极值纯态和混态，并定量控制偏离配对空间或满占据轨道时的损失。另一个结果覆盖十四个费米子、任意偶数个轨道、全部约化阶数。两份多项式证书解决了 B26 列出的 24 轨道下五阶和七阶两例，并将结论推广到任意更大的偶数维数。在十四粒子范围内给出精确极值和达到极值的配对态，未分类全部等号情形。第 3 版又证明了十六粒子在任意偶数维数下的全部约化阶数，以及 24 和 26 轨道下所有偶数粒子数的全部约化阶数。任意有限参数下的完整问题仍开放。
+杨振宁的高阶最大特征值猜想问，给定轨道数、粒子数和约化阶数时，费米子约化密度矩阵的最大特征值能有多大。第 2 版给出奇数阶和偶数阶的显式门槛，允许阶数随粒子、空穴数增长。在此范围内，文中分类全部极值纯态和混态，并定量控制偏离配对空间或满占据轨道时的损失。另一个结果覆盖十四个费米子、任意偶数个轨道、全部约化阶数。两份多项式证书解决了 B26 列出的 24 轨道下五阶和七阶两例，并将结论推广到任意更大的偶数维数。在十四粒子范围内给出精确极值和达到极值的配对态，未分类全部等号情形。第 3 版又证明了十六粒子在任意偶数维数下的全部约化阶数，以及 24 和 26 轨道下所有偶数粒子数的全部约化阶数。第 4 版进一步处理十八粒子的任意偶数维数，以及 28 轨道下的全部偶数粒子数。对中间的九阶切分，极大化对在其二维张成空间内作酉变换，平均后给出 78 条独立关系。任意有限参数下的完整问题仍开放。
 
 ## Verification and authorship
 
-The [verification guide](VERIFICATION.md) describes four polynomial certificates and eighteen fixed-dimension identities for Theorems 13.1–16.1, 44 rational examples for the transfer argument, determinant and complex matrix tests, and the scope of the 28 supporting Lean statements.
+The [verification guide](VERIFICATION.md) describes seven polynomial certificates and twenty-nine fixed-dimension identities for Theorems 13.1–18.1, 44 rational examples for the transfer argument, determinant and complex matrix tests, and the scope of the 28 supporting Lean statements.
 
 After reading the B26 progress reports, the author asked that the subsequent results be used in a renewed attempt at the unrestricted conjecture. Astra, an AI assistant from OpenAI, selected the original question, identified the methods, developed the proofs, constructed the polynomial certificates and checked the results. Astra prepared the manuscripts and accompanying files.
 
 ## Citation
 
-Zirun Nie (2026). *Explicit thresholds for Yang's eigenvalue conjecture in all parities*. Version 3.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0
+Zirun Nie (2026). *Explicit thresholds for Yang's eigenvalue conjecture in all parities*. Version 4.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0

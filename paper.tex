@@ -36,10 +36,10 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Explicit thresholds for Yang's eigenvalue\\ conjecture in all parities\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 3.0, 27 December 2026
+\vspace{3pt}Version 4.0, 27 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We prove C.~N. Yang's conjecture on the largest eigenvalue of a fermionic reduced density matrix at every cut when the particle and orbital counts are even and there are at most sixteen particles or at most 26 orbitals. Independently we prove the sharp bound for a reduction of $N$ fermions on $M$ orbitals to $K=2k+\tau\ge2$ particles whenever $\min\{\lfloor(N-K)/2\rfloor,\lfloor(M-N)/2\rfloor\}\ge10^{23}k^3(1+\tau\log k)$, with $\tau\in\{0,1\}$. This explicit threshold covers all parities without a restriction on the filling fraction. In this range we classify the pure and mixed maximizers and prove quantitative stability. For even order we retain two terms of a positive representation due to Zhang and Cui. For odd order we bound the sum of the first $4k$ eigenvalues at order $2k$ by integrating symmetric products of commuting contractions. Four polynomial identities treat fourteen and sixteen particles with dimension as a free parameter. In 24 and 26 orbitals we compare different cuts by changing two colors and multiplying or contracting with the third.
+We prove C.~N. Yang's conjecture on the largest eigenvalue of a fermionic reduced density matrix at every cut when the particle and orbital counts are even and there are at most eighteen particles or at most 28 orbitals. Independently we prove the sharp bound for a reduction of $N$ fermions on $M$ orbitals to $K=2k+\tau\ge2$ particles whenever $\min\{\lfloor(N-K)/2\rfloor,\lfloor(M-N)/2\rfloor\}\ge10^{23}k^3(1+\tau\log k)$, with $\tau\in\{0,1\}$. This explicit threshold covers all parities without a restriction on the filling fraction. In this range we classify the pure and mixed maximizers and prove quantitative stability. For even order we retain two terms of a positive representation due to Zhang and Cui. For odd order we bound the sum of the first $4k$ eigenvalues at order $2k$ by integrating symmetric products of commuting contractions. Seven polynomial identities treat fourteen, sixteen and eighteen particles with dimension as a free parameter. For the middle cut at eighteen particles we average a maximizing pair over unitary changes of basis in its span. Comparisons between different cuts then give the other bounds at eighteen particles and all remaining cases in 28 orbitals.
 
 \section{Largest eigenvalues of fermionic density matrices}
 
@@ -47,9 +47,11 @@ Yang asked how large an eigenvalue of a reduced density matrix of fermions can b
 
 A second result concerns a different range. At $N=14$ and $M=24$ the bounds for $K=5,7$ are $63/11$ and $224/33$. These are the first two open odd cuts listed in B26. Theorem~\ref{fourteentheorem}, proved in version 2.0 \cite{Nie2}, treats both cuts for every even $M\ge24$, and hence all cuts for fourteen particles in every even dimension. It uses the two three-color identities of Kuprel \cite{Kuprel} at a maximizer for the cut under consideration. The dimension enters some of the resulting matrix coefficients through factorials of unbounded order. By placing the additional indices in a single symmetric power we reduce the ratios of these factorials to polynomials of degree at most two.
 
-Theorem~\ref{t24} settles every remaining reduction for even particle numbers in 24 orbitals. A change of colors followed by a multiplication or contraction compares the largest eigenvalue at one split with the largest eigenvalue at another. The ratios of these unknown eigenvalues would normally enter the coefficient inequalities. By ordering the eight remaining odd splits in three stages, we replace these ratios by explicit factorial ratios. This makes the comparisons linear on the same coefficient tables used for fourteen particles.
+Version 3.0 \cite{Nie3} added the next three theorems. Theorem~\ref{t24} settles every remaining reduction for even particle numbers in 24 orbitals. A change of colors followed by a multiplication or contraction compares the largest eigenvalue at one split with the largest eigenvalue at another. The ratios of these unknown eigenvalues would normally enter the coefficient inequalities. By ordering the eight remaining odd splits in three stages, we replace these ratios by explicit factorial ratios. This makes the comparisons linear on the same coefficient tables used for fourteen particles.
 
 Theorem~\ref{t16} then treats all cuts at sixteen particles. At $M=26$ the two odd cuts $K=5,7$ have maxima $147/22$ and $98/11$. For cut five, a polynomial identity based at 28 orbitals continues down to 26 because coefficients with an impossible Hodge margin vanish. Theorem~\ref{t26} completes the ten remaining odd splits in 26 orbitals. For example, the sharp value at $(K,N,M)=(9,18,26)$ is $980/99$. In the last five identities we repeat a form of even degree to control the two odd degrees simultaneously.
+
+The new step in Theorem~\ref{t18} is at the middle cut of eighteen particles. Two nine-forms anticommute, so every orthonormal basis of a maximizing plane is again a maximizing pair. Averaging over the plane yields 78 independent relations between three-color coefficients. These relations allow one polynomial certificate to give the middle cut in every even dimension from 28 onwards. Its value in 28 orbitals is $1764/143$. A comparison that leaves one particle out of two copies of the same form then transfers the bound from cut nine to cut five and from cut five to cut seven, in each case with dimension still free. Finally Theorem~\ref{t28} uses these results at the first stage of eleven comparisons in 28 orbitals.
 
 Let $H$ be a complex Hilbert space of dimension $M$, with $2\le K\le N\le M$. Increasing basis products are orthonormal in $\bigwedge H$. Write $L_f X=f\wedge X$, $a(f)=L_f^*$ and $a_i=a(e_i)$ for an orthonormal basis $(e_i)$. For an increasing list $I$ put $a_I=a(e_I)$. We use inner products linear in the second argument. The particle density of a unit $n$-form $U$ is defined by
 \[
@@ -1353,20 +1355,181 @@ For each row use the two polynomials, matching equations and comparison matrices
 The integer identities in \texttt{orbitals26.json} are checked by \texttt{verify\_26.py} using the expansion in Section~\ref{integer24}. The checker reconstructs the degrees of every comparison, sorts its two odd degrees when present and verifies that it uses the current triple, an initial case or a strictly earlier stage. Thus, if the current ratio exceeded one, each comparison would be positive semidefinite by \eqref{ratio24}. The right side of \eqref{certificate24} would be nonnegative, while its left side would be strictly negative by \eqref{stationlist} and the positive weight of $g_{1,0}^0$. This proves the ten bounds in order. The paired examples and convexity complete the proof.
 \end{proof}
 
-Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16} and \ref{t26}, together with the results of Kuprel \cite{Kuprel}, give the conjectured maximum for even $N,M$ whenever $N\le16$ or $M\le26$. The paired states attain it throughout this range. The classification of maximizers in Section~\ref{eqcases} uses the size hypothesis \eqref{range}.
+\Needspace{10\baselineskip}
+\section{Eighteen particles in arbitrary even dimension}\label{eighteen}
+
+\begin{theorem}\label{t18}
+Let $M=2m\ge18$ and $N=18$. At every cut $1\le K=2k+\tau\le18$, with $\tau\in\{0,1\}$, the largest possible eigenvalue in the trace-$\binom{18}K$ convention is
+\[
+        \binom{9-\tau}k\binom{m-9+k}k\bigg/\binom{m-\tau}k .
+\]
+The paired examples attain these bounds.
+\end{theorem}
+
+The proof proceeds in the order $9,5,7$. At the middle cut we may rotate a maximizing pair within its two-dimensional span. Averaging over these rotations gives additional linear equations on the three-color coefficients. For the other cuts we need comparisons that remain polynomial as the number of holes varies. For example, if $x$ has degree five, wedging $x$ with each of its one-particle contractions produces forms of degree nine. The bound at the middle cut then controls a fourth moment of the original pair.
+
+\subsection{Unitary averaging at an equal odd split}
+
+\begin{lemma}\label{averageodd}
+Let $p$ be odd and let $x,y$ be unit $p$-forms maximizing $\|x\wedge y\|^2=F>0$. Write $\overline P$ for the average of the polynomial $P$ of Section~\ref{fixedcut} over all ordered orthonormal bases of $\operatorname{span}\{x,y\}$, with invariant probability measure. For permutation matrices $R_\pi$ on the three colors,
+\begin{equation}\label{rotateodd}
+ \sum_{\pi\in\mathfrak S_3}\operatorname{sgn}(\pi)\overline P(R_\pi D)
+ =
+ \sum_{\pi\in\mathfrak S_3}\operatorname{sgn}(\pi)\overline P(D R_\pi).
+\end{equation}
+The averaged polynomial satisfies \eqref{stationlist} with the original $F$ and all the positive tests \eqref{fischertest}.
+\end{lemma}
+\begin{proof}
+Since $x\wedge x=0$, removing the component of $y$ along $x$ leaves the product unchanged. Maximality and $F>0$ imply $x\perp y$. Every unitary change of basis multiplies the product by its determinant. It therefore preserves maximality, and averaging preserves all the asserted linear equations and inequalities.
+
+Put $E=\operatorname{span}\{x,y\}$. On $E^{\otimes j}$ let $S_j$ be the orthogonal projector onto the symmetric tensors. For a uniform unit vector $u\in E$, the average of $(uu^*)^{\otimes j}$ is $S_j/(j+1)$. Indeed in an orthonormal basis the phases remove the off-diagonal terms in the normalized symmetric monomial basis. The squared modulus of the first coordinate is uniform on $[0,1]$, so the diagonal entry at multiplicity $l$ is
+\[
+       \binom jl\int_0^1 t^l(1-t)^{j-l}\dd t=\frac1{j+1}.
+\]
+For an orthonormal basis $u,v$ of $E$, use $vv^*=\id_E-uu^*$ to obtain
+\[
+ \int uu^*\otimes uu^*\otimes vv^*
+       =\frac13(S_2\otimes\id_E)-\frac14 S_3 .
+\]
+This operator commutes with $S_3$. Under the isometry sending $u_0\otimes u_1\otimes u_2$ to the product of the three forms in separate colors, a color permutation acts by the corresponding tensor permutation times $\operatorname{sgn}(\pi)$ because $p$ is odd. Thus the alternating sum of the color permutations acts on this subspace by $6S_3$. Moving it across the averaged density inside the trace gives \eqref{rotateodd}.
+\end{proof}
+
+\subsection{Comparisons that preserve a polynomial dependence on dimension}
+
+Let $p=2a+1\le q=2b+1$, $r=2c$ and $M=p+q+r$. Use $Y_{pqr}$ and $\rho_{pqr}$ as in Section~\ref{all24} at dimension $M$. Let $x,y$ maximize $F=\|x\wedge y\|^2=D(p,q,r)$ and put $w=*(x\wedge y)/\sqrt F$. The argument for \eqref{stationlist} applies to all indices $0\le j\le p$ in both lists, including indices omitted from the weighted sum on the left of \eqref{certid}. The two comparisons below require the ratio for the indicated triple to be at most $\rho_{pqr}$.
+
+\begin{lemma}\label{oneleft}
+If $\rho_{2p-1,q-p+1,r}\le\rho_{pqr}$, then
+\begin{equation}\label{double18}
+    U_0 \sum_{j=0}^p(-1)^j(p-j)h_{1,j}-V_0 h_{2,p-1}\ge0 ,
+\end{equation}
+where
+\[
+ U_0=\binom{a+b}{2a}\prod_{i=1}^a(c+a+i),\qquad
+ V_0=\binom{a+b}{a}\prod_{i=1}^a(c+b-a+i).
+\]
+\end{lemma}
+\begin{proof}
+For contractions $a_i$ in an orthonormal basis put $v_i=(a_i x)\wedge x$. By \eqref{wick}, counting which of the $p-j$ contracted indices is removed first, we have
+\[
+   \sum_i\|v_i\|^2=\sum_{j=0}^p(-1)^j(p-j)g_{1,j}.
+\]
+The product $x\wedge w$ is a phase times $\sqrt F\,*y$ by maximality in the other order. Thus
+\[
+  \sum_i\|v_i\wedge w\|^2
+    =F\sum_i\|L_{a_i x}^*y\|^2=F g_{2,p-1}.
+\]
+The sum on the left is at most $D(2p-1,q-p+1,r)\sum_i\|v_i\|^2$. The ratio of the two paired values is $U_0/V_0$. Now apply \eqref{stationlist} for all $0\le j\le p$.
+\end{proof}
+
+For the second comparison choose an odd $d_0$ with $1\le d_0\le p$ and put $s=(p-d_0)/2$. Use the construction of Section~\ref{compare24} with selected forms $x,*y$ of degrees $p,p+r$ and spectator $x$. After leaving $d_0$ particles in the first output, apply $L_x^*$ to the second. In the notation of that section the comparison is
+\begin{equation}\label{short18}
+          U_s' F A - V_s' B\succeq0
+\end{equation}
+provided $\rho_{p,q-2s,r+2s}\le\rho_{pqr}$. Indeed the second output has degree $2p+r-d_0$, so contraction compares with $(p,q-2s,r+2s)$. The ratio of the paired values is $U_s'/V_s'$ with
+\[
+ U_s'=\binom{a+b-s}a\prod_{i=1}^s(c+a+i),\qquad
+ V_s'=\binom{a+b}a\prod_{i=1}^s(c+i).
+\]
+For $d_0=1$ we use only the first diagonal entry.
+
+As a functional on the real coefficients of $P$, every entry of \eqref{short18} has degree at most $d_0+s$ in $c$ when $r\ge p$. In the formula for $F A$ the selected table has diagonal entries $p-j,p+r-j$ and off-diagonal entries $j,j$. The change of moments for the complemented color in Section~\ref{compare24} is independent of $c$. The coefficient $W_{kl}$ there uses at most $d_0$ factors from the growing diagonal entry. For $B$ the complemented margins are $(p,p,p+r)$, and the growing diagonal is at least $r-p\ge0$. Again only $W_{kl}$ introduces dependence on $c$, of degree at most $d_0$. Multiplication by $U_s'$ and $V_s'$ proves the assertion.
+
+\subsection{The three integer certificates}
+
+Theorems~\ref{t24}, \ref{t26} and \cite{Kuprel} settle the even dimensions below 28. For the remaining dimensions write
+\[
+       M=28+12z,\qquad c=5+6z,\qquad 6z\in\mathbb Z_{\ge0}.
+\]
+The proofs use \eqref{certid} with
+\[
+       U=\binom{a+b}a\prod_{i=1}^a(c+i),\qquad
+       V=\prod_{i=1}^a(c+b+i).
+\]
+The self moments used on the left have indices $0,\ldots,a$ and the mixed moments have indices $1,\ldots,p$. The right side allows positive rational multiples of the Fischer tests, the scalar \eqref{double18} and the matrices \eqref{short18}. As before, each is tested on polynomial columns with positive definite integer matrices of weights. The three files \texttt{particles18-9.json}, \texttt{particles18-5.json} and \texttt{particles18-7.json} have the following sizes. The block count includes the comparisons.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$(p,q)$ & Fischer sectors & Comparisons & Blocks & Weights & Left degree\\
+\hline
+$(9,9)$   & 133 & 0 & 553 & 13 & 4\\
+$(5,13)$  &  91 & 4 & 184 & 28 & 5\\
+$(7,11)$  & 115 & 4 & 579 & 30 & 5\\
+\hline
+\end{tabular}
+\end{center}
+
+In each complemented Fischer sector the reference dimension is 30. Add $12z-2$ to the distinguished entry of the first symmetric power as in Section~\ref{sixteen}. All such entries start at least at two, and the remaining powers use at most three indices of that color. The smallest possible complemented diagonal at the actual dimension is $M-2p-q\ge1$. Thus the falling products of Section~\ref{finiteverify} apply at the endpoint as well.
+
+The column variable is $z$ throughout. Each Fischer sector carries the positive factor \texttt{multiply} divided by \texttt{divide}. For the comparisons the numerator is one, except that \eqref{short18} with $d_0>1$ uses the factor $(d_0+s)!$ to clear binomial denominators. The rows in \eqref{short18} are indexed by the selected exponents $k$ in the definition of $V_k$ in Section~\ref{compare24}. In the file the scalar \eqref{double18} is labeled \texttt{double}.
+
+The checker \texttt{verify\_18.py} expands \eqref{certid} as in Section~\ref{finiteverify}, including the full-contraction deletions since $p$ is odd and $p\le q$. For \eqref{short18} it uses the degree marker of Section~\ref{compare24}, expanding the binomial coefficients of the varying diagonal as falling products. At cuts five and seven the differences vanish separately on the 51 and 143 signed table orbits, respectively. At cut nine we use the averaged polynomial. There are 262 orbits before applying \eqref{rotateodd}. Expanding \eqref{rotateodd} on them gives 78 independent equations. For each power of $z$ the checker reduces the residual by these equations using integer row operations. The result is zero for every power in all three cases.
+
+\begin{proof}[Proof of Theorem~\ref{t18}]
+For $M\ge28$ first use the averaged polynomial of Lemma~\ref{averageodd} at $(9,9)$. There are no comparisons in this identity. At $(5,13)$ the scalar \eqref{double18} uses $(9,9)$, and at $(7,11)$ it uses $(13,5)$. In each of the last two identities, \eqref{short18} uses $d_0=1,3,5$. The comparison is with the current cut or with an even particle number at most sixteen. These cases are already covered by Theorems~\ref{fourteentheorem} and \ref{t16} and by \cite{Kuprel}.
+
+At each step, if $F>U/V$ then the right side of \eqref{certid} is nonnegative, while the left side is negative by $b_{00}>0$ and \eqref{stationlist}. This proves the bounds in order. The initial odd cuts, Lemma~\ref{transfer}, complementary spectra and convexity give all remaining bounds. Yang's states give equality.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{All reductions in 28 orbitals}\label{all28}
+
+\begin{theorem}\label{t28}
+For every even $N=2n\le28$ and $1\le K=2k+\tau\le N$, where $\tau\in\{0,1\}$, the largest possible eigenvalue on 28 orbitals in the trace-$\binom NK$ convention is
+\[
+        \binom{n-\tau}k\binom{14-n+k}k\bigg/\binom{14-\tau}k .
+\]
+Yang's states attain these bounds.
+\end{theorem}
+
+The comparisons can now start from a whole family of bounds with eighteen particles. For example, at $(p,q,r)=(7,13,8)$ we can compare with $(7,11,10)$ without knowing any of the other cuts for twenty particles. The order of proof within a given particle number matters. At twenty-two particles we first treat cuts nine and eleven. The estimate for cut nine then enters the proof for cut five, together with the estimate for cut seven from the third stage.
+
+\begin{proof}
+Use the ratios of Section~\ref{all24} with $p+q+r=28$. The ratio is one if any entry is zero. For three positive even entries $a\le b\le c$ we have $c\ge10$ and hence $a+b\le18$. Apply Lemma~\ref{transfer} to the first two entries to reduce to $(a-1,b+1,c)$. For two odd entries, their sum being at most eighteen is covered by Theorems~\ref{fourteentheorem}, \ref{t16}, \ref{t18} and \cite{Kuprel}. We also have the initial cases of Section~\ref{all24} when one odd entry is at most three or the even entry is two.
+
+The remaining sums of the two odd entries are $20,22,24$, with respectively three, four and four unordered pairs. We apply the identities \eqref{certificate24} in the order given below. As in the proof of Theorem~\ref{t26}, the first entry of a triple is the repeated degree and the next two give the third degrees of the two polynomials.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\hline
+Stage & $(p,q,r)$ & Fischer tests & Comparisons & Weights & Relations\\
+\hline
+1 & $(7,13,8)$  &214&59&20&30\\
+1 & $(8,9,11)$  &261&47&26&36\\
+2 & $(5,15,8)$  &106&49&14&22\\
+2 & $(6,9,13)$  &152&40&20&28\\
+2 & $(6,11,11)$ &156&34&20&28\\
+3 & $(6,7,15)$  &143&39&20&28\\
+3 & $(4,11,13)$ &58&32&14&20\\
+4 & $(5,17,6)$  &102&51&14&22\\
+5 & $(4,5,19)$  &56&35&14&20\\
+6 & $(4,9,15)$  &58&42&14&20\\
+7 & $(4,7,17)$  &59&45&14&20\\
+\hline
+\end{tabular}
+\end{center}
+
+The eight rows with even $p$ have $q,r>p$ and retain all full contractions. In the other three rows the smaller degree in each slot is odd, and the full-contraction terms vanish as in Section~\ref{finiteverify}. The program \texttt{verify\_28.py} checks the integer identities in \texttt{orbitals28.json} by the method of Section~\ref{integer24}. It verifies that each comparison uses an initial case, the current triple or a strictly earlier stage.
+
+At any stage suppose the current ratio exceeds one. All comparison matrices in the identity are positive semidefinite by \eqref{ratio24}. The left side of \eqref{certificate24} is strictly negative by \eqref{stationlist} and the positive weight of $g_{1,0}^0$, whereas every summand on the right is nonnegative. This contradiction proves each bound in turn. The paired examples and convexity finish the proof.
+\end{proof}
+
+\head{Combined ranges.}
+Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16}, \ref{t26}, \ref{t18} and \ref{t28}, together with the results of Kuprel \cite{Kuprel}, give the conjectured maximum for even $N,M$ whenever $N\le18$ or $M\le28$. The paired states attain it throughout this range. The classification of maximizers in Section~\ref{eqcases} uses the size hypothesis \eqref{range}.
 
 If exactly one of the three degrees $p,q,r$ is odd, say $p$, then
 \[
        D(p,q,r)\le D(p,q+1,r).
 \]
-Indeed we can append one new orbital to the second factor without changing the product norm. Since $q$ is even, the proposed value does not change. Hence by interchanging $q$ and $r$ if needed, we also obtain the sharp value for these triples whenever $p+q+r\le25$ or $p+\min(q,r)\le15$.
+Indeed we can append one new orbital to the second factor without changing the product norm. Since $q$ is even, the proposed value does not change. Hence by interchanging $q$ and $r$ if needed, we also obtain the sharp value for these triples whenever $p+q+r\le27$ or $p+\min(q,r)\le17$.
 
 \head{Scope of verification.}
-We retain the Lean files and verification from version 2.0. They verify 28 supporting statements, including the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the two stability theorems and the classification are proved in the text. Separate finite checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The proofs of Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16} and \ref{t26} use integer certificates, checked by the accompanying programs. The verification guide describes each calculation.
+We retain the Lean files and verification from version 2.0. They verify 28 supporting statements, including the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the two stability theorems and the classification are proved in the text. Separate finite checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The proofs of Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16}, \ref{t26}, \ref{t18} and \ref{t28} use integer certificates, checked by the accompanying programs. The verification guide describes each calculation.
 
 \Needspace{10\baselineskip}
 \section*{Acknowledgment}
-I asked Astra, an AI assistant from OpenAI, to use the subsequent results listed in B26 to pursue the full conjecture. This led to the transfer estimates for odd degrees and to the extensions through sixteen particles and 26 orbitals. I thank Astra for selecting the original problem, developing and checking the proofs, and preparing the manuscripts, Lean files, certificates and verification programs.
+I asked Astra, an AI assistant from OpenAI, to use the subsequent results listed in B26 to pursue the full conjecture. This led to the transfer estimates for odd degrees and to the extensions through eighteen particles and 28 orbitals. I thank Astra for selecting the original problem, developing and checking the proofs, and preparing the manuscripts, Lean files, certificates and verification programs.
 
 \begingroup\fontsize{11bp}{15bp}\selectfont
 \begin{thebibliography}{10}
@@ -1393,6 +1556,10 @@ version 1.0, 17 December 2026, Sections 2 and 4--9.
 \bibitem{Nie2} Z. Nie,
 \href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0}{\emph{Explicit thresholds for Yang's eigenvalue conjecture in all parities}},
 version 2.0, 27 December 2026, Sections 1--13.
+
+\bibitem{Nie3} Z. Nie,
+\href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0}{\emph{Explicit thresholds for Yang's eigenvalue conjecture in all parities}},
+version 3.0, 27 December 2026, Sections 14--16.
 
 \bibitem{B26} Open Quantum Problems,
 \href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}}, problem B26, accessed 27 December 2026.
