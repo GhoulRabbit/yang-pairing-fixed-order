@@ -1,37 +1,55 @@
-# Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes
+# Explicit thresholds for Yang's eigenvalue conjecture in all parities
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 17 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Permanent version](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) · [Lean files](lean/README.md) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/)
+[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0)
 
 ## Largest eigenvalues of fermionic reduced density matrices
 
-What is the largest eigenvalue of a fermionic reduced density matrix?
+How large can the top eigenvalue of a fermionic reduced density matrix be? C. N. Yang’s conjecture is recorded as [Open Quantum Problems B26](https://openquantumproblems.com/p/B26). Equivalently, one asks for the largest squared norm of an exterior product of two unit forms.
 
-C. N. Yang’s conjecture on the largest eigenvalue of fermionic reduced density matrices is recorded as [Open Quantum Problems B26](https://openquantumproblems.com/p/B26). It can also be phrased as a question about the maximum norm of an exterior product.
+## Fourteen fermions in every even dimension
 
-For a fixed integer K ≥ 2, consider a state of N fermions in M orbitals. Normalize the K-body reduced density matrix to have trace binom(N,K). We give its largest possible eigenvalue when N−K and M−N are both sufficiently large in terms of K, even at filling fractions tending to zero or one. The result includes all parity choices. The threshold is qualitative and the unrestricted finite-dimensional problem remains open.
-
-Set k = ⌊K/2⌋, a = ⌊(N−K)/2⌋ and b = ⌊(M−N)/2⌋. The sharp value is
+For $N=14$ and every even $M=2m\ge14$, Theorem 13.1 gives the sharp answer at all $1\le K\le14$. With $K=2k+\tau$, $\tau\in\{0,1\}$, and trace $\binom{14}K$, the answer is
 
 $$
-\frac{(k+a)!\,(k+b)!\,(a+b)!}{k!\,a!\,b!\,(k+a+b)!}.
+\frac{\binom{7-\tau}k\binom{m-7+k}k}{\binom{m-\tau}k}.
 $$
 
-Theorem 1.1 classifies the pure maximizers. For an odd order, Proposition 4.3 forces a fully occupied orbital. For an even order, Theorem 8.2 controls the mass of the K-form outside the paired subspace in a critical basis. The proof uses Reuvers’s quantitative de Finetti theorem for fermion pairs and Visconti’s Hilbert–Schmidt estimate. Corollary 9.1 gives the mixed maximizers, including the two-dimensional freedom when N−K and M−N are both odd.
+This resolves both odd cuts at $(N,M)=(14,24)$ highlighted in B26, giving $63/11$ at $K=5$ and $224/33$ at $K=7$. The [integer certificates](VERIFICATION.md#polynomial-certificates-for-fourteen-particles) treat every even $M\ge24$ at once. The proof uses [Kuprel's three-color method](https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/COLOR.md) and his bounds through 22 orbitals. Together with the earlier results through twelve particles, this covers all even particle counts through fourteen in every even dimension. Yang's states attain the claimed values. Theorem 13.1 makes no uniqueness assertion.
+
+## Growing order and arbitrary parities
+
+Let $K=2k+\tau\ge2$ with $\tau\in\{0,1\}$, $a=\lfloor(N-K)/2\rfloor$ and $b=\lfloor(M-N)/2\rfloor$. Normalize the $K$-particle density matrix of $N$ fermions on $M$ orbitals to have trace $\binom NK$. Under the explicit condition
+
+$$
+\min(a,b)\ge 10^{23}k^3(1+\tau\log k)
+$$
+
+the largest possible eigenvalue is
+
+$$
+Y(k,a,b)=\frac{(k+a)!\,(k+b)!\,(a+b)!}{k!\,a!\,b!\,(k+a+b)!}.
+$$
+
+The condition allows the order to grow and places no restriction on the filling fraction. Theorem 1.1 gives the maximizing pure states and all maximizing input pairs. Corollary 12.1 classifies mixed maximizers. Theorems 10.2 and 11.2 give explicit losses for an unpaired component at even order and a missing occupied orbital at odd order.
+
+This gives the explicit threshold for odd order requested in B26. The general finite conjecture remains open. For three even degrees, [Zhang and Cui](https://github.com/DelicateNorman/pc-90157) give a substantially smaller constant at cubic order.
+
+## Relation to the first version
+
+[Version 1.0, 17 December 2026](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) was titled *Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes*. Its threshold depended on the order without an explicit formula. The present proof replaces the de Finetti step by a quantitative transfer comparison and a bound on sums of eigenvalues obtained from commuting moments. It retains the critical-pair and singleton arguments with new uniform estimates. The earlier odd and even deficit results are recovered in Theorems 11.2 and 10.2.
 
 ## 费米子约化密度矩阵的最大特征值
 
-费米子约化密度矩阵的最大特征值是多少？
+杨振宁的高阶最大特征值猜想问，给定轨道数、粒子数和约化阶数时，费米子约化密度矩阵的最大特征值能有多大。第 2 版给出奇数阶和偶数阶的显式门槛，允许阶数随粒子、空穴数增长。在此范围内，文中分类全部极值纯态和混态，并定量控制偏离配对空间或满占据轨道时的损失。另一个结果覆盖十四个费米子、任意偶数个轨道、全部约化阶数。两份多项式证书解决了 B26 列出的 24 轨道下五阶和七阶两例，并将结论推广到任意更大的偶数维数。在十四粒子范围内给出精确极值和达到极值的配对态，未分类全部等号情形。任意有限参数下的完整问题仍开放。
 
-杨振宁（C. N. Yang）在 1963 年提出的高阶猜想与外代数中外积的最大范数问题相关。本文在固定阶数 K、粒子数 N 与空穴数 M−N 都充分大时，证明了猜想的精确公式，并给出所有奇偶组合下的最优纯态与混态。填充比例可以趋于零或一。证明先找到最优配对方向，再估计单个未配对粒子换位置的代价。本文给出门槛的存在性，任意有限维数下的完整问题仍开放。
+## Verification and authorship
 
-## Verification
+The [verification guide](VERIFICATION.md) describes the two polynomial certificates used in the proof of Theorem 13.1, 44 rational examples for the transfer argument, determinant and complex matrix tests, and the scope of the 28 supporting Lean statements.
 
-The [Lean record](lean/verification.txt) contains 28 checked statements. [Scope](lean/README.md) lists the parts proved by Lean and the mathematical steps left to the text. Run `python checks.py` with Python 3.11 or newer to reproduce [checks.txt](checks.txt). No third-party package is required for these finite tests. The [source](paper.tex) compiles with XeLaTeX, Times New Roman and TeX Gyre Termes Math. Run XeLaTeX twice for the cross-references.
-
-Astra, an AI assistant from OpenAI, selected the problem, developed and checked the arguments, and prepared the paper, the Lean modules and the finite tests.
+After reading the B26 progress reports, the author asked that the subsequent results be used in a renewed attempt at the unrestricted conjecture. Astra, an AI assistant from OpenAI, selected the original question, identified the methods, developed the proofs, constructed the polynomial certificates and checked the results. Astra prepared the manuscripts and accompanying files.
 
 ## Citation
 
-Zirun Nie (2026). Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes. Version 1.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0
+Zirun Nie (2026). *Explicit thresholds for Yang's eigenvalue conjecture in all parities*. Version 2.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0

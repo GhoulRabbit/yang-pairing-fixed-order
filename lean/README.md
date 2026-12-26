@@ -1,19 +1,21 @@
-# Formal verification for fermionic reduced density matrices
+# Lean verification for the paired-state argument
 
-Use Lean 4.19.0 and Mathlib at the commit in [lakefile.toml](lakefile.toml). In this directory run
+The six modules were written for [version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0). The mathematical sources and the pinned toolchain are unchanged in version 2.0. The [fresh verification record](verification.txt) lists the 28 statements and their axioms. Section references below refer to the [current paper](../paper.pdf).
 
-```sh
+Use Lean 4.19.0 and Mathlib at the revision in [lakefile.toml](lakefile.toml). In this directory run
+
+~~~sh
 lake update
 lake env python verify.py
-```
+~~~
 
-With an existing matching Mathlib build, the same test can be run using `--lean` and `LEAN_PATH`. The script compiles each source in a fresh directory, audits all 28 named propositions with `#print axioms`, and writes the [verification record](verification.txt). The aggregate file [Yang.lean](Yang.lean) imports all six proof modules.
+With a matching Mathlib build, the same test can be run with the Lean executable specified by the option --lean and dependency directories listed in LEAN_PATH. The script compiles in fresh temporary directories with warnings treated as errors and audits the axioms of the named propositions. The aggregate [Yang.lean](Yang.lean) imports all six proof modules.
 
-- [Pair](Yang/Pair.lean) verifies the three-square identity in Lemma 2.1, the resulting scalar bound and the implication for a conditional norm. Its lowercase and uppercase variables stand for the conditional root mean squares given absence and presence. Induction and phase compatibility are in the text.
-- [Counts](Yang/Counts.lean) defines the factorial expression for Y, proves the two exact ratios used in Section 5, bounds the decrement, and checks the active-site count including a possible last unpaired orbital. The natural-number arguments in the ratios are offset by one to avoid truncated subtraction.
-- [Gram](Yang/Gram.lean) proves the rectangular complex cross Gram bound in Lemma 7.1. The quantity hs2 is the squared Hilbert–Schmidt norm. The final inequality takes fourth powers to avoid square roots. Applying it to contractions and invoking Visconti's theorem are steps in the paper.
-- [Transfer](Yang/Transfer.lean) gives the real Hilbert space inequalities for the two changes of test vector in Section 6. In transfer the map is scaled so its squared norm is at most 1 + η. Apply it to multiplication or contraction on the underlying real spaces.
-- [Exchange](Yang/Exchange.lean) checks the absorption and weighted summation of the occupation losses in Lemma 5.2 and Proposition 8.1. The argument f in exchange represents the square of the quantity fᵢ in the paper. The inputs include the individual conditional loss bound and the site estimate.
-- [Gaps](Yang/Gaps.lean) checks the final scalar inequalities, including the coefficient of r² in Theorem 8.2, and the implication from positive loss to vanishing errors. In odd_gap the squared norms are divided by the leading value C. Its hypotheses are explicit small-error conditions implied by the limiting argument in Proposition 4.3.
+- [Pair](Yang/Pair.lean) checks the exact squared identity in Lemma 8.1, the scalar bound and the implication for a conditional norm. The subset induction and common phases are proved in the paper.
+- [Counts](Yang/Counts.lean) treats the factorial expression for the sharp constant, the ratios in Lemmas 8.2 and 8.3, the active-site count and the geometric decrement. Some indices are offset by one to avoid truncated subtraction on natural numbers.
+- [Gram](Yang/Gram.lean) proves a complex rectangular cross Gram inequality used in Lemma 9.3. Its final form uses fourth powers. The application to exterior contraction matrices and the two-copy estimate are in the paper.
+- [Transfer](Yang/Transfer.lean) gives real Hilbert space estimates for changes of test vector in the earlier Section 6. The same squared-loss argument appears in Lemma 9.1. The transfer matrices of the present Section 4 are a different calculation.
+- [Exchange](Yang/Exchange.lean) checks absorption and weighted summation for occupation losses, used in the arguments of Lemma 8.3 and Proposition 10.1. The individual block bounds are proved in the text.
+- [Gaps](Yang/Gaps.lean) proves scalar implications under the explicit hypotheses in that file, including the deficit absorption in Theorem 8.2 of version 1.0. Version 2.0 gives new uniform coefficients for both parities. Their derivations are in Sections 10 and 11.
 
-These statements cover parts of the proof. The exterior algebra representation, de Finetti input, Hilbert–Schmidt input, limiting arguments, and classification of extremizers remain in the [mathematical text](../paper.pdf). The separate [finite checks](../checks.py) test the determinant signs and normalizations in small dimensions.
+The [verification guide](../VERIFICATION.md) distinguishes these checks from the new rational certificates, numerical tests and paper proofs.

@@ -1,0 +1,4 @@
+Rational constant envelopes for Sections 4-11: passed
+Exact transfer inverses and first-row comparisons: 24
+Positive rational dual certificates and corruption controls: 44
+All rational checks passed.

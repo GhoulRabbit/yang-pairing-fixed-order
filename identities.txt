@@ -1,0 +1,8 @@
+Normal ordering on monomials 7 823680
+Torus compression on basis 8 32768 blocked 29487 one-singleton exchanges 432
+Torus compression on basis 9 131072 blocked 121230 one-singleton exchanges 648
+Torus compression on basis 10 524288 blocked 494763 one-singleton exchanges 2160
+Odd anticommutator test vectors: 332
+Matrix comparisons: 1756
+All normalized residuals below 1e-10.
+All identity checks passed.

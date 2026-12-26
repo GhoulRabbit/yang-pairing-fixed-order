@@ -1,0 +1,14 @@
+  Color -1    19 sectors
+  Color  0    19 sectors
+  Color  2    44 sectors
+  341 positive definite blocks and negative controls
+  123 coefficient identities, target degree 4
+  22 positive weights
+PASS K=7, N=14, even M>=24
+  Color -1    19 sectors
+  Color  0    42 sectors
+  Color  2    58 sectors
+  238 positive definite blocks and negative controls
+  100 coefficient identities, target degree 5
+  36 positive weights
+PASS K=5, N=14, even M>=24

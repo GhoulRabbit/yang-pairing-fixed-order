@@ -13,13 +13,18 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\Rea}{\operatorname{Re}}
 \newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
 \newcommand{\T}{\mathbb T}
 \newcommand{\HH}{\mathcal H}
-\newcommand{\op}{\mathrm{op}}
 \newcommand{\dd}{\,d}
-\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\id}{\mathrm{Id}}
 \newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
-\hypersetup{pdftitle={Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes},pdfauthor={Zirun Nie}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\sV}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Q}{\mathcal Q}
+\hypersetup{pdftitle={Explicit thresholds for Yang's eigenvalue conjecture in all parities},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
@@ -28,660 +33,1128 @@
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for fixed order\\ and sufficiently many particles and holes\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Explicit thresholds for Yang's eigenvalue\\ conjecture in all parities\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 17 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We prove the exact bound conjectured by C.~N. Yang for the largest eigenvalue of a fermionic reduced density matrix of any fixed order $K$, once the numbers of particles and holes are both sufficiently large in terms of $K$. The bound holds without a restriction on the filling fraction. We give the value for every parity of the three exterior degrees and classify the pure and mixed maximizers. Reuvers's operator-norm de Finetti theorem locates a nearly optimal pair function. At a critical pair function the components with two unpaired orbitals are orthogonal to a lower pair power. We combine this cancellation with a count of singly occupied sites, using Visconti's Hilbert--Schmidt estimate on just those sites. At even order the squared mass outside the paired sector is bounded by $(2+o(1))$ times the normalized deficit as the deficit tends to zero and the numbers of particles and holes grow. For odd order a joint estimate for exterior multiplication and contraction first forces a fully occupied orbital.
+We prove C.~N. Yang's conjectured largest eigenvalue for every reduction of fourteen fermions in arbitrary even dimension, including the two cases at 24 orbitals singled out in Open Quantum Problems B26. Independently we prove the sharp bound for a reduction of $N$ fermions on $M$ orbitals to $K=2k+\tau\ge2$ particles whenever $\min\{\lfloor(N-K)/2\rfloor,\lfloor(M-N)/2\rfloor\}\ge10^{23}k^3(1+\tau\log k)$, with $\tau\in\{0,1\}$. This explicit threshold covers all parities without a restriction on the filling fraction. In this range we classify the pure and mixed maximizers and prove quantitative stability. For even order we retain two terms of a positive representation due to Zhang and Cui. For odd order we bound the sum of the first $4k$ eigenvalues at order $2k$ by integrating symmetric products of commuting contractions. The fourteen-particle result uses two polynomial certificates for three copies of the one-particle space, with dimension as a free parameter.
 
-\section{Largest eigenvalues of fermionic reduced density matrices}
+\section{Largest eigenvalues of fermionic density matrices}
 
-Let $H$ be a complex Hilbert space of dimension $M$ and $2\le K\le N\le M$. We normalize exterior multiplication so that the increasing products of an orthonormal basis are orthonormal. For a form $p$ write $L_p X=p\wedge X$ and $a(p)=L_p^*$. The $K$-particle density matrix of a unit $N$-particle vector $Z$ is given by
+Yang asked how large an eigenvalue of a reduced density matrix of fermions can be. For even particle and orbital counts, an equal superposition of complete pairs attains the largest two-particle eigenvalue \cite{Yang62,Yang63}. For a reduction to $K$ particles the conjectured value depends on whether $K$ is even or odd. In the formulation of Reuvers \cite[Section II.5]{Reuvers} and Open Quantum Problems B26 \cite{B26}, both $N$ and $M$ are even. The first version of this paper \cite{Nie} proved the formula for fixed $K$ and sufficiently many particles and holes in all parities. We now give a threshold that permits $K$ to grow. This answers the request in B26 for an explicit threshold at odd orders.
+
+A second result concerns a different range. At $N=14$ and $M=24$ the bounds for $K=5,7$ are $63/11$ and $224/33$. These are the first two open odd cuts listed in B26. Theorem~\ref{fourteentheorem} treats both cuts for every even $M\ge24$, and hence all cuts for fourteen particles in every even dimension. It uses the two three-color identities of Kuprel \cite{Kuprel} at a maximizer for the cut under consideration. The dimension enters some of the resulting matrix coefficients through factorials of unbounded order. By placing the additional indices in a single symmetric power we reduce the ratios of these factorials to polynomials of degree at most two.
+
+Let $H$ be a complex Hilbert space of dimension $M$, with $2\le K\le N\le M$. Increasing basis products are orthonormal in $\bigwedge H$. Write $L_f X=f\wedge X$, $a(f)=L_f^*$ and $a_i=a(e_i)$ for an orthonormal basis $(e_i)$. For an increasing list $I$ put $a_I=a(e_I)$. We use inner products linear in the second argument. The particle density of a unit $n$-form $U$ is defined by
 \[
-   \langle p,\gamma_Z^{(K)}p\rangle=\|a(p)Z\|^2,\qquad
-   \Tr\gamma_Z^{(K)}=\binom NK .
+ \langle f,\gamma_U^{(j)} f\rangle=\|a(f)U\|^2,\qquad
+ \Tr\gamma_U^{(j)}=\binom nj .
 \]
-For mixed states the definition extends by linearity. In this normalization the largest possible eigenvalue over all states is
-\begin{equation}\label{eq:ext}
- D_K(M,N)=\max_{\|\Phi\|=\|X\|=1}\|\Phi\wedge X\|^2,\qquad
- \Phi\in\wedge^K H,\quad X\in\wedge^{N-K}H .
+Set $\gamma_U^{(0)}=1$ and take the density to be zero for $j>n$. In particular
+\begin{equation}\label{density}
+ \gamma_U^{(j)}=\sum_{|I|=n-j}Q_{a_I U},\qquad Q_w=|w\rangle\langle w|.
 \end{equation}
-Indeed one may maximize $|\langle Z,\Phi\wedge X\rangle|$ first over $X$ or first over $Z$, and mixed states give the same supremum by convexity.
+Indeed both sides give the same quadratic form by expanding $a(f)U$ in the determinant basis. The nonzero spectra at $j$ and $n-j$ agree by transposing the signed coefficient matrix of the two degrees.
 
-\begin{theorem}\label{th:main}
-Fix $K\ge2$. Put $L=N-K$, $B=M-N$, and write
+Write $L=N-K$ and $B=M-N$. Let $D(K,L,B)$ be the maximum of $\|f\wedge X\|^2$ on unit forms of degrees $K,L$. By duality this is the largest possible eigenvalue of the $K$-particle density at particle number $N=K+L$. The density extends linearly to mixed states. The maximum is unchanged by convexity of the largest eigenvalue. Complementation by the conjugate-linear Hodge isometry identifies $D$ with the maximum of the squared volume coefficient of a product of three unit forms of degrees $K,L,B$. In particular $D$ is symmetric in the three arguments.
+
+\begin{theorem}\label{main}
+Let $K=2k+\tau$, $L=2a+\ep$, $B=2b+\eta$ with $\tau,\ep,\eta\in\{0,1\}$ and $k\ge1$. Use natural logarithms. If
+\begin{equation}\label{range}
+             \min(a,b)\ \ge\ 10^{23}k^3(1+\tau\log k) ,
+\end{equation}
+then
 \[
- K=2k+\tau,\qquad L=2a+\varepsilon,\qquad B=2b+\eta,
- \qquad \tau,\varepsilon,\eta\in\{0,1\}.
+ D(K,L,B)= Y(k,a,b)
+ :=\frac{(k+a)!(k+b)!(a+b)!}{k!\,a!\,b!\,(k+a+b)!}.
 \]
-There is a finite $s_K$ such that for $\min(L,B)\ge s_K$,
-\begin{equation}\label{eq:Y}
- D_K(M,N)=Y(k,a,b)
- :=\frac{(k+a)!\,(k+b)!\,(a+b)!}{k!\,a!\,b!\,(k+a+b)!}.
-\end{equation}
-Set $m=k+a+b$. Choose $m$ disjoint orthonormal pairs, and let $F_j(E)$ be the unit equal superposition of all products of $j$ complete pairs. In the orthogonal complement choose distinct additional basis orbitals for the nonzero bits $\tau,\varepsilon,\eta$. Write $v,w,s$ for the corresponding factors of degrees $\tau,\varepsilon,\eta$, respectively, using the scalar $1$ for a zero bit. Up to a choice of orthonormal basis and constant phases, all maximizing pairs in \eqref{eq:ext} are
-\begin{equation}\label{eq:family}
-  \Phi=v\wedge F_k(E),\qquad
-  X=w\wedge F_a(E).
-\end{equation}
-The pure states attaining the largest eigenvalue are precisely the unit vectors
-$v\wedge w\wedge F_{k+a}(E)$ in these bases.
+Choose $m=k+a+b$ orthonormal pairs, write $E_j=e_j\wedge e_{\bar j}$, and set
+\[
+ F_t=\binom mt^{-1/2}\sum_{|I|=t}\prod_{j\in I} E_j .
+\]
+For the three remainders $(\tau,\ep,\eta)$ choose factors $v,w,s$, respectively. Use a distinct remaining basis orbital for each remainder one and the scalar $1$ for each remainder zero. Up to basis change and phases, all maximizing inputs and their normalized output are
+\[
+             f=v\wedge F_k,\qquad X=w\wedge F_a,\qquad
+             Z=v\wedge w\wedge F_{k+a}.
+\]
 \end{theorem}
 
-When $M=2m_0$ and $N=2n$, the formula becomes
+The example gives the lower bound without a size assumption. Each full-pair monomial of size $k+a$ has $\binom{k+a}{k}$ decompositions, all with positive sign. Thus the squared norm is $\binom{k+a}{k}^2\binom m{k+a}/(\binom mk\binom ma)=Y(k,a,b)$. For the threshold $s_K$ on $\min(N-K,M-N)$ in \cite{Nie}, one may now take $2\lceil10^{23}k^3(1+\tau\log k)\rceil$. If $M=2m_0$, $N=2n$, the even and odd answers are respectively
 \[
- D_{2k}(M,N)=
- \frac{\binom nk\binom{m_0-n+k}k}{\binom{m_0}k},\qquad
- D_{2k+1}(M,N)=
- \frac{\binom{n-1}k\binom{m_0-n+k}k}{\binom{m_0-1}k}.
+  \binom nk\binom{m_0-n+k}k\bigg/\binom{m_0}k,\qquad
+  \binom{n-1}k\binom{m_0-n+k}k\bigg/\binom{m_0-1}k.
 \]
-In the second case the extra two occupied orbitals form one filled pair. These are Yang's proposed values \cite{Yang63,CLR,B26}. The threshold here is qualitative. The theorem leaves open the unrestricted finite problem, including the case of fixed small $N-K$ and unbounded dimension.
+The extra occupied orbitals in the second case form a filled pair. These are the values in the formulation of Yang's conjecture in \cite{Reuvers,B26}. The unrestricted finite problem remains open.
 
-\head{The size of the difficulty.}
-For even $K$ take $N-K\le M-N$ by complementation and write $P=N(1-N/M)/2$. Already for $K=4$ there are two different effects. At even particle number and dimension a configuration with two singly occupied sites has one fewer pair to distribute and one fewer vacant pair site. The relative loss in the best paired bound is of order $1/N$ at half filling. Yet a four-form can contain a piece with just two unpaired orbitals and that piece acts to first order in its amplitude. A relative operator error of order $N^{-1/2}$ exceeds the loss one needs to detect.
+\head{Prior results and the range of the theorem.}
+For the equivalent Schmidt coefficient problem see \cite{CLR,Schmidt}. Luo \cite{Luo} obtained sufficient conditions involving a fixed paired subspace. Reuvers \cite[Theorems 7 and 8]{Reuvers} proved the leading term for fixed order by a quantitative de Finetti theorem for fermion pairs. Our proof in \cite{Nie} used that theorem to locate an almost optimal pair function.
 
-Our argument uses the loss itself as a weight. In a suitable basis write $\Phi=\alpha A+rR$ with $A$ paired and $R$ orthogonal to the paired subspace, both of norm one when present. Put
+For even $M,N,K$, Zhang and Cui \cite{wide,ZC} proved a cubic threshold with a much smaller constant. In particular it suffices in their result to take $a,b\ge k+\max_{1\le i\le2k}i^2(2k+1-i)$. Their subsequent work covers all even cuts through 68 orbitals or 32 particles, and through 36 particles in 70 orbitals. For even $M,N$, Gallardo Loya \cite{GL} and Kuprel \cite{Kuprel} proved the three-particle case, giving the four-particle case also by a comparison of consecutive degrees. Kuprel covers all cuts through 22 orbitals or twelve particles. Our main extensions concern triples with at least one odd degree. The new proof replaces the de Finetti step in \cite{Nie} by two-copy inequalities and a moment bound. It keeps the critical pair and the estimates for singly occupied sites, with constants independent of $k$ in the final comparison. Theorems~\ref{evenstability} and \ref{oddstability} quantify the loss away from the paired and occupied-orbital configurations, respectively.
+
+\head{A quantitative use of the even problem.}
+Suppose $K=4$ and $L$ is odd. Adding a new orbital to the input changes $L$ to the next even degree without changing the product norm. The even estimate with this new degree is larger than the conjectured value. However the small difference controls the first two constraints in a positive representation of the even deficit. This gives an almost maximal inner product between the two-particle densities of the two factors. A bound for the sum of the first sixteen pair occupations of the second factor then forces the first factor to have a pair occupation close to two. The same argument for $K=2k$ uses $4k^2$ pair occupations. We give the transfer argument of Zhang and Cui in the small-parameter regime with an explicit lower bound on the first two multipliers.
+
+The remaining error has to be removed even when the loss from one broken pair is arbitrarily small. For $K=4$, the component $e_{\bar1}\wedge e_2\wedge g$, with $g$ paired on other sites, can turn a singleton at site 1 into a singleton at site 2 while filling the first pair. Counting singletons misses this transition. Lemma~\ref{exchange} estimates how often the first pair is full at the output. This allows us to bound the matrix element of every unpaired perturbation by the square root of a loss that vanishes for the paired state.
+
+For $K=2k+1$ the odd anticommutator requires a sum of $4k$ eigenvalues at order $2k$. In that estimate we compare symmetric words of length proportional to $k$. An error of order $1/s$ at length $s$ is the source of the logarithm in \eqref{range}. A near-maximal odd form must then occupy one orbital almost completely. Theorem~\ref{oddstability} shows that the squared norm loses at least $10^{-3}$ of the optimal value times the sum of the missing occupation in the odd form and the unwanted occupation in the other input. Removing it reduces a maximum to the even case.
+
+\section{Algebraic estimates}
+
+\begin{lemma}[Normal ordering]\label{wick}
+If $g,f$ have degrees $r,p$, then
 \[
- \delta=1-\Rea\langle Z,A\wedge X\rangle/\sqrt{Y}.
+ a(g)L_f=\sum_{d=0}^{\min(r,p)}
+ (-1)^{(r-d)(p-d)}\sum_{|I|=d} L_{a_I f} a(a_I g).
 \]
-Write $\Delta=1-\Rea\langle Z,\Phi\wedge X\rangle/\sqrt Y$ and $\Delta_+=\max(\Delta,0)$. The central estimate, Proposition~\ref{prop:cross} with Lemma~\ref{lem:tangent}, gives
-\[
- \frac{|\langle Z,R\wedge X\rangle|}{\sqrt Y}
- \le C_k'\left(\sqrt{\Delta_+}+P^{-1/4}\right)\sqrt\delta .
-\] This holds even when $\delta$ is arbitrarily small on the scale $1/N$. Since $1-\alpha\ge r^2/2$, it rules out a gain from $R$. For odd $L$, one singly occupied site is free. For example, the four-form $e_{\bar1}\wedge e_2\wedge p$ acting on $e_1\wedge x$ gives, up to sign, the full pair $e_1\wedge e_{\bar1}$, a new singleton $e_2$, and $p\wedge x$ when $p,x$ consist of pairs on other sites. Just counting singletons misses this transition. A separate two-block estimate measures how often the original site is fully occupied in the output.
-
-\head{Earlier results.}
-Yang proved the pair bound and proposed the higher values \cite{Yang62,Yang63}. Luo \cite[Theorems 1 and 2]{Luo} gave sufficient conditions with one of the forms in a fixed paired subspace. For the formulation by largest Schmidt coefficient see \cite{CLR,Schmidt}. For the paired subspace the sharp convolution inequality is contained in \cite{Roos}, and \cite[Section II.5]{Reuvers} also reports a result of Visconti for hard-core bosons. The two analytic inputs here are Reuvers's approximation of even density matrices in operator norm \cite[Theorem 7(i)]{Reuvers} and Visconti's Hilbert--Schmidt bound \cite[Theorem 1]{Visconti}. Reuvers already obtains the leading term with error $O_K(N^{k-1/2})$ \cite[Theorem 8]{Reuvers}. We use the approximation on the smaller of two complementary sectors and at two successive even orders. Its role is to exclude competing directions. The final comparison at the much smaller scale $\delta$ uses no improvement of that approximation.
-
-\section{Multiplication by a paired form}\label{sec:paired}
-
-Write $Y=Y(k,a,b)$ as in \eqref{eq:Y}. We need both the exact constant on subsets and the cost of losing one site. For a two-dimensional site with basis $e_i,e_{\bar i}$ put $E_i=e_i\wedge e_{\bar i}$. The $E_i$ commute and $E_i^2=0$. If $I$ is a set of sites, write $E_I=\prod_{i\in I} E_i$. On $m$ sites, set
-\[
- F_j(E)=\binom mj^{-1/2}\sum_{|I|=j}E_I .
-\]
-A form made up entirely of such monomials will be called paired in this basis.
-
-\begin{lemma}[Subset convolution]\label{lem:subset}
-On $m=k+a+b$ sites let $A$ and $X$ be unit paired forms of degrees $2k,2a$. Then
-\[
- \|A\wedge X\|^2\le Y(k,a,b).
-\]
-Equality holds for $F_k(E),F_a(E)$. If $k,a,b>0$, these are all equality cases up to constant phases and a common choice of phases for the $E_i$.
+For every form $g$ of degree $r$ we have
+$\sum_{|I|=d}\|a_I g\|^2=\binom rd\|g\|^2$.
 \end{lemma}
-
-This inequality follows from Roos \cite[Theorem 4.1]{Roos} by taking absolute values. We give a short proof to record the complex equality statement and the loss in each coordinate.
-
 \begin{proof}
-By duality and complementation it suffices to bound
-$\big|\sum_{I\sqcup J\sqcup T=[m]} A_I X_J W_T\big|$ for a third unit array $W$ of degree $b$. Here and below the three sizes are $k,a,b$ in that order. For arrays of constant positive entries the sum is
-\[
- \frac{m!}{k!\,a!\,b!}\,
- \left[\binom mk\binom ma\binom mb\right]^{-1/2}
- =\sqrt{Y(k,a,b)} .
-\]
-Divide each array by the corresponding constant entry. We must show that the expectation of the product over uniform partitions is at most one in absolute value if each array has mean square one. We can take absolute values first.
+By sesquilinearity take two basis products. Move their common list $C$ to the front, producing the same factor on both sides. The middle product $a_C L_{e_C}$ equals $\prod_{i\in C}(1-L_{e_i}a_i)$. Expand it, indexing by the subset $I$ on which the scalar was chosen. Moving the surviving creators to the left and the annihilators to the right gives the sign $(-1)^{(r-|I|)(p-|I|)}$, including the signs of the $|C|-|I|$ number operators. The signs from removing $I$ from the common list occur twice. This proves the identity. Counting subsets in each determinant gives the last assertion.
+\end{proof}
 
-Induct on $m$. A zero size gives Cauchy--Schwarz. Otherwise single out one site and let $x,X'$ be the conditional root mean squares of the first array when this site is absent and present, respectively. Use $y,Y'$ and $z,Z'$ for the other two. Conditional on the part receiving the site, the remaining partition is uniform. By induction the expectation is at most $F/m$, where
+\begin{lemma}[Two copies]\label{purity}
+For a unit $n$-form $U$ and $1\le j\le n$,
 \[
- F=(kX'y+axY')z+bxyZ'.
+                    \|\gamma_U^{(j)}\|_{\HS}\le(\mathrm e n/j)^{j/2}.
 \]
-Put $U=k(X')^2+(a+b)x^2$, $V=a(Y')^2+(k+b)y^2$ and $W'=b(Z')^2+(k+a)z^2$. Each equals $m$. Expanding gives
+\end{lemma}
+\begin{proof}
+On two copies of $H$ apply the matrix
+$A_t=\left(\begin{smallmatrix}1&\sqrt t\\-\sqrt t&1\end{smallmatrix}\right)$
+to the copy index, with $t>0$. For $V=U_1\wedge U_2$ on the two copies,
+\begin{equation}\label{rotation}
+ \langle V,\bigwedge(A_t\otimes\id_H)V\rangle
+      =\sum_{j=0}^n t^j\Tr[(\gamma_U^{(j)})^2].
+\end{equation}
+Indeed $j$ particles must switch in each direction to restore both degrees. Write $U=\sum_I u_I e_I$ and $u_{S,T}=\langle e_S\wedge e_T,U\rangle$. Moving the exchanged lists of size $j$ past one another costs $(-1)^{j^2}$, cancelling the sign $(-1)^j$ in $A_t$. The coefficient is therefore
+\[
+ \sum_{|S|=|S'|=j}
+ \sum_{|T|=|T'|=n-j}\overline{u_{S',T}u_{S,T'}}u_{S,T}u_{S',T'},
+\]
+which gives \eqref{rotation}. Since $A_t^*A_t=(1+t)\id$, the sum is at most $(1+t)^n$. Take $t=j/n$ and retain one nonnegative term.
+\end{proof}
+The same two-copy polynomial occurs in \cite{Kuprel}. For the order $n^{j/2}$ of the Hilbert--Schmidt bound see \cite{Visconti}.
+
+\begin{lemma}[Consecutive degrees {\cite{GL,Kuprel}}]\label{transfer}
+For $p\ge2$ and $M=p+l+b'$,
+\[
+ D(p,l,b')\le\frac{(p+l)(p+b')}{pM}\,D(p-1,l+1,b').
+\]
+\end{lemma}
+\begin{proof}
+For unit forms $f,X$ of degrees $p,l$ choose a basis with $\|a_i X\|^2=l/M$ for all $i$ by applying a discrete Fourier matrix to an eigenbasis of $\gamma_X^{(1)}$. Write $P_i=L_{e_i}a_i$, $V=f\wedge X$, $V_i=(P_i f)\wedge X$. Then $P_iV_i=V_i$, $\sum_i V_i=pV$ and
+$\|V_i\|^2\le D(p-1,l+1,b')(1-l/M)\|a_i f\|^2$
+by moving $e_i$ into $X$. Apply Cauchy--Schwarz to $\sum_i\langle V_i,P_i V\rangle=p\|V\|^2$ and use $\sum_i\|P_i V\|^2=(p+l)\|V\|^2$.
+\end{proof}
+
+\section{Successive moments of commuting operators}
+
+The directional commutator of a single normalized combination of contractions can be much smaller than the norm of the full matrix of commutators. A word of length $s$ in commuting operators is symmetric in $s$ indices. Integrating a polynomial of this word allows us to pay a factor $1+2h/s$ in the directional bound. All spaces in the next lemma are finite dimensional.
+
+\begin{lemma}\label{mom}
+Let $B_1,\ldots,B_h$ be commuting operators on a graded Hilbert space, each shifting degree by the same integer. Write $T=\sum_i B_i^*B_i$, $B_z=\sum_i z_i B_i$. Start with a unit vector $X$ of one degree and let $n\ge1$. For all unit $z\in\C^h$ suppose that
+\[
+ \|B_z\|^2\le A
+\]
+on the first $n$ input degrees reached, including the initial one, and
+\begin{equation}\label{comm}
+                 \|[B_z,B_z^*]\|\le d
+\end{equation}
+on the corresponding output degrees. Then
+\begin{equation}\label{momresult}
+ \langle X,TX\rangle
+ \le \big(1+(h-1)/n\big)A+\big(n+2h(1+\log n)\big)d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a word $\mathbf a$ of length $s$ put $W_{\mathbf a}=B_{a_1}\cdots B_{a_s}X$ and $c_s=\sum_{|\mathbf a|=s}\|W_{\mathbf a}\|^2$, so $c_0=1$. Set $C_{ij}=[B_i,B_j^*]$. Expanding $T^2$ and commuting the $B_i$ gives
+\[
+ \sum_{ij}\|B_iB_j V\|^2
+   =\|TV\|^2-\sum_{ij}\langle B_i V,C_{ij} B_j V\rangle.
+\]
+Summing on words of length $s-1$ and applying Cauchy--Schwarz gives
+\[
+ c_{s+1}\ge c_s^2/c_{s-1}-G_s,\quad
+ G_s=\sum_{|\mathbf a|=s-1}\sum_{ij}
+        \langle W_{i\mathbf a}, C_{ij}W_{j\mathbf a}\rangle
+\]
+when $1\le s<n$ and $c_{s-1}>0$.
+
+Take probability measure on the complex unit sphere. Write
+$D_s=\binom{h+s-1}s$ and $V_z=B_z^s X$. Then
+\begin{align}
+ D_s\int\|V_z\|^2\dd z &=c_s ,\label{moment0}\\
+ (h+s)D_s\int\langle V_z,[B_z,B_z^*]V_z\rangle\dd z
+   &=sG_s+\sum_{|\mathbf a|=s}
+       \left\langle W_{\mathbf a},\sum_i C_{ii}W_{\mathbf a}\right\rangle .
+       \label{moment1}
+\end{align}
+To verify the identities, the average of $\prod_{\ell=1}^q z_{i_\ell}\overline{z_{j_\ell}}$ is the number of permutations matching the two lists divided by $h(h+1)\cdots(h+q-1)$. This follows by integrating independent standard complex Gaussians in polar coordinates, since a monomial of multiplicities $\alpha$ has squared Gaussian norm $\alpha!$. In \eqref{moment0} the $s!$ permutations all contribute the same sum. In \eqref{moment1} expand the commutator as $\sum z_i\overline{z_j} C_{ij}$. The $s!$ matches pairing the extra coordinates with each other give the diagonal term. Each of the other $s\cdot s!$ matches gives $G_s$ by symmetry of the word.
+
+By \eqref{comm} we obtain $G_s\le(1+2h/s)d c_s$. Thus the successive ratios $c_{s+1}/c_s$ fall by at most $(1+2h/s)d$ from $c_s/c_{s-1}$ while the denominators are positive. The total loss through $s=n-1$ is at most $(n+2h(1+\log n))d$. If $c_1$ is no larger than this, the claim follows. Otherwise all terms through $c_n$ are positive. Applying the directional norm bound to the last factor in \eqref{moment0} for $s=n$ gives
+$c_n/c_{n-1}\le A D_n/D_{n-1}=A(h+n-1)/n$ and proves \eqref{momresult}.
+\end{proof}
+
+\section{A quantitative two-copy comparison}
+
+We first work with even degrees $p=2j,2A,2B$ summing to the dimension. In this section write $f,X$ for unit forms of degrees $p,2A$. Define
+\[
+ T_i=\Tr(\gamma_f^{(i)}\gamma_X^{(i)}),\qquad
+ U_i=\Tr(\gamma_f^{(i)}\gamma_{*X}^{(i)}),\qquad
+ V=\|f\wedge X\|^2 .
+\]
+The following proof uses the two transfer systems and their scaling from Zhang and Cui \cite{wide,ZC}. We keep a quantitative part of the positive representation.
+
+\begin{proposition}\label{dual}
+Suppose $j\ge1$ and $\min(A,B)\ge10^6 j^3$. Then $V\le Y(j,A,B)$ and
+\begin{equation}\label{dualest}
+ \max(T_2,U_2)\ge
+ \frac{p}{4\zeta}\left(1-2\frac{Y(j,A,B)-V}{Y(j,A,B)}\right),
+ \qquad \zeta=\frac1{2B}+\frac1{2(A-j)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $0\le i\le p$,
+\begin{equation}\label{change}
+ U_i=\sum_{l=0}^i(-1)^l\binom{p-l}{i-l}T_l,\qquad U_p=V.
+\end{equation}
+Indeed $\|g\wedge X\|=\|a(g)*X\|$ by signed complementation, as one checks on basis products. Thus $U_i$ is the sum of $\|(a_J f)\wedge X\|^2$ over $|J|=p-i$ by \eqref{density}. Apply Lemma~\ref{wick} and count the choices of the first $p-i$ indices among the $p-l$ removed indices.
+
+\head{Transfer rows.}
+For $(d,W)=(B,T)$ or $(A-j,U)$ and $0\le l\le p$ put
+\begin{equation}\label{qrows}
+ Q_l^{(d)}(W)=\sum_{r=l}^p
+  \frac{(-1)^{r-l}\binom rl^2}{\binom{2d+l+r+1}{r-l}}W_r .
+\end{equation}
+We claim that all these expressions are nonnegative, with equality at every odd $l$ on the common paired powers $F_j,F_A$. In addition,
+\begin{equation}\label{firstrow}
+        W_1\le Q_1^{(d)}(W)+\frac{4W_2}{2d+4}.
+\end{equation}
+
+To verify this, use $Y_0=*X$ or $X$ respectively, of degree $c=p+2d$, and place $f,Y_0$ in two consecutive copies of the orbitals. Let $E$ be the derivation moving a second-copy orbital to the first and zero on the first copy, and $D=E^*$ the reverse. The commutator $[D,E]$ is the second degree minus the first. Split the space in bidegree $(p,c)$ orthogonally into terms $E^{p-s}v_s$ with $Dv_s=0$ and $v_s$ of degrees $(s,p+c-s)$. This follows by recursively splitting off $\ker D$ and $\operatorname{im} E$. The formula
+\[
+        D E^a v_s=a(p+c-2s-a+1)E^{a-1}v_s
+\]
+follows from the commutator and proves orthogonality for distinct $s$ by adjunction. Write $w_s$ for the squared norms of the components of $f_1\wedge (Y_0)_2$.
+
+The vector $D^i/i!$ applied to this product is the coefficient of $t^i$ under the substitution $e_r^{(1)}\mapsto e_r^{(1)}+t e_r^{(2)}$. For each remaining first-copy determinant $J$ the second-copy coefficient is $(a_J f)\wedge Y_0$. Hence its squared norm summed over $J$ is $W_i$. The commutation formula gives
+\[
+ W_i=\sum_{s=0}^p\binom{p-s}i\binom{c-s+i}i w_s
+     =\sum_{l=i}^p\frac{\binom li^2}{\binom{2d+2l}{l-i}}q_l,
+ \qquad q_l=\binom{2d+2l}{l}w_{p-l}.
+\]
+The inverse is \eqref{qrows}. Indeed the coefficient of $q_{l+n}$ in that expression, divided by $\binom{l+n}l^2$, is
+\[
+ \frac{n!(z+1)!}{(z+2n)!}\sum_{i=0}^n(-1)^i\binom ni
+               \frac{(z+n+i)!}{(z+1+i)!},\qquad z=2d+2l .
+\]
+It equals one at $n=0$ and vanishes by finite differences for $n>0$. This proves positivity. For $l\ge2$ the ratio of the coefficients of $q_l$ in $W_1,W_2$ is $4/((l-1)(2d+l+2))$, proving \eqref{firstrow}.
+
+On paired powers let $x,z$ be the two copies of $\sum_r E_r$ in the notation of Theorem~\ref{main}, and put $y=Ez=Dx$. Then $Ex=Dz=0$, $Ey=2x$, $Dy=2z$. In formal homogeneous polynomials in $x,y,z$ of degree $m^{\prime}=j+c/2$ a basis is
+\[
+ E^a\big(z^{m^{\prime}-2s}(y^2-4xz)^s\big),
+ \qquad 0\le 2s\le m^{\prime},\quad 0\le a\le 2m^{\prime}-4s .
+\]
+The initial vectors are killed by $D$ and have even first degree $2s$. Within a bidegree, linear independence follows by applying the largest occurring power of $D$ using the commutation formula. The total count is $\binom{m^{\prime}+2}2$. Substitution in the exterior algebra intertwines both derivations. Thus $x^j z^{c/2}$ has only even starts, which proves vanishing at odd $l$ for both systems since $*F_A$ is also a paired power.
+
+\head{Bounds on the first multipliers.}
+Set $\alpha=1/(2B\zeta)$, $\beta=1/(2(A-j)\zeta)$, so $\alpha+\beta=1$. Put
+\[
+ s_0=1,\qquad s_i/s_{i-1}=
+ \begin{cases}p+1-i&i\ {\rm odd},\\1/(i^2\zeta)&i\ {\rm even}.\end{cases}
+\]
+Use coordinates $v_i=T_i/s_i$ and call columns $2a,2a+1$ level $a$. For $0\le a<j$ let $R_a,S_a$ be the rows
+\[
+       Q_{2a+1}^{(B)}(T)/s_{2a+1},\qquad
+       Q_{2a+1}^{(A-j)}(U)/s_{2a+1}
+\]
+acting on $v$, and set $S_j=U_p/s_p$. The leading rows, with notation $A_a'=v_{2a}$, $B_a'=v_{2a+1}$, are
+\[
+ R_a^0=B_a'-\alpha A_{a+1}',\qquad
+ S_a^0=A_a'-B_a'-\beta A_{a+1}',\qquad S_j^0=A_j'.
+\]
+
+For a matrix mapping levels to levels, weight the absolute entry at row level $b$, column level $a$ by $2^{|a-b|}$ and use the maximum column sum, denoted by $\|\cdot\|_w$. This norm is submultiplicative by the triangle inequality. We verify that the full matrix of rows differs from the leading matrix by at most $100e_0$ in this norm, where $e_0=p^3\zeta<10^{-5}$.
+
+First, \eqref{change} on the scaled coordinates has matrix $\exp(M_0)J$ where $J_{ii}=(-1)^i$ and $M_0$ has just the subdiagonal entries $(M_0)_{i,i-1}=1$ at odd $i$, $i^2(p+1-i)\zeta$ at even $i$. Indeed the products of consecutive entries divided by the factorial of the distance give the scaled binomial coefficients. Setting the even entries to zero gives the leading change $A_a', A_a'-B_a'$ of norm at most two. Each alternating pair of steps costs at most $2e_0$ including level weights. The omitted terms cost at most
+$2e_0+\sum_{r\ge2}(2e_0)^{\lfloor r/2\rfloor}/r!\le 5e_0$.
+
+Next consider \eqref{qrows} scaled in its own input coordinates and restricted to odd $l$, appending the final coordinate when needed. From column $r-1$ to $r>l$ in a given row, the ratio of successive absolute entries is
+\[
+ \frac{\theta}{(r-l)(1+(l+r+1)\theta\zeta)}
+     \begin{cases}1&r\ {\rm even},\\r^2(p+1-r)\zeta&r\ {\rm odd},\end{cases}
+ \quad \theta=\alpha\ \text{or}\ \beta .
+\]
+The first step differs from the leading coefficient in absolute value by at most $2p\zeta\le e_0$ before weighting. Each later pair contains one small factor, so the weighted total error in a column is at most
+$2e_0+2\sum_{r\ge2}(2e_0)^{\lfloor r/2\rfloor}/r!\le 8e_0$.
+The leading row matrix in its own coordinates has norm at most three. Multiplying the second system by the change matrix gives the claimed combined bound.
+
+Solve for row multipliers $x_a,y_a$ such that
+\begin{equation}\label{multipliers}
+      \sum_{a<j} x_a R_a+\sum_{a\le j}y_a S_a=v_0 .
+\end{equation}
+Linearly interpolate the full row matrix from the leading one. At the start the multipliers are all one. Require
+\[
+ 1/2\le y_0\le2,\qquad y_a/2\le x_a\le2y_a,\qquad
+                  y_a/2\le y_{a+1}\le 2y_a
+\]
+where defined. At any solution in this region the error of the leading equation at a column of level $a$ is at most $200e_0 y_a$. Thus
+\[
+ |1-y_0|\le .002 y_0,\qquad |x_a-y_a|\le .002 y_a,\qquad
+ |y_{a+1}-\alpha x_a-\beta y_a|\le .002 y_{a+1}.
+\]
+All the required inequalities are strict. The region is compact for fixed $j$, so the set of interpolation parameters admitting a solution there is closed. At any such parameter the square linear system is invertible, since otherwise a line of solutions would reach the boundary. Invertibility and strictness make the set relatively open. This gives a solution at the endpoint, with $x_0,y_0\ge1/2$.
+
+Evaluation on paired powers gives $y_j/s_p=1/Y(j,A,B)$. Since $s_1=p$, positivity in \eqref{multipliers} proves
+\[
+ 1-V/Y(j,A,B)\ge \frac{Q_1^{(B)}(T)+Q_1^{(A-j)}(U)}{2p}.
+\]
+Now use $p=T_1+U_1$ and \eqref{firstrow} to prove \eqref{dualest}.
+\end{proof}
+
+\section{Pair occupation near the even bound}
+
+For the rest of the proof put
+\[
+                   P=\frac{ab}{a+b},\qquad C_j=\frac{P^j}{j!}.
+\]
+Use the dimensionless parameter
+\[
+ \chi=\sqrt{\frac{5\cdot10^{22} k^3(1+\tau\log k)}P}\le1 ,
+\]
+where the inequality follows from \eqref{range}. We use the product formula
+\begin{equation}\label{yprod}
+ Y(j,a',b')=\frac1{j!}\prod_{i=1}^j\frac{(a'+i)(b'+i)}{a'+b'+i}.
+\end{equation}
+Each factor is between $a'b'/(a'+b')$ and $a'b'/(a'+b')+i$, and the two partial derivatives of $xy/(x+y)$ are in $[0,1]$. In particular $C_k\le Y(k,a,b)\le(1+10^{-16}\chi)C_k$.
+
+\begin{lemma}[One direction]\label{one}
+On $M'$ orbitals let $R$ be an input degree and put $P_R=R(M'-R)/(2M')$. For $1\le j\le k$, $\min(R,M'-R)\ge 10^8k^3$, a unit $2j$-form $g$, and $T_g=L_g$ or $a(g)$,
+\begin{equation}\label{oneeq}
+             \|T_g\|^2\le (P_R+5j)^j/j! .
+\end{equation}
+On $M'=M$ or $M-1$ and $|R-L|\le10k$ this is at most $(1+10^{-15}\chi)C_j$.
+\end{lemma}
+\begin{proof}
+For multiplication use the other degrees $R,M'-R-2j$. For contraction use its adjoint, with other degrees $R-2j,M'-R$. Add a separate orbital as a factor to each odd slot, keeping the absolute volume coefficient unchanged. The two resulting half-degrees differ from $R/2,(M'-R)/2$ by at most $j+1$. Hence Proposition~\ref{dual} and \eqref{yprod} give \eqref{oneeq}. The last bound follows from $|P_R-P|\le 20k$ and $(1+25k/P)^k\le1+10^{-15}\chi$.
+\end{proof}
+
+For $K=p=2k$ with $k\ge2$, take \emph{arbitrary} unit forms $f,X,Z$ of degrees $p,L,p+L$. Put
+\begin{equation}\label{defDelta}
+ Y=Y(k,a,b),\qquad
+ \Delta=1-\Rea\langle Z,f\wedge X\rangle/\sqrt Y,\qquad
+ \Delta_+=\max(\Delta,0).
+\end{equation}
+We allow for the possibility of a negative $\Delta$ until the sharp inequality is established.
+
+\begin{proposition}\label{pairforce}
+With $\lambda=\|\gamma_f^{(2)}\|$, we have
+\begin{equation}\label{pairforcebound}
+ \max(1,\lambda)\ge
+ k-4k\Delta_+-\frac{1.25\cdot10^{-10}\chi}{1+\log k}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\head{Addition of occupied and vacant orbitals.}
+Set $A=a+\ep$, $B'=b+\eta$. Add a new orbital to the input when $\ep=1$, making $X'$ of degree $2A$, and another unused orbital to the ambient space when $\eta=1$. Then $F=\|f\wedge X'\|^2=\|f\wedge X\|^2\ge(1-2\Delta_+)Y$ by Cauchy--Schwarz. The two-particle trace with $f$ is unchanged on replacing $X$ by $X'$, since $f$ avoids the new orbitals. By \eqref{yprod},
+\[
+       Y(k,A,B')/Y(k,a,b)\le(1+1/a)^k(1+1/b)^k\le1+2k/P .
+\]
+Apply Proposition~\ref{dual} to $f,X'$ with $j=k$ and $B'$ in place of $B$. We have $1/(2\zeta)\ge P-k$ and $|U_2-T_2|\le\binom p2$ by \eqref{change} and $0\le T_1\le p$. The normalized deficit for the enlarged system is at most $2k/P+2\Delta_+$. Thus $\max(T_2,U_2)\ge k(P-k)(1-4k/P-4\Delta_+)$, using nonnegativity if the right side is negative. We obtain
+\begin{equation}\label{pairlower}
+       \Tr(\gamma_f^{(2)}\gamma_X^{(2)})\ge kP-7k^2-4kP\Delta_+ .
+\end{equation}
+
+\head{Pair occupations on the input.}
+Write $v_i$ for the decreasing eigenvalues of $\gamma_X^{(2)}/P$. For $1\le h\le 4k^2$ apply Lemma~\ref{mom} to $B_i=a(g_i)/\sqrt P$ for orthonormal two-forms $g_i$ and $n=\lceil\sqrt{Ph}\rceil$. A unit combination corresponds to a unit two-form $g$. By Lemma~\ref{wick},
+\[
+          [a(g),L_g]=\id-\sum_l L_{a_l g}a(a_l g).
+\]
+The sum is positive with norm at most $\sum_l\|a_l g\|^2=2$, so $d=1/P$ works in \eqref{comm}. Every degree reached is within $2n$ of $L$ and $n\le3k\sqrt P\le P/100$. Here $M^{\prime}=M$. For contraction by a unit two-form at input degree $R$, Lemma~\ref{transfer} and the norm-one bound at degree one give the squared norm bound $R(M^{\prime}-R+2)/(2M^{\prime})\le P_R+1$. As $|P_R-P|\le n+3k$ and $n\ge6k+2$, take $A=1+3n/(2P)$ in Lemma~\ref{mom}. With $r=\sqrt{h/P}$ we have $h/n\le r$, $n/P\le1.0001r$, and $r\le10^{-10}$. Maximization over the orthonormal lists gives
+\[
+ \sum_{i\le h}v_i\le
+       1+4\sqrt{h/P}+2h(1+\log P)/P .
+\]
+
+\head{Weighted sum.}
+Let $\mu_i$ be the decreasing eigenvalues of $\gamma_f^{(2)}$. By Lemma~\ref{purity} we have $\|\mu\|_2\le\mathrm e k$, and $\sum_i\mu_i=\binom{2k}2$. Replace the first $4k^2$ weights by $\nu_i=\max(1,\mu_i)$ and discard the later ones. The dot product with $v$ increases, since the added mass is at least the discarded mass and moves to earlier places. We have $\|\nu\|_2\le\sqrt{\mathrm e^2+4}\,k<3.5k$ since $\nu_i^2\le\mu_i^2+1$, and $\|\nu\|_1\le6k^2$. Rearrangement and summation by parts give
 \begin{align*}
- (k+a)(UVW'-m F^2)
- &= W' k a \left[(k+a)(X'Y'-xy)^2+b(X'y-xY')^2\right]\\
- &\quad+mb\left[(kX'y+axY')Z'-(k+a)xyz\right]^2 .
+ \Tr(\gamma_f^{(2)}\gamma_X^{(2)})/P
+ &\le \sum_i\mu_i v_i\le\sum_{i\le4k^2}\nu_i v_i\\
+ &\le \nu_1+14 k\sqrt{\frac{5+\log(4k^2)}{4P}}
+                         +12 k^2(1+\log P)/P .
 \end{align*}
-This proves the bound. At equality the two squares in the first line vanish. Adding the two differences gives $(X'-x)(Y'+y)=0$. Thus $X'=x=1$ and cyclically all conditional norms equal one. This holds at every site. It implies constant modulus at size one. For size $k\ge2$, condition on any one member of $I$. The remaining three sizes are positive, equality holds in the conditional induction, and the first array still has mean square one. Thus all entries again have modulus one in the rescaled arrays.
+Indeed $(\sqrt i-\sqrt{i-1})^2\le 1/(4(i-1))$ for $i\ge2$, so the sum of these squares, including $i=1$, is at most $(5+\log(4k^2))/4$.
 
-In the original sum all products now have the same phase. For distinct $i,j$ and disjoint sets $S,T$ away from these sites, of sizes $k-1,a-1$, we obtain
+For clarity put $x=\log k$ and $P_0=5\cdot10^{22} k^3$. The two elementary bounds
 \[
-  A_{S+i}/A_{S+j}=X_{T+i}/X_{T+j}.
+ (1+x)e^{-x/3}\le 3e^{-2/3}<1.55,\qquad
+ (5+\log4+2x)e^{-x/3}\le 6.4
 \]
-Two adjacent choices of $S$ admit a common $T$, since $b\ge1$. All choices are connected by single exchanges, so the ratio depends only on $i,j$. By symmetry all three arrays have that ratio. For three distinct sites a common $S$ avoiding all three exists since $a+b\ge2$. The ratios therefore have the form $\xi_i/\xi_j$ for unit phases $\xi_i$. Removing the product of the site phases leaves each array constant by the same connectivity. Finally, multiplication of the two positive arrays gives $\sqrt{Y}\,F_{k+a}(E)$, as is seen by counting the $\binom{k+a}{k}$ decompositions of each output.
+follow by differentiation. Multiplying the square-root error by $1+\log k$ therefore gives the upper bound
+\[
+      14\cdot1.55\sqrt{1.6}\,\chi/\sqrt{5\cdot10^{22}}
+                      <1.23\cdot10^{-10}\chi .
+\]
+The remaining loss satisfies
+\[
+ \frac{(1+\log k)k^2(19+12\log P)}P\le 10^{-18}\chi.
+\]
+To see this, divide by $\chi$ and use that $(19+12\log P)/\sqrt P$ decreases for $P\ge P_0$, then use $(1+x)^2e^{-x}\le 4/\mathrm e$. Combining the bounds with \eqref{pairlower} gives \eqref{pairforcebound}.
 \end{proof}
 
-\section{Comparison on the smaller sector}\label{sec:comparison}
+\section{Sums of even-order eigenvalues}
 
-Fix an orientation and let $*$ be the conjugate-linear Hodge isometry. Taking the coefficient of the volume form in a triple exterior product gives
-\[
- |\langle Z,\Phi\wedge X\rangle|
-   =|\langle *X,\Phi\wedge *Z\rangle|.
-\]
-Thus the roles of $L$ and $B$ in \eqref{eq:ext} can be exchanged. In particular, for each fixed $p$ the norms of $L_p$ and $a(p)$ on a vector are interchanged under $*$, with $p$ unchanged. These formulas follow on basis monomials by complementation, with a common sign depending on the degrees. Conjugate linearity of $*$ accounts for the adjoint.
+We now allow both values of $\tau$. Put $H_0=2$ for $\tau=0$ and $H_0=4k$ for $\tau=1$. Only the latter case will require a growing number of directions. For a positive matrix $G$ write $\Sigma_h(G)$ for the sum of its first $h$ eigenvalues, padding by zeros.
 
-Write
-\[
- P_R=P(M,R)=\frac{R(M-R)}{2M},\qquad
- C_j(t)=t^j/j!,\qquad P=P(M,N),\qquad C=C_k(P).
-\]
-Constants in inequalities may change from line to line and depend only on the fixed exterior orders. The number $P_R$ lies between one quarter and one half of $\min(R,M-R)$. Changing $R$ and $M$ by bounded amounts changes $P_R$ by a bounded amount whenever both sectors exist. In particular,
-\begin{equation}\label{eq:scales}
- P_{L}=P+O_k(1),\qquad
- Y(k,a,b)=C+O_k((1+P)^{k-1}).
+\begin{proposition}\label{fan}
+Let $M'=M$ or $M-1$ and $|R-L|\le10k$. For any unit $R$-form $U$, orthonormal $2j$-forms $g_1,\ldots,g_h$, $1\le j\le k$, $h\ge1$, and $T_g=L_g$ or $a(g)$,
+\begin{equation}\label{fanbound}
+           \sum_{i=1}^h\|T_{g_i}U\|^2\le\left[1+7.5\cdot10^{-11}\chi(1+h/H_0)\right] C_j .
 \end{equation}
-Indeed $P=ab/(a+b)+O_k(1)$ when $a+b>0$, and
-\[
- Y(k,a,b)=\frac1{k!}\prod_{j=1}^k\frac{(a+j)(b+j)}{a+b+j}.
-\]
-Each factor differs from $P$ by a bounded amount, uniformly even when the two sizes have very different orders.
-
-For a vector $p$ write $Q_p=|p\rangle\langle p|$. For an odd form $e$ of degree $2j+1$, put
-\[
- Z_e=\sum_i Q_{a(e_i)e}
-\]
-in an orthonormal basis $(e_i)$ of $H$. It is independent of that basis. For unit $e$, it has trace $2j+1$ and norm $\max_{\|v\|=1}\|a(v)e\|^2\le1$. Indeed it is the sum of the column projectors of the map $v\mapsto a(v)e$ from the conjugate Hilbert space. The last inequality follows by separating the determinants containing $v$ in a basis beginning with $v$.
-
-\begin{lemma}\label{lem:comparison}
-For a unit $U\in\wedge^R H$ use the vector
-\begin{equation}\label{eq:choice}
- \sigma=U\quad (R\le M/2),\qquad \sigma=*U\quad(R>M/2).
+For a unit $2j$-form $g$ we also have
+\begin{equation}\label{smallcomm}
+          \|[a(g),L_g]\|_{\op}\le 10^{-15}\chi C_j
 \end{equation}
-For unit $p\in\wedge^{2j}H$ and $e\in\wedge^{2j+1}H$, $j\ge1$, either choice of $T_f=L_f$ or $T_f=a(f)$ satisfies
-\begin{align}
- \|T_p U\|^2&=\Tr(\gamma^{(2j)}_\sigma Q_p)+O_j((1+P_R)^{j-1}),\label{eq:evencomp}\\
- \|T_e U\|^2&\le\Tr(\gamma^{(2j)}_\sigma Z_e)+O_j((1+P_R)^{j-1}).\label{eq:oddcomp}
-\end{align}
-If $P_R\ge1$ there is a probability measure $\mu$ on the unit ball in $\wedge^2 H$ such that, with $u_j(g)=g^{\wedge j}/\sqrt{j!}$,
-\begin{equation}\label{eq:mix}
- \left\|\frac{\gamma^{(2j)}_\sigma}{C_j(P_R)}
-       -\int Q_{u_j(g)}\dd\mu(g)\right\|_{\op}
- \le C'_j P_R^{-1/2}.
-\end{equation}
-For $\|g\|\le1$ we have $\|u_j(g)\|\le1$.
-\end{lemma}
-\begin{proof}
-By Hodge duality we need only compare multiplication and contraction on $\sigma$, of degree $r=\min(R,M-R)$. For a unit $d$-form $f$ the normal ordering identity \cite[Lemma D.4]{Reuvers} reads
-\[
- \|L_f\sigma\|^2
- =\sum_{i=0}^d(-1)^i\Tr(\gamma_\sigma^{(i)} Z_{f,i}),\qquad
- Z_{f,i}=\sum_{|I|=d-i}Q_{a(e_I)f}.
-\]
-Here $I$ is increasing, $\gamma_\sigma^{(0)}=1$, $Z_{f,d}=Q_f$, and $\Tr Z_{f,i}=\binom di$ by counting each determinant. Density matrices above order $r$ are zero. For $i<2j$, the norm of $\gamma_\sigma^{(i)}$ is $O_j((1+r)^{j-1})$ by \cite[Theorem 8]{Reuvers} and the one-orbital bound. At even $d=2j$ the last term is $\|a(f)\sigma\|^2$. At odd $d=2j+1$, moving that term to the left gives a sum of two squared norms with leading term $\Tr(\gamma_\sigma^{(2j)}Z_f)$. This gives both comparisons since $r\le4P_R$.
-
-Reuvers's Theorem 7(i) approximates $\gamma_\sigma^{(2j)}$ in operator norm with error $O_j(r^{j-1/2})$ by a probability mixture of $Q_{\alpha^{\wedge j}/j!}$ with $\|\alpha\|^2\le P_r=P_R$ \cite[Section II.5 and Appendix D.6]{Reuvers}. Set $g=\alpha/\sqrt{P_R}$ and divide by $C_j(P_R)$ to obtain \eqref{eq:mix}. Finally a unitary skew normal form writes $g=\sum_i \lambda_i E_i$ with $\sum_i|\lambda_i|^2\le1$. Then
-\[
- \|u_j(g)\|^2=j!\sum_{|I|=j}\prod_{i\in I}|\lambda_i|^2
- \le\left(\sum_i|\lambda_i|^2\right)^j .
-\]
-The normal form follows, for example, by taking a unit orbital $v$ maximizing $\|a(v)g\|$, and taking $w$ in the direction of $a(v)g$ if this is nonzero. The eigenvector equation gives $\langle a(v)g,a(z)g\rangle=0$ for $z\perp v$. Hence neither $v$ nor $w$ occurs in the remainder after subtracting the $v\wedge w$ term. Iterate on their orthogonal complement.
-\end{proof}
-
-For positive tests $T$ of bounded trace the error in \eqref{eq:mix} costs at most $C'_j P_R^{-1/2}\Tr T$. In particular the preceding lemma bounds the two squared norms at orders $2j$ and $2j+1$ by
-$C_j(P_R)+O_j((1+P_R)^{j-1/2})$. For $P_R<1$ this follows directly on the sector of bounded degree from the trace bounds and normal ordering. Using the paired example of Lemma~\ref{lem:subset} with the extra orbitals in \eqref{eq:family} yields
-\begin{equation}\label{eq:coarse}
- Y(k,a,b)\le D_K(M,N)\le C+O_k((1+P)^{k-1/2}).
-\end{equation}
-In what follows $P\to\infty$ is equivalent to $\min(L,B)\to\infty$. The use of the smaller sector will allow $N/M$ to tend to either endpoint.
-
-\section{An exact reduction for odd exterior powers}\label{sec:odd}
-
-The proof has two distinct scales. First we find an orbital occupied with probability close to one. We then hold that orbital fixed and compare the two blocks of exterior multiplication. A constant gap in a joint estimate will force the occupation to be exactly one at a maximum.
-
-\begin{lemma}[An almost occupied orbital]\label{lem:orbital}
-Let $\Phi\in\wedge^{2k+1}H$ and $X\in\wedge^{N-2k-1}H$ be unit vectors. If
-\[
- \|\Phi\wedge X\|^2\ge (1-\delta)C,\qquad
- C=P^k/k!,\qquad P=P(M,N)\ge 1,
-\]
-then some unit $v\in H$ satisfies
-\[
- \|a(v)\Phi\|^2\ge 1-\delta-O_k(P^{-1/2}).
-\]
-\end{lemma}
-\begin{proof}
-Apply \eqref{eq:oddcomp} in the state $X$ and use \eqref{eq:scales}.
-When $P$ is bounded the constant in the conclusion can be enlarged. For large $P$ the right side for the positive test $Z_\Phi$ of trace $2k+1$ is at most $C\|Z_\Phi\|+O_k(CP^{-1/2})$ by
-\eqref{eq:mix} and $\|u_k(g)\|\le 1$. The norm formula for $Z_\Phi$ gives the conclusion.
-\end{proof}
-
-Here is the joint estimate. We state it for multiplication and its adjoint since the two occurrences in the proof are on different particle sectors.
-\begin{lemma}[Two incompatible channels]\label{lem:joint}
-Suppose $b\in\wedge^{2k}H$ and $e\in\wedge^{2k+1}H$ are unit vectors with
-\begin{equation}\label{eq:orth}
- \langle b,a(w)e\rangle=0\qquad(w\in H).
-\end{equation}
-For every unit $y\in\wedge^R H$, writing $P_R=P(M,R)$, we have
-\begin{align}
- \|b\wedge y\|^2+\|e\wedge y\|^2
- &\le P_R^k/k!+O_k((1+P_R)^{k-1/2}),\label{eq:joint1}\\
- \|a(b)y\|^2+\|a(e)y\|^2
- &\le P_R^k/k!+O_k((1+P_R)^{k-1/2}).\label{eq:joint2}
-\end{align}
-\end{lemma}
-\begin{proof}
-In both cases use the same state $\sigma$ from \eqref{eq:choice} for the two terms. By \eqref{eq:evencomp} and \eqref{eq:oddcomp} the sum is bounded above by
-\[
- \Tr\big(\gamma^{(2k)}_\sigma(Q_b+Z_e)\big)+O_k((1+P_R)^{k-1}).
-\]
-$Q_b+Z_e$ has trace $2k+2$.
-It is a contraction since $Z_e b=0$ and $0\le Z_e\le I$.
-Thus its expectation on every $u_k(g)$ is at most one. Use \eqref{eq:mix} for
-$P_R\ge 1$ and the bounded-sector estimate for $P_R<1$.
-\end{proof}
-
-\begin{proposition}[The cost of a missing orbital]\label{prop:penalty}
-For each fixed $k\ge1$ there are constants $c_k>0$ and $p_k<\infty$ with the following property.
-Let $K=2k+1$, $P=P(M,N)\ge p_k$ and let $\Phi,X$ be unit vectors as in Lemma~\ref{lem:orbital}.
-Take any unit $v$ maximizing $\|a(v)\Phi\|$. Put
-\[
- t^2=1-\|a(v)\Phi\|^2,\qquad u^2=\|a(v)X\|^2,\qquad
- D_0=D_{2k}(M-1,N-1).
-\]
-Then
-\begin{equation}\label{eq:penalty}
- \|\Phi\wedge X\|^2\le D_0-c_k C(t^2+u^2).
-\end{equation}
+on the same degree.
 \end{proposition}
 
 \begin{proof}
-We give the uniformity argument explicitly. If the conclusion failed for arbitrarily large $P$ with arbitrarily small positive $c_k$, we could take a sequence with $P\to\infty$, $t^2+u^2>0$ and
-\[
- \|\Phi\wedge X\|^2>D_0-o(1)C(t^2+u^2).
-\]
-When $t=u=0$ the conclusion follows at once by removing $v$.
-Since $D_0/C\to1$ by \eqref{eq:coarse}, the sequence is asymptotically extremal, and $t=o(1)$ by Lemma~\ref{lem:orbital}.
-Write $H'=v^\perp$, $L=N-K$ and decompose
-\[
- \Phi=\alpha v\wedge b+t e,\qquad
- X=\beta y+u v\wedge z,\qquad
- \alpha=\sqrt{1-t^2},\quad\beta=\sqrt{1-u^2}.
-\]
-Here $b,e,y,z$ are unit vectors on $H'$ of degrees $2k,2k+1,L,L-1$ respectively whenever the corresponding coefficient is positive. Zero terms may be omitted. When $t>0$ the maximizing property of $v$ gives
-\[
- 0=\langle a(v)\Phi,a(w)\Phi\rangle
- =\alpha t\langle b,a(w)e\rangle\qquad(w\in H').
-\]
-Indeed $v$ is an eigenvector of the one-particle density matrix of $\Phi$. This is where the choice of the orbital matters.
-
-By \eqref{eq:coarse} and \eqref{eq:scales}, the norm of each product on $H'$ occurring below is at most $(1+o(1))\sqrt C$. Since
-\begin{equation}\label{eq:oddsplit}
- \Phi\wedge X
- =t\beta\,e\wedge y+
- v\wedge\big(\alpha\beta\, b\wedge y-tu\, e\wedge z\big),
+For any two positive operators $G,Z$ on the same space,
+\begin{equation}\label{tracecap}
+       \Tr(ZG)\le\max(\|Z\|,\Tr Z/h)\,\Sigma_h(G).
 \end{equation}
-the triangle inequality gives $\beta\to1$ and $\|b\wedge y\|^2/C\to1$.
-Put $x=(b\wedge y)/\|b\wedge y\|\in\wedge^{N-1}H'$.
-Then $\|a(b)x\|\ge|\langle y,a(b)x\rangle|=\|b\wedge y\|$.
-Applying Lemma~\ref{lem:joint} to $y$ in \eqref{eq:joint1} and to $x$ in \eqref{eq:joint2} now gives, whenever $t>0$,
+Indeed in a decreasing eigenbasis of $G$ the diagonal entries of $Z$ have this upper bound and their sum is at most $h$ times that bound.
+
+Let $n=\lceil 6\cdot10^{10} k^\tau/\chi\rceil$. For each input degree $R$ use the local scale
 \[
- \|e\wedge y\|^2=o(C),\qquad \|a(e)x\|^2=o(C).
+       P_R=R(M'-R)/(2M'),\qquad C_j(R)=P_R^j/j! .
 \]
-In particular the potentially dangerous cross term satisfies
+First we prove by induction on $j$ that
+\begin{equation}\label{weak}
+ \Sigma_{H_0}(\gamma_U^{(2j)})\le (1+1.4\cdot10^{-10}\chi) C_j(R)
+ \quad\text{if}\quad |R-L|\le20k+(k-j)2kn .
+\end{equation}
+Here $U$ is any unit $R$-form. At $j=0$ the assertion holds for the scalar density. Throughout these ranges $P_R\ge .99 P$, since the change from the central half-degrees is at most $30k+2k^2 n$ in each variable. All degrees used below satisfy the size hypothesis of Lemma~\ref{one}.
+
+\head{Directional commutator.}
+At level $j\ge1$ fix the input degree $R$ allowed in \eqref{weak}. For a unit $2j$-form $g$ and a unit $R'$-form $W$ with $|R'-R|\le 2kn$, put
 \[
- \big|\langle b\wedge y,e\wedge z\rangle\big|
- \le\|b\wedge y\|\,\|a(e)x\|=o(C).
+       S_d=\sum_{|I|=d}\|a(a_Ig)W\|^2 .
 \]
-The two summands of \eqref{eq:oddsplit} are orthogonal. Squaring, and using
-$2tu\le t^2+u^2$ and $t^2u^2=o(t^2+u^2)$, yields
+The expectation of $[a(g),L_g]$ is $\sum_{d=1}^{2j}(-1)^d S_d$ by Lemma~\ref{wick}. For odd $r$, summing the anticommutators for the odd forms $a_I g$, $|I|=r$, and retaining the positive terms gives
+\[
+       S_r\le\sum_{\substack{d>r\\d\ {\rm even}}}\binom dr S_d .
+\]
+Indeed after the first $r$ indices have been removed, the anticommutator cancels the zero-removal term. An odd number of further removals gives positive sign. Thus the absolute commutator expectation is at most $\sum_{u=1}^j 4^u S_{2u}$.
+
+For each such $u$, let $Z=\gamma_g^{(2j-2u)}$. Its norm equals that of $\gamma_g^{(2u)}$, at most $(\mathrm e j/u)^u$ by Lemma~\ref{purity}. Also $\Tr Z=\binom{2j}{2u}$. Consequently
+\[
+          \max(\|Z\|,\Tr Z/H_0)\le4^u k^{2u-\tau}.
+\]
+The rank $4k$ in the odd case saves a factor of $k$ in the trace term. By \eqref{density}, \eqref{tracecap}, and \eqref{weak} at $j-u$,
+\[
+ S_{2u}=\Tr(Z\gamma_W^{(2j-2u)})
+           \le 3\cdot 4^u k^{2u-\tau} C_{j-u}(R).
+\]
+Here $R'$ is within the enlarged range at level $j-u$. We used $|P_{R'}-P_R|\le kn$ and $(1+kn/P_R)^k\le 1+1.3\cdot10^{-12}\chi$. The resulting absolute commutator bound, divided by $C_j(R)$, is at most
+\begin{equation}\label{dircomm}
+ 3k^{-\tau}\sum_{u\ge1}(16 k^3/P_R)^u\le 50 k^{3-\tau}/P_R.
+\end{equation}
+
+\head{Moment comparison.}
+Take $B_i=a(g_i)/\sqrt{C_j(R)}$ for an orthonormal list of arbitrary length $h$. These operators commute, and each unit linear combination corresponds to a unit $g$. On the $n$ input degrees the squared norm of such a combination is at most
+\[
+       \big(1+(kn+5k)/P_R\big)^k\le1+1.3\cdot10^{-12}\chi
+\]
+by Lemma~\ref{one}. Indeed $k(kn+5k)/P_R\le(6\cdot10^{10}+6)\chi/(.99\cdot5\cdot10^{22})$. On the output degrees use \eqref{dircomm}. Lemma~\ref{mom} bounds the normalized sum by
 \begin{align*}
- \|\Phi\wedge X\|^2
- &\le (1-t^2)(1-u^2)D_0+o(C)(t^2+u^2)\\
- &=D_0-(1-o(1))C(t^2+u^2).
+ &(1+h/n)(1+1.3\cdot10^{-12}\chi)
+      +\big(n+2h(1+\log n)\big)50 k^{3-\tau}/P_R\\
+ &\hspace{25mm}\le1+7\cdot10^{-11}\chi(1+h/H_0).
 \end{align*}
-This is a contradiction. The estimates also apply when either coefficient vanishes, with its terms dropped.
+Here $H_0/n\le4\chi/(6\cdot10^{10})$ and $1+\log n\le34(1+\tau\log k)/\chi$. In fact the term from $n$ in the second summand is at most $6.1\cdot10^{-11}\chi$, and that from $2H_0(1+\log n)$ is at most $3\cdot10^{-19}\chi$. Taking $h=H_0$ proves \eqref{weak} and closes the induction.
+
+When $|R-L|\le20k$ we have $C_j(R)\le(1+10^{-15}\chi)C_j$. This gives \eqref{fanbound} for annihilation and \eqref{smallcomm} by \eqref{dircomm} at $R'=R$. For creation use $\|L_g U\|=\|a(g)*U\|$ and exchange $L,B$ and $a,b$. Since $|R-L|\le10k$ implies $|M'-R-B|\le20k$, the annihilation bound applies to the complement.
 \end{proof}
 
-Taking $\Phi=v\wedge b$ and $X=y$ in the orthogonal complement attains $D_0$ whenever $(b,y)$ maximizes the even problem. Proposition~\ref{prop:penalty} gives the reverse inequality and shows that every maximizing pair has this form. In particular the factorization at the maximum is exact. The proof uses no assertion about the uniqueness of the optimizer of the even problem.
-
-\section{The cost of singly occupied sites}\label{sec:cost}
-
-Henceforth $K=2k$. By Hodge duality take $L\le B$, so $a\le b$ and $1+P$ is comparable to $1+a$. Choose an orthonormal basis in pairs with one last orbital if $M$ is odd. A determinant consists of full pairs and single orbitals at distinct sites. Count the last orbital as a singleton if occupied. A label specifies all the single orbitals, including their orientations within their sites. Let $A$ be any unit paired $2k$-form.
-
-\begin{lemma}\label{lem:block}
-Multiplication by $A$ from degree $L$ has norm at most $\sqrt Y$. For unit vectors $X,Z$ of degrees $L,K+L$ define
-\[
- T=L_A/\sqrt{Y},\qquad \delta=1-\Rea\langle Z,TX\rangle .
-\]
-Let $X_\ell,Z_\ell$ be the components with $\ell$ singletons. Then
-\begin{align}
- 1-\|TX\|^2,\ 1-\|T^*Z\|^2 &\le 2\delta,\label{eq:blockdef}\\
- \sum_{\ell>\varepsilon}(1+\ell)
-  \big(\|X_\ell\|^2+\|Z_\ell\|^2\big)&\le C_k'(1+P)\delta .\label{eq:singles}
-\end{align}
-Both deficits in \eqref{eq:blockdef} split into nonnegative terms over labels.
-\end{lemma}
-
-\begin{proof}
-Every nonzero transition preserves the label. Fix a label with $\ell=\varepsilon+2v$ singletons. Write $u=1$ if it contains the last unpaired orbital and $u=0$ otherwise. There are $\lfloor M/2\rfloor-\ell+u$ active sites. In the source $a-v$ are full. In the target the number of vacant active sites is
-\begin{equation}\label{eq:sites}
- b'=b+\left\lfloor(\varepsilon+\eta)/2\right\rfloor-\varepsilon-v+u\le b .
+\begin{corollary}\label{operatorweight}
+Under the same size and degree assumptions, if $D$ is a positive operator on $2j$-forms, then
+\begin{equation}\label{weightbound}
+ \frac{\Tr(D\gamma_U^{(2j)})}{C_j}
+ \le \|D\|+7.5\cdot10^{-11}\chi\big(\|D\|+\Tr D/H_0\big).
 \end{equation}
-For $\varepsilon=\eta$ there is no unpaired orbital. For $\varepsilon=0,\eta=1$ a label containing it has $v\ge1$. If the label occurs on only one side the block is zero. Otherwise discard from $A$ all monomials meeting a blocked site. For the remaining form $A_{\rm act}$, Lemma~\ref{lem:subset} bounds the squared norm of the block by $\|A_{\rm act}\|^2Y(k,a-v,b')$ before normalization.
-
-The value $Y$ is nondecreasing in either of the last two variables since, for $j\ge1$,
-\begin{equation}\label{eq:step}
- \frac{Y(k,j-1,b)}{Y(k,j,b)}=1-\frac{kb}{(k+j)(j+b)}.
-\end{equation}
-Thus $\|T\|\le1$. For $1\le j\le a\le b$ the decrement in \eqref{eq:step} is at least $k/(2(k+a))$. Put $t=k/(2(k+a))$. The product of $v$ such ratios is at most $(1-t)^v\le 1/(1+vt)$ by Bernoulli's inequality. Since $vt\le k/2$, this is at most $1-c_k v/(1+a)$ for a constant $c_k>0$. For a zero block this bound still holds after decreasing $c_k$, as $\ell\le 2a+\varepsilon+2k$.
-Now $2\Rea\langle Z,TX\rangle\le1+\|TX\|^2$, and the adjoint gives the second deficit. Summing the losses over labels proves \eqref{eq:singles}, since $1+\ell\le4v$ when $v\ge1$.
-\end{proof}
-
-If $L$ is odd a single orbital can change its location without any cost in \eqref{eq:singles}. We will need the probability that its old site is full after such an exchange.
-
-\begin{lemma}[Occupation after an exchange]\label{lem:occup}
-Suppose $\varepsilon=1$ and $P$ is sufficiently large. Write $X[i],Z[i]$ for the components with sole singleton orbital $i$. Let $D_i$ project onto determinants containing the full pair at the site of $i$, or be zero if $i$ is the last unpaired orbital. Set
-\[
- d_i=\|D_i A\|^2,\qquad w_i=\|X[i]\|^2,\qquad
- b_i=\sum_j\|D_i Z[j]\|^2.
-\]
-Then
-\begin{equation}\label{eq:occup}
- \sum_i w_i d_i\le2\delta,\qquad
- b_i\le C_k'P(\delta+d_i),\qquad
- \sum_i w_i b_i\le C_k''P\delta .
-\end{equation}
-\end{lemma}
-\begin{proof}
-On $X[i]$ all terms counted by $d_i$ vanish. Thus the block has norm at most $\sqrt{1-d_i}$ after normalization. This proves the first estimate by \eqref{eq:blockdef}.
-
-Fix a paired site containing $i$. In the one-singleton blocks, split source and target according to whether this site is full. Denote the full parts by $X^+,Z^+$, so $\|Z^+\|^2=b_i$. The only off-diagonal transition goes from the complementary part to the full part. Only terms containing the pair at $i$ contribute to it. Removing this pair from those terms, Lemma~\ref{lem:subset} bounds the transition norm by
-\[
- \sqrt{d_i}\sqrt{\frac{Y(k-1,a,b)}{Y(k,a,b)}}=
- \sqrt{d_i}\sqrt{\frac{k(k+a+b)}{(k+a)(k+b)}}
- \le C_k'\sqrt{d_i/P}.
-\]
-For the full-to-full block the pair at $i$ is present on both sides. Deleting it bounds the norm by
-$\sqrt{Y(k,a-1,b)/Y(k,a,b)}\le1-c_k/P$ by \eqref{eq:step}. In both comparisons the actual number of vacant active sites in the target is at most $b$. A label with a singleton at this site has no full part. Include all higher singleton counts in the complementary block, where the bound one suffices. The arithmetic--geometric mean inequality on the two diagonal contributions gives
-\[
- \delta\ge\frac{c_k}{2P}(\|X^+\|^2+b_i)
-       -C'_k\sqrt{d_i b_i/P}.
-\]
-Absorb half the $b_i$ term by completing a square. This proves the second estimate. Weighting by $w_i$ and using the first gives the last.
-\end{proof}
-
-\section{A critical pair and the next lower power}\label{sec:crit}
-
-Let $k\ge2$, $L\le B$ and $P$ be sufficiently large depending only on $k$. For \emph{any} unit triple of the specified degrees put
-\begin{equation}\label{eq:near}
- \Delta=1-\Rea\langle Z,\Phi\wedge X\rangle/\sqrt Y,\qquad
- E=\max(\Delta,0)+P^{-1/2}.
-\end{equation}
-We allow $\Delta$ to be negative until the exact inequality has been proved.
-Choose a unit two-form $h$ maximizing $|\langle\Phi,u_k(h)\rangle|$, and fix its phase to make the overlap nonnegative. Work in any skew normal basis for $h$. Let $\alpha A$ be the paired projection of $\Phi$, with $A$ unit and $\alpha>0$. Such a projection is nonzero since the pure powers of two-forms span the even exterior power. Indeed each basis determinant is a scalar multiple of the $k$th power of the sum of its $k$ disjoint pairs. Write
-\begin{equation}\label{eq:split}
- \Phi=\alpha A+rR,\qquad
- r=\sqrt{1-\alpha^2},\qquad
- R=\sum_{\substack{2\le q\le2k\\q\ {\rm even}}}\ \sum_{|J|=q} e_J\wedge p_J .
-\end{equation}
-Here $R$ is unit when $r>0$ and is taken to be zero otherwise. The list $J$ consists of singleton orbitals at distinct sites in increasing order. The paired form $p_J$ has $d=k-q/2$ pairs and avoids the sites of $J$. In particular $\sum_J\|p_J\|^2\le1$.
-
-\begin{lemma}\label{lem:tangent}
-Write $u=u_k(h)$ and $\xi=1-\Rea\langle A,u\rangle\ge0$. Then
-\[
-  \max\{\xi,1-\alpha,r^2,\delta\}\le C'_k E .
-\]
-Furthermore
-\begin{equation}\label{eq:tangent}
-             p_J\perp u_{k-1}(h)\qquad (|J|=2).
-\end{equation}
-\end{lemma}
-\begin{proof}
-Set $s=\langle\Phi,u\rangle$. By Lemma~\ref{lem:comparison} applied to $X$, homogeneity in $g$, and \eqref{eq:scales},
-\[
-  1-2\Delta\le (1-\Delta)^2
-  \le \|\Phi\wedge X\|^2/Y
-  \le \sup_{\|g\|\le1}|\langle\Phi,u_k(g)\rangle|^2+O_k(P^{-1/2})
-  =s^2+O_k(P^{-1/2}).
-\]
-Since $0<s=\alpha(1-\xi)\le1$, both $\xi$ and $1-\alpha$ are bounded by $1-s\le1-s^2=O_k(E)$, and $r^2\le2(1-\alpha)$.
-
-Let $G$ represent the functional $f\mapsto\langle Z,f\wedge X\rangle/\sqrt{Y}$, with the inner product linear in the second variable. By \eqref{eq:coarse}, $\|G\|^2\le1+O_k(P^{-1/2})$. Consequently
-\[
- \|G-\Phi\|^2=\|G\|^2-1+2\Delta=O_k(E),\qquad
- \|A-\Phi\|^2=2(1-\alpha)=O_k(E).
-\]
-Subtracting the two squared distances to $G$ gives $2(\delta-\Delta)=\|G-A\|^2-\|G-\Phi\|^2$. Thus $\delta=O_k(E)$.
-
-For $|J|=2$ the vector $e_J$ is orthogonal to $h$. Differentiate the squared overlap on the unit sphere along $e_J$ and along $\mathrm i e_J$. The derivative of normalization vanishes in both directions, and the overlap is nonzero. We obtain $\langle\Phi,e_J\wedge u_{k-1}(h)\rangle=0$. Every surviving term in the second vector has label $J$. This gives \eqref{eq:tangent} since $p_J$ already avoids the sites of $J$.
-\end{proof}
-
-\begin{lemma}[Loss at the next lower power]\label{lem:lower}
-Use either $T_f=L_f$ with a unit input $U$ of degree $L$, or $T_f=a(f)$ with $U$ of degree $K+L$. Write $d_U=1-\|T_AU\|^2/Y$, which is nonnegative by Lemma~\ref{lem:block}. Then
-\begin{equation}\label{eq:smallperp}
- \sup_{\substack{\|p\|=1\\ p\perp u_{k-1}(h)}}\frac{\|T_pU\|^2}{P^{k-1}}
- \le C_k'(d_U+\xi+P^{-1/2}),\qquad p\in\wedge^{2k-2}H .
-\end{equation}
-\end{lemma}
-\begin{proof}
-A direct replacement of $A$ by $u$ would cost $\|A-u\|$, of order at most $\sqrt{\xi}$. We need the squared distance. By Lemma~\ref{lem:comparison} and \eqref{eq:scales}, a constant $c$ depending only on $k$ makes the quadratic form
-\[
- {\cal D}(f)=(1+cP^{-1/2})\|f\|^2-\|T_f U\|^2/Y
-\]
-nonnegative on $\wedge^{2k}H$. Since $\|A-u\|^2\le2\xi$ and $1-\|u\|^2\le2\xi$,
-\[
- {\cal D}(u)\le2{\cal D}(A)+2{\cal D}(u-A)
-       \le 2d_U+O_k(\xi+P^{-1/2}).
-\]
-Hence $\|T_u U\|^2/Y\ge1-O_k(d_U+\xi+P^{-1/2})$.
-
-Even forms commute, so $T_u=k^{-1/2} T_h T_{u_{k-1}(h)}$ for either choice. The last operation, $T_h$, has squared norm at most $P+O_k(\sqrt P)$ on the intermediate degree. Using \eqref{eq:scales} we obtain
-\[
- \|T_{u_{k-1}(h)}U\|^2/C_{k-1}(P)
-       \ge 1-O_k(d_U+\xi+P^{-1/2}).
-\]
-On the other hand $Q_{u_{k-1}(h)}+Q_p\le I$ for any admissible $p$, and the sum has trace at most two. Test \eqref{eq:mix} against this sum at order $2k-2$, using \eqref{eq:evencomp} by homogeneity. The sum of the two squared norms divided by $C_{k-1}(P)$ is at most $1+O_k(P^{-1/2})$, uniformly in $p$. Subtraction proves the estimate.
-\end{proof}
-
-\section{Counting only the single orbitals}\label{sec:lift}
-
-We need a count in terms of $\ell$, the number of singly occupied sites, even if the total number of particles is much larger. We first prove a transition estimate on an exterior algebra and then apply it to the single orbitals alone.
-
-\begin{lemma}\label{lem:transition}
-Let $x,y$ have degrees $\ell,\ell'$ with $|\ell'-\ell|\le q$. For $r+s=q$ and any array $c$ indexed by increasing orbital lists $I,J$ of lengths $r,s$,
-\[
- \left|\sum_{I,J}c_{I,J}\langle y,L_{e_I}a(e_J)x\rangle\right|
- \le C_q (1+\ell)^{q/4}\|c\|_2\|x\|\|y\|.
-\]
-\end{lemma}
-\begin{proof}
-For unit vectors the matrix of these entries is the cross Gram matrix of $a(e_I)y$ and $a(e_J)x$. If their degrees differ, all entries vanish. Otherwise set
-\[
- F=\sum_I Q_{a(e_I)y},\qquad G=\sum_J Q_{a(e_J)x}.
-\]
-The squared Hilbert--Schmidt norm of the cross Gram matrix is $\Tr(FG)$. The two individual Gram matrices have the Hilbert--Schmidt norms of $\gamma_y^{(r)}$ and $\gamma_x^{(s)}$, respectively, by the definition of contraction. These also equal $\|F\|_{\HS}$ and $\|G\|_{\HS}$ since a matrix and its adjoint give the same nonzero squared singular values in either order. By Visconti \cite[Theorem 1]{Visconti},
-\[
- \Tr(FG)\le\|F\|_{\HS}\|G\|_{\HS}
- \le C_q (1+\ell')^{r/2}(1+\ell)^{s/2}.
-\]
-Order zero gives one, and an order above the degree gives zero. Taking a square root and applying Cauchy--Schwarz to the coefficient array proves the assertion.
-\end{proof}
-
-\head{Encoding full pairs.}
-Let $m'=\lfloor M/2\rfloor$. Use normalized Haar measure on $\T^{m'}$, with coordinates $z_i$ of modulus one. In a determinant, move its full pairs to the front and write the single orbitals in increasing order, keeping the sign. The map
-\[
- E_S\wedge e_D\longmapsto z^S e_D,\qquad
- z^S=\prod_{i\in S}z_i,
-\]
-is an isometry into the space of square integrable functions with values in an auxiliary exterior algebra on the orbitals. A basis element of the image has a squarefree monomial and a list $D$ of single orbitals on distinct sites disjoint from $S$. Call such terms admissible. Write $X_\ell(z)$ for the image of $X_\ell$ and $p(z)=\sum_{|S|=d}p_S z^S$ for the polynomial of a paired form.
-
-Left multiplication by an orbital either creates a singleton or completes a pair. Before projecting onto admissible terms its two possible actions are represented by
-\begin{equation}\label{eq:flip}
- F_i(z)=L_{e_i}+z_i a(e_{\bar i}),\qquad
- F_{\bar i}(z)=L_{e_{\bar i}}-z_i a(e_i).
-\end{equation}
-In this display the two orbitals of a site are $i,\bar i$ in that order. For the last unpaired orbital use only creation. Indeed on an empty site only the creation term survives. On a singleton the opposite orbital closes the pair with the sign of its order, and on a full site creation gives an inadmissible monomial. Passing earlier singleton orbitals contributes precisely the signs of exterior creation and contraction. When the factors act on distinct sites, none can repair an inadmissibility at a different site. Thus for $F_J$ the ordered product of the operators in \eqref{eq:flip},
-\begin{equation}\label{eq:integral}
- \langle Z_{\ell'},(e_J\wedge p_J)\wedge X_\ell\rangle
- =\int\langle Z_{\ell'}(z),p_J(z) F_J(z)X_\ell(z)\rangle\dd z .
-\end{equation}
-Here the sites of $p_J$ avoid $J$. Projection is automatic against the target.
-
-Let $R_q$ be the part of \eqref{eq:split} with $q$ singleton orbitals. At fixed $z$, expand the products $F_J$ and put creations first. Distinct sites give no scalar contraction. For a fixed number of contractions each resulting ordered pair of lists determines the original $J$, since the contracted orbitals must be replaced by their partners. The squared coefficient norm for each number of contractions is at most $2^q\sum_{|J|=q}|p_J(z)|^2$. Applying Lemma~\ref{lem:transition} and Cauchy--Schwarz in $z$ gives
-\begin{align}
- |\langle Z_{\ell'},R_q\wedge X_\ell\rangle|
- &\le C_k'(1+\ell)^{q/4}\|Z_{\ell'}\|\,B_{\ell,q}^{1/2},
-       \label{eq:transition}\\
- B_{\ell,q}&=\sum_{|J|=q}\int |p_J(z)|^2\|X_\ell(z)\|^2\dd z .\notag
-\end{align}
-The left side vanishes for $|\ell'-\ell|>q$.
-
-\begin{lemma}[Counting inadmissible terms]\label{lem:count}
-For any paired form $p$ with $d$ pairs,
-\begin{align}
- \int |p(z)|^2\|X_\ell(z)\|^2\dd z
- &\le C_k'(1+P)^d\|p\|^2\|X_\ell\|^2,\label{eq:rough}\\
- \int |p(z)|^2\|X_\ell(z)\|^2\dd z-\|p\wedge X_\ell\|^2
- &\le C_k'(1+P)^{d-1}\|p\|^2\|X_\ell\|^2 \label{eq:fine}
-\end{align}
-for $1\le d\le k$. The first estimate holds also at $d=0$, when the difference in the second is zero.
-\end{lemma}
-\begin{proof}
-Fix an output monomial and its singleton label $D$. Its degree in the $z_i$ is $(L-\ell)/2+d\le C_k'(1+P)$, using $L\le B$. To choose the term of $p$ in a decomposition, select $d$ sites in the support. This determines the input term. The number of choices is at most $C_k'(1+P)^d$. Cauchy--Schwarz on each coefficient and Parseval give \eqref{eq:rough}, since summing the squared products over all decompositions gives $\|p\|^2\|X_\ell\|^2$.
-
-Admissible output terms give exactly $p\wedge X_\ell$. In any other output a repeated site must be used by $p$, since the input is squarefree. If the output meets the singleton label, every such site must again come from $p$. Thus one required site can be fixed from the output before choosing the remaining $d-1$. The same coefficient estimate with the smaller count proves \eqref{eq:fine}.
-\end{proof}
-
-\section{The off-diagonal estimate}\label{sec:off}
-
-\begin{proposition}\label{prop:cross}
-For the choices of Section~\ref{sec:crit} and $P$ sufficiently large,
-\begin{equation}\label{eq:cross}
- |\langle Z,R\wedge X\rangle|^2\le C'_k\,Y\delta\,(\delta+\xi+P^{-1/2}).
-\end{equation}
-In particular the left side vanishes at $\delta=0$.
-\end{proposition}
-\begin{proof}
-Treat one even $q$ at a time, with $d=k-q/2$. Put $D=\delta+\xi+P^{-1/2}$. We may use $P$ in place of $1+P$ in order estimates. We separate the summands according to which side has more than the minimum number $\varepsilon$ of singletons.
-
-\head{The target has extra singletons.}
-For $\ell'>\varepsilon$, sum \eqref{eq:transition} by Cauchy--Schwarz. Each $\ell$ has at most $2q+1$ neighbors, and on the band $1+\ell'$ is comparable to $1+\ell$. By \eqref{eq:singles} the result is bounded by
-\begin{equation}\label{eq:weighted}
- C_k'\sqrt{P\delta}
- \left(\sum_\ell(1+\ell)^{q/2-1}B_{\ell,q}\right)^{1/2}.
-\end{equation}
-For $q\ge4$, use \eqref{eq:rough}, $\ell\le L=O(P)$ and $\sum_J\|p_J\|^2\le1$. The sum inside parentheses is
-\[
- O\left(P^{d+q/2-2}\sum_\ell(1+\ell)\|X_\ell\|^2\right)
-       =O\big(P^{k-2}(1+P\delta)\big)=O(P^{k-1}D),
-\]
-where the middle step uses \eqref{eq:singles}. For $q=2$ the weight equals one. By \eqref{eq:fine} and preservation of singleton labels by each $p_J$,
-\[
- \sum_\ell B_{\ell,2}\le
- \sum_{|J|=2}\|p_J\wedge X\|^2+O(P^{k-2})=O(P^{k-1}D).
-\]
-The last equality follows from \eqref{eq:tangent} and Lemma~\ref{lem:lower} on $X$, using $d_X\le2\delta$ uniformly for $p_J/\|p_J\|$ when nonzero. Both bounds give \eqref{eq:cross} for this part, since $Y$ is comparable to $P^k$.
-
-\head{Only the source has extra singletons.}
-Here $\ell'=\varepsilon$ and $\varepsilon<\ell\le\varepsilon+q$. If $q\ge4$, equations \eqref{eq:transition} and \eqref{eq:rough} bound the sum by $O(P^{d/2}\sqrt{P\delta})$ since the counts are bounded. This suffices as $d\le k-2$.
-
-For $q=2$ necessarily $\ell=\varepsilon+2$, and both new orbitals must complete pairs. Let $\Pi_\varepsilon$ project onto the vectors with $\varepsilon$ singletons, on the appropriate degree. Move multiplication by $p_J$ to the other side. The absolute contribution is bounded by
-\[
- \left(\sum_{|J|=2}\|a(p_J)Z_\varepsilon\|^2\right)^{1/2}
- \left(\sum_{|J|=2}\|\Pi_\varepsilon(e_J\wedge X_{\varepsilon+2})\|^2\right)^{1/2}.
-\]
-Contraction by $p_J$ preserves the labels. Thus the first factor is at most the same expression with $Z$ in place of $Z_\varepsilon$, and is $O((P^{k-1}D)^{1/2})$ by \eqref{eq:tangent} and Lemma~\ref{lem:lower} on $Z$, since $d_Z\le2\delta$. For each determinant the two sites to be completed can be chosen in at most $\binom{\varepsilon+2}{2}$ ways, with their orientations forced. For a fixed $J$ the surviving basis terms stay orthogonal. The second factor is therefore $O(\sqrt{P\delta})$.
-
-\head{Neither side has extra singletons.}
-If $q$ singleton orbitals are added and the count stays fixed, exactly $q/2$ of them complete pairs. This requires $\varepsilon=1$ and $q=2$. For source label $i$ and target label $j$ the sites must differ. The added set is $J=\{\bar i,j\}$, with $\bar i$ the partner of $i$. In particular $i$ must have a partner, and the output contains its full pair. Each $J$ occurs for at most two ordered choices $(i,j)$.
-
-For $w_i>0$ put $U_i=X[i]/\sqrt{w_i}$ and $e_i'=1-\|TU_i\|^2$. We have $\sum_i w_i e_i'\le2\delta$. Set
-\[
- f_i=\sup_{\|p\|=1,\ p\perp u_{k-1}(h)}
-       \|p\wedge U_i\|/P^{(k-1)/2}\qquad(p\in\wedge^{2k-2}H).
-\]
-Lemma~\ref{lem:lower} gives $f_i^2\le C'_k(e_i'+\xi+P^{-1/2})$. This estimate retains the individual losses, which can be large on labels of small weight.
-
-Apply $p_J$ first. The next two single-orbital multiplications have norm at most one, and we can project $Z[j]$ onto the full pair at $i$. By \eqref{eq:tangent} and Cauchy--Schwarz the total is at most
-\begin{align*}
- &P^{(k-1)/2}\sum_{i,j}\|p_{\{\bar i,j\}}\|\sqrt{w_i} f_i \|D_i Z[j]\|\\
- &\hspace{20mm}\le \sqrt2\,P^{(k-1)/2}\left(\sum_i w_i f_i^2 b_i\right)^{1/2}.
-\end{align*}
-The sums omit impossible indices and terms with $w_i=0$. By Lemma~\ref{lem:occup} and $b_i\le1$,
-\[
- \sum_i w_i f_i^2 b_i
- \le C'_k\left(\sum_i w_i e_i'+(\xi+P^{-1/2})\sum_i w_i b_i\right)
- \le C_k'' P\delta D .
-\]
-This proves \eqref{eq:cross}, with no division by $\delta$ at any stage.
-\end{proof}
-
-\begin{theorem}[Deficit in a critical basis]\label{th:gap}
-Fix $k\ge2$ and take $L\le B$. With the choices in Section~\ref{sec:crit}, for all unit triples and all sufficiently large $P$,
-\begin{equation}\label{eq:quant}
- \Delta \ \ge\
- \left(\tfrac12-C_k'\sqrt E\right)r^2
-       +\left(1-C_k'\sqrt E\right)\delta .
-\end{equation}
-Consequently $\Delta\ge c_k(r^2+\delta)$ with $c_k>0$ independent of the dimensions.
-\end{theorem}
-\begin{proof}
-Equations \eqref{eq:split} and \eqref{eq:cross} and Lemma~\ref{lem:tangent} give
-\[
- \Delta\ge 1-\alpha+\alpha\delta-C'_k r\sqrt{\delta E}.
-\]
-Use $1-\alpha\ge r^2/2$, $1-\alpha=O_k(\sqrt E)$ and $2r\sqrt\delta\le r^2+\delta$. This proves \eqref{eq:quant}. Choose $\epsilon_k>0$ so that $C_k'\sqrt{2\epsilon_k}\le1/4$ in \eqref{eq:quant}, and take $P^{-1/2}\le\epsilon_k$. If $\Delta\le\epsilon_k$, the lower bound is at least $(r^2+\delta)/4$. Otherwise use $r^2+\delta\le3$. This proves the assertion, and in particular rules out negative $\Delta$.
-\end{proof}
-
-\section{The maximizers}\label{sec:end}
-
-\begin{proof}[Proof of Theorem~\ref{th:main}]
-First take $K=2k$ and $L\le B$. For $k\ge2$, choose a maximizing pair and set $Z=(\Phi\wedge X)/\|\Phi\wedge X\|$. Since the example in \eqref{eq:family} attains $Y$, Theorem~\ref{th:gap} forces $r=\delta=0$. Thus $\Phi=A$ is paired and equality holds in Lemma~\ref{lem:block}. For $k=1$ every two-form is paired in its skew normal basis, so the same conclusion follows directly.
-
-Take $a,b>0$. By \eqref{eq:singles} all contributing labels have $\ell=\varepsilon$. For each such label both $b'=b$ and $\|A_{\rm act}\|=1$ are necessary by the strict step in \eqref{eq:step} and its counterpart in $b$. Equality in Lemma~\ref{lem:subset} implies, after site phases are chosen, that $A=F_k(E)$ on the $m=k+a+b$ active sites of that label. Every one of these sites occurs with positive weight. The source on this label is a scalar multiple of $F_a(E)$ with its prescribed singleton, if any.
-
-If $\varepsilon=0$, the label is empty. If $\varepsilon=1,\eta=0$, equation \eqref{eq:sites} forces the singleton to be the last unpaired orbital. If $\varepsilon=\eta=1$, exactly one site is blocked. Any other contributing label must block the very same site since $A$ uses all remaining sites. The two orientations there may superpose. The accompanying paired vector is fixed up to phase, since the ratios of the site phases are fixed by $A$ in the proof of Lemma~\ref{lem:subset}. Thus the superposition gives just one unit orbital in that site. This proves \eqref{eq:family} and the asserted form of $Z$.
-
-For $L>B$, apply the result to $(\Phi,*Z,*X)$. Complementation conjugates the equal superposition of $j$ full pairs to that of $m-j$ pairs, up to a common phase in the chosen basis. It also exchanges the occupied and unused extra orbitals. This gives the same description.
-
-For $K=2k+1$, Proposition~\ref{prop:penalty} removes one occupied orbital from $\Phi$, with $X$ in the orthogonal complement. The reduced problem has parameters $(M-1,N-1,2k)$ and the same $L,B$. Reinsert the orbital to obtain exactly \eqref{eq:family}. Conversely every pair displayed there has the required norm by Lemma~\ref{lem:subset}. Finally, equality for a pure state in the dual formulation of \eqref{eq:ext} forces $Z$ to be proportional to the exterior product of a maximizing pair. This proves the classification.
-\end{proof}
-
-A maximizing mixed state has little additional freedom. Here is its full description in the same range, increasing $s_K$ if necessary so that $a,b\ge1$.
-
-\begin{corollary}\label{cor:mixed}
-Use the basis of \eqref{eq:family} and let $U$ be the span of its $m$ pairs. Let $W$ be the orthogonal complement of $U$ and of the orbital $v$ if present. A state attains the maximum if and only if, for some such basis, its support is contained in
-\[
-  v\wedge F_{k+a}(E)\wedge\bigwedge\nolimits^\varepsilon W .
-\]
-Thus every maximizing state is pure unless $\varepsilon=\eta=1$, when arbitrary density matrices on this two-dimensional subspace attain the maximum.
 \end{corollary}
 \begin{proof}
-Fix a unit top eigenvector $\Phi$ of the maximizing marginal. Every unit vector in the support of the state must maximize $\|a(\Phi)Z\|^2$, since the positive operator $D_K I-L_\Phi L_\Phi^*$ has expectation zero. We show that $\Phi$ fixes the subspace in the statement.
+Write $D$ as a sum of nested spectral projections with coefficients given by consecutive differences of its decreasing eigenvalues, ending in zero. Apply \eqref{fanbound} to each projection. The coefficients sum to $\|D\|$ and their rank-weighted sum is $\Tr D$.
+\end{proof}
 
-Its one-particle occupations are $1$ on $v$ if present, $k/m$ on $U$, and zero on $W$. This follows by counting, as two different full-pair configurations cannot differ by a single orbital replacement. Thus $U,W$ and the line of $v$ when present are fixed. Removing $v$ if necessary leaves $F_k(E)$ up to phase. Its two-particle density on $\wedge^2 U$ has top line spanned by $\sum_i E_i$. Indeed on the span of the $E_i$ the diagonal entries are $k/m$ and the off-diagonal entries are $k(m-k)/(m(m-1))$. On the orthogonal complement the matrix is scalar with value $k(k-1)/(m(m-1))$, since removing orbitals from distinct sites leaves their partners as a label. These counts give a simple top eigenvalue $k(m-k+1)/m$. The line of $F_{k+a}(E)$ is therefore determined by taking a power of that top line. Theorem~\ref{th:main} now puts every maximizing vector for $\Phi$ in the stated subspace. Conversely the same $\Phi$ attains the bound for every unit vector there by \eqref{eq:family}. Linearity gives the claim for states.
+\section{A critical pair for the even problem}
+
+Return to $K=2k$ with $k\ge2$ and the triple of \eqref{defDelta}. Define
+\begin{equation}\label{E}
+              E=\chi+10^{11} k(1+\log k)\Delta_+ .
+\end{equation}
+For a unit two-form $g$ set $u_j(g)=g^{\wedge j}/\sqrt{j!}$, with $u_0=1$. When $u_j(g)\ne0$ put $v_j(g)=u_j(g)/\|u_j(g)\|$. Choose a unit $g$ maximizing $|\langle f,u_k(g)\rangle|$ and adjust its phase to make the overlap positive. The maximum is positive since every determinant of degree $2k$ is proportional to the $k$th power of a two-form. We call such a $g$ a critical pair. We first give a direct estimate for its unnormalized power.
+
+\begin{lemma}[Repeated contractions]\label{singlemode}
+For a unit two-form $g$ and a unit $2k$-form $f$, let $\ell=\|a(g)f\|^2$. Then $\ell\le k$, $\|u_k(g)\|\le1$ and
+\begin{equation}\label{iterated}
+          |\langle f,u_k(g)\rangle|^2
+               \ge 1-(1+\log k)(k-\ell).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D=a(g)$. By normal ordering $DD^*\preceq\id+D^*D$. Taking norms successively from the scalar space shows that the squared norm of $D$ on degree $2j$ is at most $j$, and multiplying the corresponding bounds for $D^*$ yields $\|u_k(g)\|\le1$.
+
+Put $c_i=\|D^i f\|^2$. Cauchy--Schwarz applied to $\langle D^{i-1}f,D^*D^i f\rangle=c_i$ gives
+$c_i^2\le c_{i-1}(c_i+c_{i+1})$. If $\xi_0=k-\ell<1$, the ratios through $c_k/c_{k-1}$ are positive and $c_i/c_{i-1}\ge k+1-i-\xi_0$. Hence
+\[
+   |\langle f,u_k(g)\rangle|^2=\frac{c_k}{k!}
+    \ge\prod_{j=1}^k(1-\xi_0/j)
+    \ge1-(1+\log k)\xi_0 .
+\]
+For $\xi_0\ge1$ the last expression is nonpositive.
+\end{proof}
+
+In a skew normal basis write $g=\sum_i g_i E_i$, allowing one remaining unpaired orbital. For completeness one obtains this form by maximizing $\|a(v)g\|$ over unit orbitals $v$ and taking $w$ in the direction $a(v)g$ when it is nonzero. The eigenvector equation gives $\langle a(v)g,a(z)g\rangle=0$ for $z\perp v$, so the remainder after removing the $v\wedge w$ term avoids both orbitals. Iterate. A site is a pair or the remaining unpaired orbital. A paired form is a linear combination of products of whole pairs.
+
+\begin{lemma}\label{critical}
+For every critical pair $g$, if $E\le2$ then
+\begin{equation}\label{criticalloss}
+ \frac{\|u_k(g)\|^2}{\|u_{k-1}(g)\|^2},\quad
+ |\langle f,v_k(g)\rangle|^2,\quad
+ |\langle f,u_k(g)\rangle|^2
+          \ \ge\ 1-1.25\cdot10^{-10}E .
+\end{equation}
+For any value of $E$, in any skew normal basis for $g$ and for orbitals $i,j$ at distinct sites,
+\begin{equation}\label{tangent}
+           \langle f,e_i\wedge e_j\wedge v_{k-1}(g)\rangle=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $E\le2$ the right-hand side of \eqref{pairforcebound} is greater than one. Take a two-form realizing the top occupation and apply Lemma~\ref{singlemode}. The loss of squared overlap is at most
+$4k(1+\log k)\Delta_++1.25\cdot10^{-10}\chi\le1.25\cdot10^{-10}E$.
+A critical pair does at least as well, and the first two quantities in \eqref{criticalloss} are no smaller than the third because the power norms are at most one. For \eqref{tangent}, both $e_i\wedge e_j$ and its imaginary multiple are tangent to the sphere at $g$. Differentiate the squared overlap in these two directions. It is nonzero at $g$ and stationary, so the derivative of the complex overlap along $e_i\wedge e_j$ vanishes. This is \eqref{tangent}.
+\end{proof}
+
+\section{Multiplication in a paired basis}
+
+We give the estimates in this section for $k\ge1$ in any fixed paired basis.
+
+\begin{lemma}[Subset convolution]\label{subset}
+In a fixed basis of $k+a+b$ pairs the squared norm of the product of unit paired forms of $k$ and $a$ pairs is at most $Y(k,a,b)$. For $k,a,b>0$ the only maximizers are $F_k,F_a$ up to separate phases and a common choice of phases for the pairs.
+\end{lemma}
+\begin{proof}
+The inequality is the subset convolution bound of Roos \cite{Roos}. We include its partition proof and the equality argument as in \cite{Nie}. By complementation take the volume product of three coefficient arrays of sizes $k,a,b$ on $m=k+a+b$ sites. Divide their entries by $\binom mk^{-1/2},\binom ma^{-1/2},\binom mb^{-1/2}$ respectively. The required bound follows if the expected product over a uniform partition is at most one in absolute value when each rescaled array has mean square one. Indeed the original constant arrays give $m!/(k!a!b!)$ equal summands with total $\sqrt{Y(k,a,b)}$.
+
+Take absolute values. Induct on $m$, using Cauchy--Schwarz if a size vanishes. At a fixed site let $x,X'$ be the two conditional root mean squares in the first array according as the site is absent or present. Define $y,Y',z,Z'$ in the same way. By conditioning on the owner of the site the induction bound is $G/m$ where
+\[
+ G=(k X'y+a xY')z+bxy Z'.
+\]
+Write $U=k(X')^2+(a+b)x^2$, $V=a(Y')^2+(k+b)y^2$, $W=b(Z')^2+(k+a)z^2$. All are $m$. Expanding gives
+\begin{align*}
+ (k+a)(UVW-mG^2)
+ &=Wka\big[(k+a)(X'Y'-xy)^2+b(X'y-xY')^2\big]\\
+ &\quad+mb\big[(kX'y+axY')Z'-(k+a)xyz\big]^2 .
+\end{align*}
+At equality the first two differences sum to $(X'-x)(Y'+y)=0$, forcing $X'=x=1$ and cyclically the same conclusion for the other arrays. This holds for every site. At size one it gives all moduli. At larger sizes condition on a member of the subset. All three conditional sizes are positive for this induction and the relevant mean square is one, so equality gives every modulus again.
+
+All original summands have a common phase. For two sites $i,j$ and disjoint $S,T$ of sizes $k-1,a-1$ avoiding them, comparing the two exchanges gives
+$A_{S+i}/A_{S+j}=X_{T+i}/X_{T+j}$ for the original arrays $A,X$.
+Two adjacent $S$ have a common choice of $T$ since $b>0$. Single exchanges connect all $S$, so the ratios depend only on $i,j$ and are the same for all three arrays. For any three sites choose a common $S$ avoiding them. The ratios then have the form $\theta_i/\theta_j$ with $|\theta_i|=1$. Removing these phases leaves each array constant.
+\end{proof}
+
+By symmetry assume $L\le B$, so $a\le b$ and $P\le a\le2P$. A label of a determinant specifies its singleton orbitals, including their orientations. Let $X_\ell,Z_\ell$ denote components with exactly $\ell$ such orbitals. For any unit paired $A$ of degree $2k$, put
+\[
+     T=L_A/\sqrt{Y(k,a,b)},\qquad \delta=1-\Rea\langle Z,TX\rangle.
+\]
+Here $X,Z$ are unit forms of degrees $L,L+2k$.
+
+\begin{lemma}[Cost of singletons]\label{cost}
+We have $\|T\|\le1$ and
+\begin{align}
+ 1-\|TX\|^2,\quad 1-\|T^*Z\|^2 &\le 2\delta ,\label{deficits}\\
+ \sum_{\ell>\ep}\min(k\ell/P,1)
+       (\|X_\ell\|^2+\|Z_\ell\|^2)&\le144\delta .\label{labels}
+\end{align}
+Both deficits in \eqref{deficits} are sums of nonnegative deficits over labels.
+\end{lemma}
+\begin{proof}
+A nonzero transition preserves every singleton. If $\ell=\ep+2v$ and $u$ indicates occupation of the final unpaired orbital, the number of active pair sites is $\lfloor M/2\rfloor-\ell+u$. Of these, $a-v$ are full at the input and
+\[
+ b'=b+\lfloor(\ep+\eta)/2\rfloor-\ep-v+u\le b
+\]
+are empty at the output. When $\ep=0,\eta=1$, occupation of the last orbital requires $v\ge1$. In the other cases the inequality follows directly. Restrict $A$ to the active sites, obtaining $A_{\rm act}$. Lemma~\ref{subset} bounds the squared block norm of $T$ by
+$\|A_{\rm act}\|^2Y(k,a-v,b')/Y(k,a,b)$.
+For $1\le i\le a$,
+\begin{equation}\label{step}
+          \frac{Y(k,i-1,b)}{Y(k,i,b)}
+        =1-\frac{kb}{(k+i)(i+b)}\le1-\frac{k}{6P}.
+\end{equation}
+The same identity proves monotonicity in either of the last two variables. For $\ell>\ep$, $v\ge\ell/3$. Therefore the loss is at least
+$1-(1-k/(6P))^v\ge\min(k\ell/P,1)/36$, by $(1-x)^v\le1/(1+vx)$. A zero block also satisfies this estimate. Now \eqref{deficits} follows from Cauchy--Schwarz, and summing the block losses gives \eqref{labels}.
+\end{proof}
+
+\begin{lemma}[Exchange of a single orbital]\label{exchange}
+For $\ep=1$ write $X[i],Z[i]$ for the components with unique singleton $i$. Let $D_i$ be the projection onto a full pair at its site, set equal to zero at the unpaired orbital. Put
+\[
+ d_i=\|D_i A\|^2,\qquad w_i=\|X[i]\|^2,\qquad b_i=\sum_j\|D_i Z[j]\|^2.
+\]
+Then
+\begin{equation}\label{exchangebounds}
+              \sum_i w_i d_i\le2\delta,\qquad
+              \frac{k}{P}\sum_i w_i b_i\le1200\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Terms of $A$ containing the pair at $i$ vanish on $X[i]$, proving the first estimate from \eqref{deficits}. Fix a paired site and separate the full part there within the one-singleton blocks. The full-to-full norm is at most $1-k/(12P)$ by deleting the pair and applying \eqref{step}. The only off-diagonal transition is into the full part. Its norm is bounded by
+\[
+ \sqrt{d_i}\sqrt{\frac{Y(k-1,a,b)}{Y(k,a,b)}}
+ =\sqrt{d_i\,\frac{k(k+a+b)}{(k+a)(k+b)}}\le\sqrt{k d_i/P}.
+\]
+Indeed only $D_i A$ contributes, with that pair stripped. Both uses of Lemma~\ref{subset} have at most $b$ vacant active sites at the output. Bound the remaining diagonal block by one, including the other singleton counts in this block. The arithmetic--geometric mean inequality on the two diagonal terms gives
+\[
+   \delta\ge\frac{k b_i}{24P}-\sqrt{k b_i d_i/P}
+           \ge\frac{k b_i}{48P}-12d_i .
+\]
+Weight by $w_i$, sum and use $\sum_i w_i\le1$.
+\end{proof}
+
+
+\section{Bounds in the critical basis}
+
+Use a critical pair $g$ and fix any skew normal basis for it. Put $u=v_k(g)$ and $u'=v_{k-1}(g)$. The paired projection of $f$ is nonzero since the overlap with $u$ is positive. Write it as $\alpha A$ with $A$ unit and $\alpha>0$. Set
+\[
+ f=\alpha A+tR,\qquad t=\sqrt{1-\alpha^2},\qquad
+ \xi=1-\Rea\langle A,u\rangle .
+\]
+If $t>0$, $R$ is unit and has no paired component. We take $R=0$ otherwise. Define $T,\delta$ using this $A$ as in Lemma~\ref{cost}. We will need the following estimates for $E\le2$:
+\begin{equation}\label{small}
+      t^2,\xi\le1.25\cdot10^{-10}E,\qquad 0\le\delta\le10^{-10}E.
+\end{equation}
+Indeed $\alpha(1-\xi)=\langle f,u\rangle$ gives the first two by \eqref{criticalloss}. Let $G$ represent the functional $p\mapsto \langle Z,p\wedge X\rangle/\sqrt Y$. By Lemma~\ref{one}, $\|G\|^2\le1+10^{-15}\chi$. Consequently
+\[
+ \|G-f\|^2\le 2\Delta_++10^{-15}\chi,\qquad
+  \delta\le\Delta_++(1-\alpha)+\|G-f\|\,\|f-A\|.
+\]
+The second relation follows by writing
+$\delta=\Delta+\Rea\langle G,f-A\rangle$ and subtracting $f$ from $G$. Now $\Delta_+\le E/(3\cdot10^{11})$ since $k\ge2$. Also
+$\|f-A\|^2=2(1-\alpha)=2t^2/(1+\alpha)\le1.26\cdot10^{-10}E$. Substitution gives \eqref{small}.
+
+From here through the cross term estimate we assume $E\le2$.
+\begin{lemma}[One lower power]\label{lower}
+Let $T_f=L_f$ on a unit input $U$ of degree $L$, or $T_f=a(f)$ on a unit input $U$ of degree $L+2k$. Set $d_U=1-\|T_A U\|^2/Y$. For a unit $(2k-2)$-form $p\perp u'$,
+\begin{equation}\label{smallperp}
+               \|T_p U\|^2/C_{k-1}\le2d_U+10^{-9}E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\theta=10^{-13}\chi$. Lemma~\ref{one} gives the nonnegative quadratic form
+$\mathcal D(f)=(1+\theta)\|f\|^2-\|T_f U\|^2/C_k$ on degree $2k$. Hence
+\[
+ \mathcal D(u)\le 2\mathcal D(A)+2\mathcal D(u-A)
+                 \le 2d_U+2\theta+4(1+\theta)\xi .
+\]
+Since $u=L_g u'/(\sqrt{k}\,\rho)$ with
+$\rho=\|u_k(g)\|/\|u_{k-1}(g)\|\ge\sqrt{1-1.25\cdot10^{-10}E}$, even-degree commutation and Lemma~\ref{one} applied to $T_g$ show that
+\[
+ \frac{\|T_{u'}U\|^2}{C_{k-1}}
+   \ge \frac{1-1.25\cdot10^{-10}E}{1+\theta}\frac{\|T_u U\|^2}{C_k}
+   \ge 1-2d_U-8\cdot10^{-10}E.
+\]
+Apply Proposition~\ref{fan} to $u',p$ and subtract. The error in this sum of two squared norms is at most $1.5\cdot10^{-10}\chi$.
+\end{proof}
+
+For $t>0$ write $R=\sum_q R_q$ according to the even singleton counts $2\le q\le2k$. In increasing orbital order,
+\[
+              R_q=\sum_{|J|=q} e_J\wedge p_J,\qquad d=k-q/2,
+\]
+where $J$ uses distinct sites and $p_J$ is a paired form of $d$ pairs avoiding those sites. Thus $\sum_{|J|=q}\|p_J\|^2=\|R_q\|^2\le1$ and \eqref{tangent} gives $p_J\perp u'$ for $q=2$.
+
+\head{The representation of singleton transitions.}
+On a torus with one coordinate $z_i$ for each pair, use Haar probability measure. As in \cite{Nie}, move the full pairs of each basis determinant to the front and send
+\[
+                       E_S\wedge e_D\ \longmapsto\ z^S e_D .
+\]
+Here $D$ lists the singletons. This is an isometry into square-integrable functions with values in the exterior algebra on the orbitals. Admissibility means that the monomial is squarefree and that the singleton labels are at distinct sites disjoint from its support. Denote the transformed input by $X_\ell(z)$, and the scalar polynomial of a paired form by $p(z)$.
+
+The two possible actions of an orbital before projection onto the admissible terms are
+\[
+ L_{e_i}+z_i a(e_{\bar i}),\qquad L_{e_{\bar i}}-z_i a(e_i)
+\]
+on a pair in the order $i,\bar i$. Use creation alone on the last unpaired orbital. On an empty site only the creation term survives. On a singleton its partner closes the pair with the indicated sign, while creation on a full pair gives an inadmissible term. Passing earlier singletons supplies the ordinary exterior signs. When each of the added orbitals uses a distinct site avoiding the sites of $p_J$, subsequent operations cannot repair inadmissibility. Thus taking the product of these actions for $J$ and multiplying by $p_J(z)$ gives the right matrix element against each admissible target.
+
+\begin{lemma}[Repetitions of pair sites]\label{repeated}
+For a paired $p$ with $d\le k$ pairs put
+\[
+       B_\ell(p)=\int |p(z)|^2\|X_\ell(z)\|^2\dd z .
+\]
+Then
+\begin{align}
+ B_\ell(p)&\le 2 C_d\|p\|^2\|X_\ell\|^2,\\
+ B_\ell(p)-\|p\wedge X_\ell\|^2
+       &\le (3 k^2/P)C_d\|p\|^2\|X_\ell\|^2 .
+\end{align}
+\end{lemma}
+\begin{proof}
+Fix a singleton label $D$ and write $X[D]$ for the corresponding component. In any output of polynomial multiplication let $E$ be the set of sites used twice and $G$ the sites of the output meeting the singleton label. A site in $E$ was used by both factors, and one in $G$ by $p$ alone. The two sets are disjoint and determined by the output. Write $h=|E|+|G|$.
+
+Remove the prescribed factors at $E,G$ from $p$ and those at $E$ from $X[D]$, restricting both to the remaining sites outside the singleton label. Only products with disjoint remaining supports contribute to this pattern. Their sum is the ordinary paired product. The two input sizes are $d-h$ and $a-v-|E|$, where $\ell=\ep+2v$. The output has $b'+k-d+h$ vacant sites, with $b'\le b$ as in Lemma~\ref{cost}. Thus its squared norm is at most
+\[
+        Y(d-h,a,b+k)\,
+        \|p_{E,G}\|^2\|X[D]\|^2 ,
+\]
+where $p_{E,G}$ denotes the restricted and stripped form. For this fixed label and $h$, each monomial of $p$ can occur for at most $\binom dh$ choices, since $E\cup G$ determines $G$ by intersection with the blocked sites. Different output patterns are orthogonal by Parseval. The admissible product is exactly $h=0$.
+
+The product formula bounds $Y(d-h,a,b+k)$ by
+$(1+10^{-15}) C_{d-h}$ since the factors are at most $P+2k$.
+Also $C_{d-h}/C_d\le(k/P)^h$. Summing over the patterns with $h\ge1$ costs at most
+$(1+10^{-15})((1+k/P)^d-1)C_d\le (3k^2/P) C_d$.
+Including $h=0$ and summing over labels proves both claims.
+\end{proof}
+
+\begin{lemma}[The cost of $q$ new singletons]\label{transition}
+Write $m_*=\max(\ell,\ell')$, $B_{\ell,q}=\sum_{|J|=q}B_\ell(p_J)$. The matrix element $\langle Z_{\ell'},R_q\wedge X_\ell\rangle$ vanishes unless $|\ell'-\ell|\le q$ and $\ell+\ell'\ge q$. In the remaining cases
+\begin{equation}\label{trans}
+ |\langle Z_{\ell'},R_q\wedge X_\ell\rangle|
+ \le \left(\frac{8\mathrm e\,m_*}{q}\right)^{q/4}
+                         \|Z_{\ell'}\|\sqrt{B_{\ell,q}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If there are $r$ creations and $s$ contractions then $r+s=q$, $\ell+r-s=\ell'$, and $s\le\ell$. These conditions give the two restrictions and determine $r,s$. For exterior vectors $x,y$ of degrees $\ell,\ell'$, the matrix with entries $\langle y,L_{e_I}a_J x\rangle$ for $|I|=r$, $|J|=s$ is a cross Gram matrix. Its squared Hilbert--Schmidt norm is
+$\Tr(FG)$ for $F=\sum_I Q_{a_I y}$ and $G=\sum_J Q_{a_J x}$. For unit vectors the Hilbert--Schmidt norms of $F,G$ equal those of the densities of orders $r,s$ by transposing the two coefficient matrices. Cauchy--Schwarz and Lemma~\ref{purity} bound the norm of the cross Gram matrix by
+\[
+     (\mathrm e m_*/r)^{r/4}(\mathrm e m_*/s)^{s/4}
+             \le (2\mathrm e m_*/q)^{q/4},
+\]
+with zero exponents giving the factor one.
+
+At each torus point, expand the actions for the $q$ sites and move creations to the left. The resulting two lists determine the original set, since each contracted orbital must be replaced by its partner. The squared norm of the coefficients is at most $2^q\sum_{|J|=q}|p_J(z)|^2$. Apply the cross Gram estimate and Cauchy--Schwarz in $z$.
+\end{proof}
+
+\section{A quantitative deficit at even order}
+
+\begin{proposition}\label{cross}
+For $E\le2$, the normalized contribution of the unpaired form satisfies
+\begin{equation}\label{crossbound}
+            |\langle Z,R\wedge X\rangle|/\sqrt Y
+                    \le 0.55\sqrt{\delta E} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may take $t>0$. All bounds below include division by $\sqrt Y$ unless stated otherwise.
+
+\head{Labels with many singletons.}
+Put $U=P/(32k)$. If either count exceeds $U$, the other is at least $U-2k\ge P/(64k)$ by Lemma~\ref{transition}. Retain first the targets above $U$ with all possible sources, then the sources above $U$ with targets at most $U$. These are two rectangular compressions of the whole operator $L_R$, each with both projections supported at counts at least $P/(64k)$. By \eqref{labels} each projected vector has squared norm at most $9216\delta$. Lemma~\ref{one} bounds the whole normalized operator norm by $1.01$. The total contribution is at most $20000\delta$.
+
+\head{At most $U$ singletons and $q\ge4$.}
+Put $\omega_\ell=k\ell/P$ for $\ell\le U$. Lemmas~\ref{repeated} and \ref{transition} give a bound for each entry of
+\[
+        2\left(\frac{22}{q}\max(\omega_\ell,\omega_{\ell'})\right)^{q/4}
+                         \|X_\ell\|\|Z_{\ell'}\|
+\]
+since $C_d/C_k\le(k/P)^{q/2}$. When both counts exceed $\ep$ their ratio is at most $q+1$. Extracting one power of the maximum and using $\omega_\ell,\omega_{\ell'}\le1/32$ bounds the coefficient of the two norms by
+\[
+ b_q\sqrt{\omega_\ell\omega_{\ell'}},\qquad
+ b_q=\frac{44}{q}\left(\frac{22}{32q}\right)^{q/4-1}\sqrt{q+1}.
+\]
+When just one count is $\ep$, replace its weight inside the square root by $k/P$. Indeed the other count is at most $q+1$. Both counts cannot be $\ep$ in this case.
+
+For each difference $\ell'-\ell$, Cauchy--Schwarz and \eqref{labels} bound the sum of the weighted norm products with both counts above $\ep$ by $72\delta$. If one is $\ep$, the corresponding bound in either direction is $\sqrt{144\delta\,k/P}$. There are at most $2q+1$ differences, and
+\[
+       \sum_{\substack{q\ge4\\q\ {\rm even}}}(2q+1)b_q<460 .
+\]
+Indeed for $q=4+2j$ the summand is at most
+$100(\sqrt5+j/\sqrt5)(0.425)^j$, using $22/(32q)\le0.18$. The sum of these terms is less than $460$. We have thus bounded this part by
+$460(72\delta+24\sqrt{\delta k/P})$.
+
+\head{Two new orbitals with extra singletons at the output.}
+For $q=2$, by Lemmas~\ref{repeated} and \ref{lower} and the orthogonality in \eqref{tangent},
+\begin{equation}\label{smallB}
+ \sum_\ell B_{\ell,2}\le 2\cdot10^{-9}E C_{k-1}.
+\end{equation}
+Indeed $p_J$ preserves labels, $d_X\le2\delta$, and
+$4\delta+10^{-9}E+3k^2/P\le2\cdot10^{-9}E$.
+For $\ell'>\ep$ one has $m_*\le2\ell'$. By \eqref{trans}, using $C_{k-1}/Y\le k/P$, the sum for each of the three possible differences is bounded by
+\[
+        \sqrt{8\mathrm e}\,\sqrt{144\delta}
+                           \sqrt{2\cdot10^{-9}E} .
+\]
+Here we used $\omega_{\ell'}\le1$ on the retained labels. The total is at most $0.008\sqrt{\delta E}$.
+
+\head{Extra singletons at the input only.}
+For $q=2$, $\ell'=\ep$, $\ell>\ep$ we have $\ell=\ep+2$, and the two new orbitals complete two pairs. Move $p_J$ to the target side. Cauchy--Schwarz bounds this part before normalization by
+\[
+   \left(\sum_{|J|=2}\|a(p_J)Z_\ep\|^2\right)^{1/2}
+   \left(\sum_{|J|=2}\|\Pi_\ep L_{e_J}X_{\ep+2}\|^2\right)^{1/2},
+\]
+where $\Pi_\ep$ selects the indicated count. The first squared factor is at most $2\cdot10^{-9}E C_{k-1}$ by Lemma~\ref{lower} on $Z$ and preservation of labels. The second is at most $3\|X_{\ep+2}\|^2$ since each input determinant has at most three choices and each fixed $J$ preserves orthogonality on the surviving determinants. After normalization, \eqref{labels} gives less than $0.001\sqrt{\delta E}$ as an upper bound when $\delta>0$.
+
+\head{Exchange at the minimum count.}
+It remains to take $\ell=\ell'=\ep=1$ and $q=2$. A transition from singleton $i$ to singleton $j$ requires different sites and $J=\{\bar i,j\}$, with $\bar i$ the partner of $i$. The target must be full at the site of $i$. Each $J$ arises in at most two orientations. Use Lemma~\ref{exchange} and for $w_i>0$ write $U_i=X[i]/\sqrt{w_i}$, $d_i'=1-\|TU_i\|^2$. We have $\sum_i w_i d_i'\le2\delta$. Applying $p_J$ first, then using the norm-one orbital multiplications, bounds the contribution by
+\[
+ \sqrt{\frac{k}{P}}\sum_{i,j}
+       \|p_{\{\bar i,j\}}\|\sqrt{w_i}
+       \sqrt{2d_i'+10^{-9}E}\,\|D_i Z[j]\|.
+\]
+By Cauchy--Schwarz, its square is at most
+\[
+ \frac{2k}{P}\sum_i w_i (2d_i'+10^{-9}E)b_i
+ \le \left(8k/P+ 2\cdot1200\cdot10^{-9}E\right)\delta
+ \le 3\cdot10^{-6}\delta E .
+\]
+All terms vanish for $\delta=0$. Otherwise, in units of $\sqrt{\delta E}$, \eqref{small} and $k/P\le E/(5\cdot10^{22})$ bound the sum by
+\[
+  (20000+460\cdot72)10^{-5}+
+   \frac{460\cdot24}{\sqrt{5\cdot10^{22}}}
+          +0.008+0.001+\sqrt{3\cdot10^{-6}}<0.55.
+\]
+This proves \eqref{crossbound}.
+\end{proof}
+
+\begin{theorem}[Deficit in a critical basis]\label{evenstability}
+Let $K=2k$, $k\ge2$, $L\le B$ and assume \eqref{range}. For every unit triple as in \eqref{defDelta} choose a critical pair and any skew normal basis as in Section~7. Define $E$ by \eqref{E} and $t,\delta$ as in Section~9. If $E\le2$ then
+\begin{equation}\label{evendef}
+  \Delta\ge \big(\tfrac12-0.28\sqrt E\big)t^2+
+                   \big(1-0.28\sqrt E\big)\delta .
+\end{equation}
+For all triples one has
+\[
+        \Delta\ge\frac{t^2+\delta}{3\cdot10^{11}k(1+\log k)} .
+\]
+\end{theorem}
+\begin{proof}
+When $E\le2$, Proposition~\ref{cross} yields
+\[
+  \Delta\ge 1-\alpha+\alpha\delta-0.55t\sqrt{\delta E}.
+\]
+Use $1-\alpha\ge t^2/2$, $\alpha\ge1-1.25\cdot10^{-10}E$ and $2t\sqrt\delta\le t^2+\delta$. Both coefficients in \eqref{evendef} exceed $0.1$. When $E>2$, the bound $\chi\le1$ gives $\Delta>1/(10^{11}k(1+\log k))$, and $t^2+\delta\le3$.
+\end{proof}
+
+For fixed $k$, \eqref{evendef} recovers Theorem~8.2 of \cite{Nie} with an error of order $O_k(\sqrt{\Delta_+}+P^{-1/4})$. The scale $N(1-N/M)/2$ used there differs from $P$ by at most $k+1$ by the derivative bound following \eqref{yprod}. More generally, $t^2\le (2+o(1))\Delta$ whenever $k^3/P$ and $k(1+\log k)\Delta$ tend to zero.
+
+For $k\ge2$ choose a maximizing pair and take $Z$ to be its normalized product. The lower example gives $\Delta\le0$. The theorem forces $\Delta=t=\delta=0$, so $f$ is paired. For $k=1$ every two-form is paired in a skew normal basis and Lemma~\ref{cost} gives the same sharp bound. Complementation handles $L>B$. This proves the even value.
+
+\section{An occupied orbital at odd order}
+
+Take $K=2k+1$ and write $\epsilon_0=2\cdot10^{-10}\chi$. The following argument uses the full strength of the partial sum estimate with $H_0=4k$.
+
+\begin{lemma}\label{oddjoint}
+Let $e$ be a unit $(2k+1)$-form, and $U$ a unit vector of degree within $10k$ of $L$, on $M$ or $M-1$ orbitals. For $T=L$ or $a$ one has
+\begin{equation}\label{odd1}
+       \|T_e U\|^2\le(\|\gamma_e^{(1)}\|+\epsilon_0) C_k .
+\end{equation}
+If $b_0$ is a unit $2k$-form with $b_0\perp a(w)e$ for every orbital $w$, then
+\begin{equation}\label{odd2}
+       \|T_{b_0} U\|^2+\|T_e U\|^2\le (1+\epsilon_0)C_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The odd anticommutator of $a(e)$ and $L_e$ bounds either squared norm by
+\[
+       \sum_i\|a(a_i e)U\|^2 + 10^{-15}\chi C_k .
+\]
+Indeed the first summand is the contribution of one removed index. At $d=2s+1\ge3$ removed indices the positive term is the trace of $\gamma_e^{(2k-2s)}$ against $\gamma_U^{(2k-2s)}$. The former matrix has trace $\binom{2k+1}{2s+1}$ and norm at most $(\mathrm e(2k+1)/(2s+1))^{s+1/2}$ by Lemma~\ref{purity} and the complementary spectra. Both the norm and the trace divided by $4k$ are at most $(3k)^{2s}$. Thus \eqref{tracecap} and Proposition~\ref{fan}, with the scalar case when $s=k$, bound the sum of these terms divided by $C_k$ by
+\[
+                 2\sum_{s\ge1}(9 k^3/P)^s<10^{-15}\chi.
+\]
+
+By \eqref{density} the first sum is the expectation of the positive weight $\gamma_e^{(2k)}$ against $\gamma_U^{(2k)}$. It has norm $\mu=\|\gamma_e^{(1)}\|\le1$ and trace $2k+1$. The upper bound one follows by separating determinants containing a fixed orbital. With $Q_{b_0}$ added, the norm of the weight is at most one because $b_0$ belongs to the kernel of the original weight. Since $2k+2\le H_0$, \eqref{weightbound} now proves both estimates for annihilation. For $T=L$ the even term in \eqref{odd2} differs from its annihilation version by at most $10^{-15}\chi C_k$ by \eqref{smallcomm}. The same estimates follow.
+\end{proof}
+
+For fixed $k$ this also gives the joint estimate of \cite[Lemma 4.2]{Nie} for arbitrary input degree $R$ on $M'$ orbitals. Indeed, if $P_R=R(M'-R)/(2M')$ tends to infinity, use $L=R$ and $B=M'-R-2k-1$. Then $P=P_R+O_k(1)$ and $\chi=O_k(P_R^{-1/2})$. Thus the right-hand side of \eqref{odd2} becomes $P_R^k/k!+O_k((1+P_R)^{k-1/2})$. For bounded $P_R$, one of $R,M'-R$ is bounded. Complementation and the determinant expansion bound the squared norm of either operation of degree $d$ by $\binom{d+\min(R,M'-R)}d$. The same order estimate follows after enlarging the constant for bounded sectors. The estimate \eqref{odd1} similarly recovers the almost occupied orbital bound of \cite[Lemma 4.1]{Nie}.
+
+\begin{theorem}[Cost of a missing orbital]\label{oddstability}
+Under \eqref{range} let $f,X$ be arbitrary unit inputs and $v$ any unit orbital of greatest occupation in $f$. Write
+\[
+           t^2=1-\|a(v)f\|^2,\qquad u^2=\|a(v)X\|^2 .
+\]
+Then
+\begin{equation}\label{oddgap}
+        \|f\wedge X\|^2\le Y(k,a,b)\big(1-10^{-3}(t^2+u^2)\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $Y=Y(k,a,b)$ and $F=\|f\wedge X\|^2/Y$. If $F\le .998$, the bound follows from $t^2+u^2\le2$. Otherwise \eqref{odd1} and $Y\ge C_k$ give $t^2<.0021$. On $v^\perp$ write
+\[
+ f=\alpha\,v\wedge b_0+t e,\qquad X=\beta y+u\,v\wedge z,
+ \qquad \alpha^2=1-t^2,\quad \beta^2=1-u^2,
+\]
+taking nonnegative coefficients and unit factors when present. The even bound on $v^\perp$ has the same $L,B$ and hence the same $Y$. If $t=0$ it gives $F\le1-u^2$. Take $t>0$. Since $v$ is an eigenvector of $\gamma_f^{(1)}$, the equality $\langle a(v)f,a(w)f\rangle=0$ for $w\perp v$ gives $b_0\perp a(w)e$.
+
+By \eqref{odd1} on $X$ we have $\|e\wedge X\|^2\le (1+\epsilon_0)Y$. The triangle inequality gives
+\[
+          \frac{\alpha\beta\|b_0\wedge y\|}{\sqrt Y}
+              \ge\sqrt F-t\sqrt{1+\epsilon_0}>.95.
+\]
+Thus $\beta>0$, $u^2<.1$ and $\|b_0\wedge y\|^2>.9025Y$. Set $x=b_0\wedge y/\|b_0\wedge y\|$. Since $\|a(b_0)x\|\ge\|b_0\wedge y\|$, applying \eqref{odd2} on $y$ and $x$ yields
+\[
+              \|e\wedge y\|^2,\ \|a(e)x\|^2\le .1Y .
+\]
+Also $\|e\wedge z\|^2\le(1+\epsilon_0)Y$ if $u>0$. Expand the orthogonal parts
+\[
+ f\wedge X=t\beta\,e\wedge y+
+            v\wedge(\alpha\beta\, b_0\wedge y-tu\,e\wedge z).
+\]
+Using $|\langle b_0\wedge y,e\wedge z\rangle|
+\le\sqrt Y\,\|a(e)x\|$ gives
+\begin{align*}
+ F&\le (1-t^2)(1-u^2)+.1t^2+
+             (1+\epsilon_0)t^2u^2+2tu\sqrt{.1}\\
+   &\le 1-.37(t^2+u^2),
+\end{align*}
+since $u^2<.1$ and $2tu\le t^2+u^2$. This proves \eqref{oddgap}.
+\end{proof}
+
+In particular every maximizing pair has $t=u=0$. Removing $v$ gives exactly the even problem on $v^\perp$, so the odd value equals $Y(k,a,b)$. This also gives Proposition~4.3 of \cite{Nie} with an explicit loss in the range \eqref{range}.
+
+\section{Equality cases}
+
+\begin{proof}[Proof of the classification in Theorem~\ref{main}]
+For even $K$ and $L\le B$, $f$ is paired by Theorem~\ref{evenstability} or the two-form normal basis. The estimate on the blocks in Lemma~\ref{cost} shows that each contributing label must have $\ell=\ep$, $b'=b$ and $\|f_{\rm act}\|=1$. Here the monotonicities are strict since $k,a,b>0$. Lemma~\ref{subset} forces $f=F_k$ on the $m=k+a+b$ active sites of that label after choosing the pair phases, and the input there is a multiple of $F_a$ with its prescribed singleton.
+
+For $\ep=0$ there is just the empty label. For $\ep=1,\eta=0$, the equality $b'=b$ forces the singleton to be the last unpaired orbital. For $\ep=\eta=1$ one paired site is blocked. Any other contributing label must block exactly this site since every active site occurs in $f$ with positive weight. Its two orientations can superpose, but the ratios of the pair phases are fixed by $f$ as in Lemma~\ref{subset}. Thus the superposition gives one unit orbital at the blocked site. This proves the stated classification for $L\le B$. For $L>B$ complement the input and output, using $F_j\mapsto F_{m-j}$ on the paired space and exchanging the extra orbitals. For odd $K$ use Theorem~\ref{oddstability} and reinsert $v$.
+
+If $Z$ maximizes the pure-state eigenvalue, choose a unit top eigenvector $f$ of its density and take $X=a(f)Z/\sqrt Y$. Equality in Cauchy--Schwarz makes $Z$ the normalized product already classified. The examples counted after Theorem~\ref{main} prove the converse.
+\end{proof}
+
+\begin{corollary}\label{mixed}
+With $U$ the span of the $m$ pairs and $W$ its orthogonal complement after removing $v$ if present, a mixed state attains the maximum exactly when, for some such basis, its support is contained in
+\[
+                  v\wedge F_{k+a}\wedge\bigwedge^\ep W .
+\]
+A maximizing $N$-particle state can have rank two only if $\ep=\eta=1$. In that case every density matrix on the indicated two-dimensional space attains the maximum.
+\end{corollary}
+\begin{proof}
+With a top eigenvector $f$ of its $K$-particle density fixed, the positive operator $Y\id-L_f a(f)$ has expectation zero. Every support vector must therefore maximize for this same $f$. The one-particle occupations of $f$ on $v$ if present, $U$ and $W$ are $1,k/m,0$ respectively, as two distinct full-pair products cannot differ in a single orbital. Thus these subspaces are fixed by $f$. After stripping $v$, the line of the uniform pair function is also determined by $F_k$. Its two-particle density on the full-pair span has diagonal $k/m$ and constant off-diagonal $k(m-k)/(m(m-1))$. On the remaining two-forms it is scalar with value $k(k-1)/(m(m-1))$, because removing two singletons leaves their partners as a label. Counting the products gives these entries and zero cross terms. Hence the top eigenvalue $k(m-k+1)/m$ is simple with eigenvector proportional to $\sum_i E_i$. Its powers determine $F_{k+a}$ up to phase. Theorem~\ref{main} now gives the support assertion. Every vector in that support realizes the bound with the same $f$, proving sufficiency.
+\end{proof}
+
+\section{Fourteen particles in arbitrary even dimension}\label{fourteen}
+
+We now prove a finite-particle result independent of \eqref{range}. For an even number of orbitals the sharp values were known at all cuts through twelve particles and at every particle number through 22 orbitals \cite{Kuprel}. At fourteen particles the two odd cases singled out in \cite{B26} have degrees $(9,5,10)$ and $(7,7,10)$ in dimension 24. The argument below treats the number of holes as a variable.
+
+\begin{theorem}\label{fourteentheorem}
+Let $N=14$ and $M=2m\ge14$. At every cut $1\le K\le14$ the maximum eigenvalue in the trace-$\binom{14}{K}$ convention is
+\[
+   \binom{7-\tau}k\binom{m-7+k}k\bigg/\binom{m-\tau}k ,
+   \qquad K=2k+\tau,\quad k\ge0,\quad \tau\in\{0,1\}.
+\]
+The split $(1,13)$ uses $k=0$. The sharp bounds at cuts five and seven are respectively
+\[
+ \frac{15(m-6)(m-5)}{(m-2)(m-1)},\qquad
+ \frac{20(m-6)(m-5)(m-4)}{(m-3)(m-2)(m-1)} .
+\]
+Yang's states attain these bounds. We make no uniqueness assertion in this range.
+\end{theorem}
+
+We use the three-color method of Kuprel \cite{Kuprel}, including the complement substitution and the two mixing identities. We combine both lists of nonnegative moments at a stationary pair in a single polynomial identity. The proof uses two integer certificates. To explain the dependence on dimension, consider a matrix coefficient in which one color has been complemented. Increasing $M$ by two adds two indices of that color. We put both into the first symmetric power of a test tensor. When all but two indices of that color already lie in this power, the normalized pairing is at most quadratic in $M$. This allows a short polynomial identity to cover arbitrarily large dimensions. For the $(9,5)$ split the larger form is repeated, and we use the vanishing of a contraction at a maximizer. This removes fifteen of the 115 independent real table coefficients.
+
+\subsection{Stationarity in the fixed cut}\label{fixedcut}
+Put $(p,q)=(9,5)$ or $(7,7)$ and write
+\[
+ M=24+2t,\quad t\in\mathbb Z_{\ge0},\qquad z=t/6,\qquad
+ a=(p-1)/2,\quad b=(q-1)/2 .
+\]
+Choose unit forms $x,y$ of degrees $p,q$ that maximize $F=\|x\wedge y\|^2$ in this dimension. Write $Y(a,b,5+t)=U(z)/V(z)$, where
+\[
+ U(z)=\binom{a+b}b\prod_{j=1}^b(5+j+6z),\qquad
+ V(z)=\prod_{j=1}^b(5+a+j+6z).
+\]
+
+Use three orthogonal copies of the one-particle space, labeled $0,1,2$. Write $\Psi=x_0\wedge x_1\wedge y_2$ and, for a complex matrix $D$ of size three, set
+\[
+ P(D)=\langle\Psi,\bigwedge(D\otimes\id)\Psi\rangle.
+\]
+Its monomials $D^A=\prod D_{ij}^{A_{ij}}$ have nonnegative integer exponent tables $A$ whose row and column sums are both $(p,p,q)$. Indexing the wedge basis by color first and orbital second makes the exchange of the two $x$ factors have sign $(-1)^p=-1$. Thus exchanging rows 0 and 1 of $A$, or columns 0 and 1, negates the coefficient. Transposition conjugates it.
+
+For $i=1,2$, let $D_i(s)$ act by
+$\left(\begin{smallmatrix}1&1\\-s&1\end{smallmatrix}\right)$ on colors $0,i$ in this order, and by the identity on the remaining color. Let $J$ act by the all-ones matrix on colors $1,2$ and fix color 0. Define
+\[
+ g_{i,j}=[s^j]P(D_i(s)),\qquad
+ h_{i,j}=[s^j]P(D_i(s)J).
+\]
+For the two index sets
+\[
+ \mathcal I_1=\{0,\ldots,\lfloor p/2\rfloor\},
+ \qquad \mathcal I_2=\{1,\ldots,q\}
+\]
+we have
+\begin{equation}\label{stationlist}
+        g_{1,0}=1,\quad g_{i,j}\ge0,\qquad h_{i,j}=F g_{i,j}.
+\end{equation}
+Indeed, writing $w_1=x,w_2=y$, the coefficient $g_{i,j}$ is
+$\Tr(\gamma_x^{(j)}\gamma_{w_i}^{(j)})$. Exactly $j$ particles must switch in both directions. Their exchange has sign $(-1)^{j^2}$, cancelling $(-1)^j$, and summing the two signed cut matrices gives the trace as in \eqref{rotation}. For the last equality, with $L(u\otimes v)=u\wedge v$ in degrees $p,q$, the compression of $\bigwedge(J\otimes\id)$ to these two degrees is $L^*L$. This follows by factoring the all-ones block as the column $(1,1)^t$ times its transpose. After the merge the spectator color $3-i$ keeps its degree, so the other merged color also has its original degree. Contracting the spectator against its original vector in $L^*L(x\otimes y)$ returns $Fw_i$ by the maximizing eigenvector equation with that spectator fixed. This proves \eqref{stationlist}. All these equations concern the maximum at the chosen cut.
+
+\subsection{Positive tests after complementation}
+
+Write $P_{-1}=P$ and let $P_c$ for $c=0,2$ be obtained by replacing the form in color $c$ by its conjugate Hodge complement. Order the complemented color last in both matrices for the following formula. On the slice where its diagonal entry is one,
+\begin{equation}\label{colorcross}
+ P_c\begin{pmatrix}A&b\\d&1\end{pmatrix}
+       =P\begin{pmatrix}A-bd&b\\-d&1\end{pmatrix}.
+\end{equation}
+The row and column sums for $P_c$ recover the omitted exponent, so the slice determines all coefficients.
+
+Here are the signs in \eqref{colorcross}. In orbital-first order the matrix element is the product of the occupied minors at each orbital. Let $C,C'$ be the input and output sets in the last color before complementation. In the new polynomial these are replaced by $(C')^c,C^c$ respectively, accounting for conjugation. At an orbital with last-color bits $(i,j)$ in the original input and output, the minor on the right equals the new minor on the left times $-1$ if $(i,j)=(0,1)$, and with sign $+1$ in the three other cases. For $(0,0)$ this is the Schur complement, for $(1,1)$ it is elimination of the last entry, and in the two rectangular cases the added multiple of the final row or column leaves the minor unchanged. Thus the local signs multiply to $(-1)^{|C'\setminus C|}$.
+
+To pass between the two orders, write $n_l,n'_l$ for the numbers of particles of the other colors at orbital $l$. Nonzero minors require $n_l+C_l=n'_l+C'_l$ in indicator notation. The change in the shuffle exponent at $l>j$ is $(n_l+n'_l)(1+C_j+C'_j)$ modulo two. The two Hodge signs add $\sum_{l>j}(C_l+C'_l)$ modulo two, since the two sets have equal size. The total change is therefore $\binom{|C\triangle C'|}2$ modulo two. This cancels the local sign.
+
+For polynomials of equal degree define the bilinear Fischer pairing
+\[
+   [P,R]=\sum_A A!\,[D^A]P\,[D^A]R,\qquad
+   A!=\prod_{i,j} A_{ij}! .
+\]
+If $P(D)=\langle u,D^{\otimes n}u\rangle$ and $R(D)=\langle v,D^{\otimes n}v\rangle$, then
+\[
+   [P,R]=\sum_{\sigma\in S_n}\left|\sum_\alpha u_\alpha v_{\sigma\alpha}\right|^2\ge0,
+\]
+where $\alpha$ runs over words in three letters. The factorial in the pairing counts the permutations identifying both words of one matrix entry with the two words of the other. This applies also to $P_c$ by antisymmetrizing in tensor space and resolving the identity on the orbital indices. Hence if $R_{ij}$ is a matrix of coefficients between a list of test vectors in a tensor power, the real matrix $\big(\Rea[P_c,R_{ij}]\big)_{ij}$ is positive semidefinite.
+
+For a triple $A$ of nonnegative integers set $A!=\prod_i A_i!$ and $|A|=\sum_i A_i$. For $|A|=|A'|$ write
+\[
+ S_{A,A'}(D)=
+  \sum_{\substack{B\mathbf{1}=A\\ B^t\mathbf{1}=A'}}
+   \frac{A!A'!}{B!}D^B .
+\]
+These are the matrix coefficients between sums of all words of the indicated occupancies, with the sum for $A$ scaled by $A!/\sqrt{|A|!}$. Let $D^\#_{ij}=(-1)^{i+j}\det D_{\hat i,\hat j}$. As $D^\#$ and $\det D$ are exterior powers in signed bases, the following products are again matrices of tensor coefficients. A sector in a certificate specifies $c$, the four degrees $u,v,w,h$ at $t=0$, and rows $r=(A,B,C)$ with respective sums $u,v,w$. The coordinate condition is
+\[
+        A_i+B_i+w-C_i+h=m_i\qquad(0\le i\le2),
+\]
+where $m=(p,p,q)$ with $m_c$ changed to $24-m_c$ when $c\ge0$. For $c\ge0$ put $\widehat A=A+2t\,e_c$, $l_r=\widehat A_c!$, and require $m_c-A_c\le2$. For $c=-1$ set $\widehat A=A$, $l_r=1$. The real matrix used in this sector is
+\begin{align}
+ B_{r,r'}^{\rm test}&=
+ \frac{\Rea[P_c,R_{r,r'}]}{l_rl_{r'}}, \label{fischertest}\\
+ R_{r,r'}&=S_{\widehat A,\widehat A'}(D)\,S_{B,B'}(D)\,
+     S_{C,C'}(D^\#)\det(D)^h .\nonumber
+\end{align}
+In particular $B^{\rm test}$ is positive semidefinite at each allowed dimension.
+
+\subsection{Polynomial certificates}\label{finiteverify}
+
+We view each matrix \eqref{fischertest} as a linear functional of the real parts of the original table coefficients of $P$. We explain why the coefficient of each such variable is a polynomial of degree at most two in $z$. When $c=-1$ there is no dimension dependence. For $c=0,2$, first set every diagonal entry of the matrix variable to one. The map \eqref{colorcross} expresses all coefficients of $P_c$ through those of $P$ with no dependence on $t$. With these entries set to one, a monomial is uniquely indexed by its six off-diagonal exponents since all margins are prescribed.
+
+Fix the off-diagonal exponents in each factor. Let $N$ and $B_0$ be the exponent tables at $t=0$ for the product and its first symmetric power, respectively. We allow the entry $(B_0)_{cc}$ to be negative when the term first appears at a larger $t$. Only the two entries $(c,c)$ increase, each by $2t=12z$. Put $\ell=N_{cc}-(B_0)_{cc}$, the contribution of the other powers at $(c,c)$. It satisfies $0\le\ell\le m_c-A_c\le2$. The row normalizations in \eqref{fischertest} cancel the two growing factorials in the numerator of the first symmetric coefficient. The only remaining dependence on $t$ is therefore
+\[
+       \frac{(N_{cc}+12z)!}{((B_0)_{cc}+12z)!}
+                  =\prod_{\nu=0}^{\ell-1}(N_{cc}+12z-\nu).
+\]
+Here $N_{cc}\ge m_c-\sum_{i\ne c}m_i=24-2p-q\ge1$. The product, which defines the ratio when the denominator factorial is undefined, equals zero if $(B_0)_{cc}+12z<0$ at an admissible argument. In that case there is no such term in the first symmetric power. This proves the polynomial assertion including the endpoint.
+
+For $q=5$ we use one further relation. The top equation
+$L_y^*L_yx=Fx$ and $(L_y^*)^2=0$ imply $L_y^*x=0$ since $F>0$. Consequently an exponent table with $A_{i2}=q$ or $A_{2i}=q$ for $i=0,1$ has zero coefficient. Indeed if all particles of $y$ go to one output color carrying $x$, place the $y$ block first within that color. For each fixed assignment of the other two input blocks the resulting factor is, up to sign, $\langle x,y\wedge\xi\rangle=\langle L_y^*x,\xi\rangle=0$. Transposition gives the other case.
+
+Concatenate the two lists in \eqref{stationlist} in increasing order of $j$, starting with $\mathcal I_1$. Denote them by $(g_i)$ and $(h_i)$ with $i$ now starting at zero. The identity in the two files \texttt{finite-5.json} and \texttt{finite-7.json} has the form
+\begin{equation}\label{certid}
+ \sum_{k,i} b_{ki}z^k\big(U(z)g_i-V(z)h_i\big)
+   =\sum_{s,k}\frac{z^k}{d_s}
+      \Tr\!\left(H_{sk}\,Q_{sk}(z)^t B_s^{\rm test} Q_{sk}(z)\right).
+\end{equation}
+Every listed $b_{ki}$ and $d_s$ is a positive integer and $b_{00}>0$. All $H_{sk}$ are positive definite integer matrices. Each column of $Q_{sk}$ is a polynomial linear combination of the test vectors of sector $s$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$(p,q)$ & Sectors & Blocks & Weights & Degree on left & Orbits\\
+\hline
+(9,5) & 119 & 238 & 36 & 5 & 100\\
+(7,7) & 82 & 341 & 22 & 4 & 123\\
+\hline
+\end{tabular}
+\end{center}
+
+Here an orbit is a class of signed table coefficients remaining after the row and column exchanges, transposition and the zero relations above. The integer verification is part of the proof. All indices in the files start at zero. We describe its entire comparison so that the data may be checked without repeating the search.
+
+Each file records the nonzero $b_{ki}$ in \texttt{weights}, followed by sectors. For each sector, \texttt{rows} gives the triples $(A,B,C)$ at $t=0$ and \texttt{divide} gives $d_s$. A column is a list of its monomials, each given by exponent, row index and coefficient. The variable is \texttt{column\_scale} times $z$, equal to $z$ for $(9,5)$ and $6z$ for $(7,7)$. For a block, the first two fields give $k$ and the selected column indices. The last field stores the lower triangle of $H_{sk}$ row by row. Multiply the first list by \texttt{common} and replace the listed zero positions by the entries in the second list.
+
+The checker \texttt{verify\_finite.py} performs the following operations.
+\begin{enumerate}
+\item Reconstruct each matrix and certify its positive definiteness by the integer Schur test below. Multiply out $z^k Q_{sk} H_{sk} Q_{sk}^t$, clearing the common denominator of the sectors.
+\item For each resulting row pair enumerate the tables with the stated margins in the three symmetric powers. Expand the cofactor entries and determinants as signed minors. Multiply by the Fischer factorials, retaining the product of at most two linear factors displayed above. Row pairs related by transposition contribute twice their real part when distinct.
+\item Apply \eqref{colorcross} by the binomial theorem. On the left of \eqref{certid}, for the original color index $i=1,2$ and spectator $l=3-i$, the $j$th coefficient of a table $A$ is $(-1)^j$ if $A_{i0}=j$ and the spectator is unchanged for $g_{i,j}$, or $A_{l0}=0$ for $h_{i,j}$, and is zero otherwise. This follows by substituting $D_i(s)$ or $D_i(s)J$.
+\item Sum signed coefficients on each orbit. Every coefficient of every power of $z$ in the difference vanishes, including the terms above the degree of the left side.
+\end{enumerate}
+For the Schur test, a symmetric $n\times n$ matrix $A$ satisfies the following inequality for every $s\ge0$
+\[
+           2^{-s}A\succeq\lfloor 2^{-s}A\rfloor-n\id ,
+\]
+with entrywise floor, since a symmetric error with every entry bounded by one has norm at most $n$. The checker chooses $s=\max(0,L-160)$, where $L$ is the maximum bit length of the absolute entries of $A$. Starting from the right side, it requires a positive first entry $a$. For remaining block $B$ and off-diagonal column $u$ it continues with $B-\lfloor uu^t/a\rfloor-n\id$. By the same error bound this lies below the exact Schur complement. If all pivots are positive, the original matrix is positive definite. Every division uses the mathematical floor, including for negative entries.
+
+For the additions in step 2 the checker packs finite coefficient lists as integers to a common radix. It verifies that twice the sum of absolute contributions bounding any position is smaller than the radix. Balanced remainders then recover each signed list exactly. No floating-point condition enters the verification.
+
+\begin{proof}[Proof of Theorem~\ref{fourteentheorem}]
+For $M\ge24$ both right sides of \eqref{certid} are nonnegative. By \eqref{stationlist} the left side is $(U(z)-F V(z))\sum b_{ki}z^k g_i$, with the second factor at least $b_{00}>0$. This proves the claimed upper bounds at cuts five and seven in this range.
+
+For even dimensions through 22 we invoke Kuprel \cite{Kuprel}. At every even dimension the first two cuts follow from Pauli exclusion and Yang's two-particle bound. Gallardo Loya and Kuprel proved the bound at cut three \cite{GL,Kuprel}. Lemma~\ref{transfer} gives cuts four and six from three and five respectively. Its multiplier is exactly the ratio of the proposed values at those consecutive cuts. The nonzero spectra of complementary degrees give the remaining proper cuts for pure states. The full cut has maximum one. Convexity extends each bound to mixed states. The paired examples after Theorem~\ref{main} attain them.
 \end{proof}
 
 \head{Scope of verification.}
-The Lean files check the squared identity used in Lemma~\ref{lem:subset}, the one-step ratios and parity count, the complex cross Gram inequality of Lemma~\ref{lem:transition}, the transfer of a squared loss in Lemma~\ref{lem:lower}, the weighted exchange estimates and the final scalar inequalities. The representation of exterior multiplication, the two cited analytic estimates, and the proof of the full extremal theorem are handled in the text. A separate finite test compares the signs of the compressed operators with determinant multiplication in all dimensions through eight.
+The Lean files from the first version were rebuilt for this revision. They verify 28 supporting statements, including the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the two stability theorems and the classification are proved in the text. Separate finite checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The proof of Theorem~\ref{fourteentheorem} uses two integer certificates, checked by the accompanying program. The verification guide describes each calculation.
 
 \section*{Acknowledgment}
-I thank Astra, an AI assistant from OpenAI, for selecting the question, developing the argument and the classification, checking the mathematical sources, and writing the manuscript and the accompanying checks.
+When I saw the work listed after the first version in Open Quantum Problems B26, I asked Astra, an AI assistant from OpenAI, to use those advances in a new attempt at the unrestricted conjecture. This led us to use the even-order transfer inequalities to control odd input and hole counts and to extend the three-color argument to fourteen particles in arbitrary even dimension. I thank Astra for selecting the original problem, identifying the methods used here, developing and checking the arguments, and preparing the manuscripts, the Lean files, the polynomial certificates and the verification programs.
 
+\begingroup\fontsize{11bp}{15bp}\selectfont
 \begin{thebibliography}{10}
-\bibitem{CLR} E.~A. Carlen, E.~H. Lieb and R.~Reuvers,
+\setlength{\itemsep}{1bp}\setlength{\parskip}{2bp}
+\bibitem{CLR} E. A. Carlen, E. H. Lieb and R. Reuvers,
 \href{https://arxiv.org/abs/1403.3816}{\emph{Entropy and entanglement bounds for reduced density matrices of fermionic states}},
 Comm. Math. Phys. \textbf{344} (2016), 655--671.
 
-\bibitem{Luo} Z.~Luo, \emph{On maximum norm of exterior product and a conjecture of C.~N. Yang},
+\bibitem{GL} D. Gallardo Loya,
+\href{https://github.com/DGallardoL/yang-conjecture/tree/d466d89e772fe32de65916fec4bd70261febaaca}{\emph{Yang's conjecture for three- and four-particle reduced density matrices}},
+preprint, 22 December 2026, Section 3.
+
+\bibitem{Kuprel} B. Kuprel,
+\href{https://github.com/Kuprel/oqm-b26/tree/a217db4d8600002361676c1fa807b57dbf223470}{\emph{Sharp bounds for fermionic reduced density matrices}},
+preprint and accompanying notes, December 2026. See in particular \href{https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/COLOR.md}{the three-color construction}.
+
+\bibitem{Luo} Z. Luo, \emph{On maximum norm of exterior product and a conjecture of C. N. Yang},
 \href{https://arxiv.org/abs/1409.3931}{arXiv:1409.3931} (2014).
 
-\bibitem{B26} Open Quantum Problems,
-\href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}},
-problem B26, consulted 17 December 2026.
+\bibitem{Nie} Z. Nie,
+\href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0}{\emph{Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes}},
+version 1.0, 17 December 2026, Sections 2 and 4--9.
 
-\bibitem{Schmidt} R.~Reuvers, \href{https://arxiv.org/abs/1711.07943}{\emph{An algorithm to explore entanglement in small systems}},
+\bibitem{B26} Open Quantum Problems,
+\href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}}, problem B26, accessed 27 December 2026.
+
+\bibitem{Schmidt} R. Reuvers,
+\href{https://arxiv.org/abs/1711.07943}{\emph{An algorithm to explore entanglement in small systems}},
 Proc. R. Soc. A \textbf{474} (2018), 20180023, Conjecture 5.6.
 
-\bibitem{Reuvers} R.~Reuvers,
-\emph{A quantitative de Finetti theorem for fermion pairs},
-\href{https://arxiv.org/abs/2612.22877v1}{arXiv:2612.22877v1} (14 December 2026),
-Theorems 7(i) and 8, Lemma D.4 and Appendix D.6.
+\bibitem{Reuvers} R. Reuvers,
+\href{https://arxiv.org/abs/2612.22877v1}{\emph{A quantitative de Finetti theorem for fermion pairs}},
+arXiv:2612.22877v1 (2026).
 
-\bibitem{Roos} B.~Roos, \href{https://doi.org/10.1080/03081087.2024.2436061}{\emph{New inequalities for permanents and hafnians and some generalizations}},
-Linear Multilinear Algebra \textbf{73} (2025).
-We use Theorem 4.1 in \href{https://arxiv.org/abs/1906.06176v2}{arXiv:1906.06176v2}.
+\bibitem{Roos} B. Roos,
+\href{https://arxiv.org/abs/1906.06176v2}{\emph{New inequalities for permanents and hafnians and some generalizations}},
+Linear Multilinear Algebra \textbf{73} (2025), Theorem 4.1 in the linked version.
 
-\bibitem{Visconti} F.~L.~A. Visconti,
-\href{https://doi.org/10.1007/s00023-026-01686-z}{\emph{Hilbert--Schmidt norm estimates for fermionic reduced density matrices}},
-Ann. Henri Poincaré (2026),
-\href{https://arxiv.org/abs/2504.03488v2}{arXiv:2504.03488v2}, Theorem 1.
+\bibitem{Visconti} F. L. A. Visconti,
+\href{https://arxiv.org/abs/2504.03488v2}{\emph{Hilbert--Schmidt norm estimates for fermionic reduced density matrices}},
+\href{https://doi.org/10.1007/s00023-026-01686-z}{Ann. Henri Poincaré (2026)}.
 
-\bibitem{Yang62} C.~N. Yang, \href{https://doi.org/10.1103/RevModPhys.34.694}{\emph{Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors}},
+\bibitem{Yang62} C. N. Yang,
+\href{https://doi.org/10.1103/RevModPhys.34.694}{\emph{Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors}},
 Rev. Mod. Phys. \textbf{34} (1962), 694--704.
 
-\bibitem{Yang63} C.~N. Yang, \href{https://doi.org/10.1063/1.1703969}{\emph{Some properties of the reduced density matrix}},
+\bibitem{Yang63} C. N. Yang,
+\href{https://doi.org/10.1063/1.1703969}{\emph{Some properties of the reduced density matrix}},
 J. Math. Phys. \textbf{4} (1963), 418--419.
+
+\bibitem{wide} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/e2aef8f1311c460fffc152d6cd291b450091ac30/wide.pdf}{\emph{An exact regime for Yang pairing at arbitrary even cut order}},
+Physics Commons PC-90157, December 2026, sections on two trace vectors, transfers, and normalized rows.
+
+\bibitem{ZC} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/bc4d9fa602a7c002111dcf5a1102b37c52a7b442/midpoint.pdf}{\emph{Yang pairing at arbitrary cut order via a midpoint identity}},
+Physics Commons PC-90157, December 2026. See also
+\href{https://github.com/DelicateNorman/pc-90157/tree/69b328dfac12e129e17d334172291800ebecc549}{subsequent notes through 70 orbitals}.
 \end{thebibliography}
+\endgroup
 \end{document}
+
