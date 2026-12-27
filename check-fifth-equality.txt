@@ -1,0 +1,21 @@
+  q= 5  r= 4   92 nonzero matrices   146 nonzero polynomials
+  q= 5  r>= 6   92 nonzero matrices   146 nonzero polynomials
+  q= 7  r= 4   114 nonzero matrices   174 nonzero polynomials
+  q= 7  r>= 6   114 nonzero matrices   174 nonzero polynomials
+  q= 9  r= 4   116 nonzero matrices   176 nonzero polynomials
+  q= 9  r>= 6   116 nonzero matrices   176 nonzero polynomials
+  q=11  r= 4   116 nonzero matrices   176 nonzero polynomials
+  q=11  r>= 6   116 nonzero matrices   176 nonzero polynomials
+  q=13  r= 4   116 nonzero matrices   176 nonzero polynomials
+  q=13  r= 6   116 nonzero matrices   176 nonzero polynomials
+  q=13  r= 8   116 nonzero matrices   176 nonzero polynomials
+  q=13  r=10   116 nonzero matrices   176 nonzero polynomials
+  q=15  r= 4   116 nonzero matrices   176 nonzero polynomials
+  q=15  r= 6   116 nonzero matrices   176 nonzero polynomials
+  q=15  r= 8   116 nonzero matrices   176 nonzero polynomials
+  q=17  r= 4   116 nonzero matrices   176 nonzero polynomials
+  q=17  r= 6   116 nonzero matrices   176 nonzero polynomials
+  q=19  r= 4   116 nonzero matrices   176 nonzero polynomials
+  p=5, chart=7, anchor=(13,12)   [108, 288, 253]   total 649
+  p=4, chart=7, anchor=(13,12)   [150, 285, 265, 250]   total 950
+PASS 36 identities, 2036 nonzero matrices, 3104 nonzero polynomials, 1599 further positive coefficient matrices

@@ -1,0 +1,25 @@
+  p=5, chart=4, anchor=(19,14)   [1670, 2419, 3630]   total 7719
+  p=5, chart=5, anchor=(19,14)   [2689, 1530, 3781]   total 8000
+  p=5, chart=6, anchor=(21,4)   [288, 108, 253]   total 649
+  p=5, chart=6, anchor=(19,6)   [288, 108, 253]   total 649
+  p=5, chart=6, anchor=(17,8)   [288, 108, 253]   total 649
+  p=5, chart=6, anchor=(15,10)   [288, 108, 253]   total 649
+  p=5, chart=6, anchor=(15,12)   [288, 108, 253]   total 649
+  p=5, chart=7, anchor=(15,10)   [108, 288, 253]   total 649
+  p=5, chart=7, anchor=(17,10)   [108, 288, 253]   total 649
+  p=4, chart=4, anchor=(25,20)   [1575, 2405, 2915, 2817]   total 9712
+  p=4, chart=5, anchor=(25,20)   [2405, 1575, 2817, 2915]   total 9712
+  p=4, chart=6, anchor=(21,4)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(19,6)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(17,8)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(15,10)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(15,12)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(15,14)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(15,16)   [285, 150, 250, 265]   total 950
+  p=4, chart=6, anchor=(15,18)   [285, 150, 250, 265]   total 950
+  p=4, chart=7, anchor=(15,10)   [150, 285, 265, 250]   total 950
+  p=4, chart=7, anchor=(17,10)   [150, 285, 265, 250]   total 950
+  p=4, chart=7, anchor=(19,10)   [150, 285, 265, 250]   total 950
+  p=4, chart=7, anchor=(21,10)   [150, 285, 265, 250]   total 950
+  p=4, chart=7, anchor=(23,10)   [150, 285, 265, 250]   total 950
+PASS    24 regions    52036 positive coefficient matrices

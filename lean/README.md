@@ -1,6 +1,6 @@
 # Lean verification for the paired-state argument
 
-The six modules were written for [version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0). The mathematical sources and the pinned toolchain are unchanged through version 4.0. The verification record dates from version 2.0. The [fresh verification record](verification.txt) lists the 28 statements and their axioms. Section references below refer to the [current paper](../paper.pdf).
+The six modules were written for [version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0). The mathematical sources and the pinned toolchain are unchanged through version 5.0. The verification record dates from version 2.0. The [fresh verification record](verification.txt) lists the 28 statements and their axioms. Section references below refer to the [current paper](../paper.pdf).
 
 Use Lean 4.19.0 and Mathlib at the revision in [lakefile.toml](lakefile.toml). In this directory run
 

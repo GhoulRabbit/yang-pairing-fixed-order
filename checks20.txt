@@ -1,0 +1,17 @@
+  51 exact table identities
+  Color -1    36 sectors    108 positive coefficients
+  Color  2    36 sectors    288 positive coefficients
+  Color  0    36 sectors    253 positive coefficients
+PASS p=5, 649 positive definite coefficient matrices
+  130 exact table identities
+  Color -1    30 sectors    150 positive coefficients
+  Color  2    30 sectors    285 positive coefficients
+  Color  1    30 sectors    265 positive coefficients
+  Color  0    30 sectors    250 positive coefficients
+PASS p=4, 950 positive definite coefficient matrices
+  Color -1    9 sectors
+  Color  0    22 sectors
+  Color  2    28 sectors
+  210 positive definite blocks and negative controls
+  38 coefficient identities and 21 positive weights
+PASS four-form bound for (4,15,r) at every even r>=10

@@ -1,10 +1,10 @@
 # Verification of the sharp bounds
 
-The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. Theorem 17.1 uses three polynomial identities in the order nine, five, seven. Theorem 18.1 uses eleven further comparisons in 28 orbitals. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
+The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. Theorem 17.1 uses three polynomial identities in the order nine, five, seven. Theorem 18.1 uses eleven further comparisons in 28 orbitals. The new certificates for Sections 19–24 verify single-variable and bivariate polynomial identities, matrix positivity and the equality conditions described below. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
 
 ## Reproduction
 
-The first eight commands require Python 3.11 or later and its standard library. The last also uses NumPy. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
+The first eight commands in the following block require Python 3.11 or later and its standard library. The last in this block also uses NumPy. For Sections 19–24 use the additional commands listed below with python-flint 0.9.0. All modules needed by the checks are in the repository root. Run them in the repository root with assertions enabled. The recorded environment was Python 3.12.14 and NumPy 2.3.5 on x86-64 Windows. The checks were repeated in a clean directory using only the scripts and the certificate data. No network access is required.
 
 ~~~sh
 python -B -S verify_finite.py
@@ -144,6 +144,102 @@ The program sorts the two odd degrees of each comparison target and checks the o
 
 The SHA-256 digest of `orbitals28.json` is `79843f521f23e79bd76ffbec863e464810e47f937a375acb2193e9fc81ac0721`.
 
+## The fifth and sixth cuts at twenty particles
+
+Run these commands in the same directory as [verify_finite.py](verify_finite.py). Python 3.11 or later with assertions enabled suffices. The expected output is in [checks20.txt](checks20.txt).
+
+~~~sh
+python -B -S verify_20.py
+python -B -S verify_20_four.py
+~~~
+
+[verify_20.py](verify_20.py) reads [particles20-5.json](particles20-5.json). It proves the two separating inequalities for all even hole numbers r at least ten. The argument uses the variable (r − 10)/20. The two entries give the occupation inequality and the joint estimate for the squared norms, in that order. Each lists the repeated or first degree, the other degree, the first hole number, the positive denominator, the nonnegative multipliers and the channel functionals. A functional is an array of integer rows in ascending powers of the variable. The columns are the lexicographically smaller members of transpose pairs of exponent tables, counting a symmetric table once.
+
+The program checks the signed coefficient identities and decomposes the functional tests by highest weight. It reconstructs the harmonic projection on the three-color weight space and checks every nonzero coefficient matrix by exact positive pivots. The occupation estimate uses 51 identities and 649 positive matrices in 108 sectors. The joint estimate uses 130 identities and 950 positive matrices in 120 sectors.
+
+[verify_20_four.py](verify_20_four.py) reads [particles20-4.json](particles20-4.json). It proves the comparison on the orthogonal complement. Here the variable is (r − 10)/12. The sector and column conventions are those of the fourteen-particle certificates, with reference dimension 29 and unsigned swaps of the first two colors. The comparison multiplier has three positive coefficients and uses the previously proved fifth cut at sixteen particles. The checker verifies 38 identities, 21 positive moment weights and 210 positive definite blocks in 59 sectors. It also tests rejection of a nonpositive modification of each block.
+
+All calculations in these two programs use integers. An independent local check used the trace recurrence for harmonic columns, rational Gram inverses, permanent recursion and exact interpolation. It recovered the same 1,599 positive coefficient matrices. A separate calculation for the four-form estimate retained all nine exponents, evaluated the identities at seven integers and verified each block by exact rational Schur elimination. The paper supplies the exterior-algebra identities, the representation argument and the deduction from the three inequalities. The Lean coverage remains unchanged.
+
+## Reduction of the fifth cut to the fourth in one fewer dimension
+
+Run the following command with Python 3.11 or later, assertions enabled, and python-flint installed. The exact calculation was tested with python-flint 0.9.0. The script imports [verify_20.py](verify_20.py) and [verify_finite.py](verify_finite.py) from the same folder. It reads [reduction.json](reduction.json) and needs no numerical solver.
+
+~~~sh
+python -B verify_reduction.py
+~~~
+
+The expected output is [checks5.txt](checks5.txt). In all 24 regions the checker enforces the prescribed degrees, chart and initial point. Nine regions prove the occupation bound. The other fifteen prove the estimate for the remainder. Each packet contains the following data.
+
+* `p,q,r,chart` select the first degree and parameter map. The last two degrees at the initial point are 5 and `q`. The ambient dimension there is `p+q+r`.
+* `forms` contains one functional per channel. Use the channel order −1, 2, 0 for p = 5 and −1, 2, 1, 0 for p = 4. Divide every entry by `denominator`. Columns correspond to the lexicographically smaller members of transpose pairs of tables at degrees (p, 5, 15). The paper specifies the nine polynomial rows in charts 4 and 5 and the monomial rows on rays 6 and 7.
+* Divide `tau` and `weights` by `scale`. For p = 4 the single multiplier is α. For p = 5 charts 4 and 5 list α₀ through α₂ followed by β₀ through β₆. The rays give α₀ through α₆ and use zero β.
+* `mx` specifies the exponents in the positive diagonal column scalings for charts 4 and 5. The keys are the channel and reference highest-weight parameters (c,u,v,h). The integer degrees start at q = 15 and r = 14 for this reference calculation, regardless of where the certificate region begins.
+
+The script checks all 51 or 130 coefficient identities using rational arithmetic. It then builds the projected matrix entries, imposes the exterior symmetry and contraction relations specified in the paper, and expands each entry using exact bivariate polynomial arithmetic. The program deletes zero rows together with the corresponding columns in each coefficient matrix and checks that the rest is positive definite by exact integer pivots. It verifies 52,036 nonzero coefficient matrices in all.
+
+The representations, the restrictions at a vanishing contraction and the passage from the inequalities to the reduction of the fifth cut are proved in the paper. The reduction leaves the sharp value on the odd-dimensional fourth cut as a separate question. The Lean coverage is unchanged.
+
+## The fourth cut in odd dimension and the fifth and sixth cuts
+
+In the same directory as the other checkers, run
+
+```text
+python verify_cones.py
+```
+
+Use Python 3.11 or later with assertions enabled and `python-flint` (tested with 0.9.0). The checker imports `verify_finite.py`, `verify_20.py` and `verify_reduction.py`. Those files also have their own checks for earlier parts of the argument. Run them separately as described above.
+
+The input `four-cones.json` contains integer coefficients for two regions in the plane of degrees and ten boundary rays. Its SHA-256 digest is `1285d253215a8a4f391df0fbb7c97084692ffa700c96b4418c5e0e27060a30a0`. The output is recorded in `check-cones.txt`.
+
+For each region or ray, the checker forms the moment identity on all 38 coefficient orbits and verifies positivity of the nine scalar polynomials after shifting the origin. In each required harmonic sector it constructs a matrix polynomial from the projected divided columns. It checks any stated null vector before removing one coordinate. In the two regions the changes of columns include separate rescalings for the coefficients of each power of the second parameter. Exact integer elimination checks the resulting coefficient matrices after removing zero rows and the corresponding columns. There are 456 orbit identities, 456 polynomial null vectors, 468 nonzero scalar coefficients and 7,978 nonzero coefficient matrices across all twelve charts.
+
+A second local implementation checked the same data independently using symmetric-power permanents, Gram projection, finite differences with degree bounds and leading principal minors. The public checker uses direct polynomial arithmetic. Neither run uses a numerical optimization result as a premise. The exterior-algebra identities, the reduction to the sector tests, the induction and the transfer to degree six are proved in the paper. These steps and the new certificate checks lie outside the Lean development.
+
+## Equality at degrees four and five
+
+Run `python verify_equality.py` after `python verify_cones.py`, with the same dependencies. The output is recorded in `check-equality.txt`. This check uses the same `four-cones.json` and requires the positivity checks of the preceding program.
+
+The one-body trace functional vanishes in 23 of 25 harmonic sectors in the first complemented channel. The checker verifies this polynomial identity on each chart. It checks a common polynomial null vector with positive first coordinate in one of the two remaining sectors. It also checks the 24 constant matrices of order four from the bound in these sectors, after the indicated deletion in the first sector, by exact positive pivots. The strict positivity argument on the full charts and the identification of maximizers are in the paper.
+
+## Equality at the fourth cut in all odd dimensions
+
+Run `python verify_odd4.py` after the preceding two checks, with the same dependencies. This program reads `eq-rays.json` and the first null-vector list from `four-cones.json`. It verifies the eight additional polynomial identities in the original formal coordinates. It constructs the harmonic sectors at each actual fixed odd degree, checks the signs of the two comparison weights and verifies 1,397 nonzero coefficient matrices after the stated restrictions. It repeats the two-sector trace check, including strict positivity at the origin. The recorded output is in `check-odd4.txt`. A separate local reconstruction by permanents and Gram inverses reproduced the 1,397 coefficient tests.
+
+## Equality at the fifth cut
+
+Run `python verify_fifth_equality.py` with assertions enabled, Python 3.11 or later and python-flint (tested with 0.9.0). Keep `fifth-equality.json`, `verify_finite.py`, `verify_20.py` and `verify_reduction.py` in the same directory. The expected output is in `check-fifth-equality.txt`.
+
+The first array holds fourteen points and four rays. For each parameter set the two identities have opposite signs on the difference between the fourth mixed moment and its paired value. The program checks all 36 identities in the signed real coefficient coordinates. It tests the 2,036 nonzero harmonic matrices by Newton's identities, verifying nonnegativity of the 3,104 nonzero coefficients of positive degree in the determinant variable. On a ray the signs are exact polynomial tests in the number of holes minus six. The second array adds the two chart-7 tests at the initial point (13,12), with 1,599 further positive coefficient matrices.
+
+A separate local calculation reconstructed the color action by a permanent recurrence, projected by rational Gram inversion in the trace kernel, and summed principal minors after exact interpolation with degree bounds. It obtained the same counts. The argument identifying the two comparisons and deducing the equality cases is given in the paper. The verification uses integer and polynomial arithmetic. The Lean files cover the supporting statements specified above.
+
+## Seventh cut at twenty particles
+
+Run `python -B verify_seventh_13.py` with assertions enabled in the same directory as the other certificate files. Python 3.12 and python-flint 0.9.0 were used. The script reads `seventh-13.json` and uses functions from `verify_finite.py`, `verify_20.py`, `verify_reduction.py` and `verify_fifth_equality.py`. The recorded output is `seventh-13-check.txt`.
+
+Each entry contains an anchor and a packet of integer arrays. The first fifteen anchors cover even values of r between 10 and 38. The final packet is a polynomial identity on r at least 40. Each array is in ascending powers of r. The key 8 gives the 25 multipliers in the proof. The other three keys give the color functionals in the fifth-cut format. The script verifies the two-color exchange rows by exact inversion and multiplies back by the defining matrix. It checks the multiplier signs, the identities on all retained signed orbits, and all coefficients of the determinants of the harmonic tests. The total is 16 identities, 1968 nonzero matrices and 3824 nonzero coefficients of positive determinant degree.
+
+For a separate local check, a second implementation constructed the matrix tests by permanent recursions, inverted the harmonic Gram matrices over the rationals, and checked sums of principal minors. It also recovered the two-color functionals from triangular binomial matrices. The counts agreed. The proofs of the comparison inequalities, the transfer restrictions, and the passage from the certificates to the theorem are given in the paper. This portion has no Lean formalization.
+
+## Ninth cut at twenty particles
+
+Run `python -B verify_ninth_11.py` with assertions enabled. The file `ninth-11-check.txt` records the output. The checker reads `ninth-11.json` and uses the preceding modules `verify_finite.py`, `verify_20.py`, `verify_reduction.py` and `verify_fifth_equality.py`. Python 3.12 and python-flint 0.9.0 were used.
+
+The same 15 points and polynomial ray as at the seventh cut cover all remaining even r. The key 8 gives sixteen multipliers. The key 0 gives a functional on transpose representatives. Each list runs in ascending powers of r. The checker verifies the identities on all remaining signed orbits, checks all multiplier signs, and computes the coefficients of each determinant by Newton's identities. There are 16 identities, 1152 nonzero matrices, and 3792 nonzero coefficients of positive determinant degree. All computations use integers. The last packet uses polynomials of degree at most four with coefficients of up to 2030 decimal digits and takes several minutes to check.
+
+A second local implementation used permanent recursions and rational inverses of the harmonic Gram matrices. It recovered the polynomial matrices by exact interpolation and verified sums of principal minors. All counts agreed.
+
+The comparison with two third-cut bounds, the transfer equation, and the implication for the conjecture are proved in the paper. No Lean verification is claimed for these steps.
+
+## The third cut with three odd degrees
+
+Run `python verify_third_odd.py` with assertions enabled, using the Python and python-flint versions above. Its inputs are `third-odd.json`, `verify_finite.py`, `verify_20.py` and `verify_reduction.py`. The expected output is in `third-odd-check.txt`. The four regions for each of the two inequalities give eight polynomial identities and 3,559 positive coefficient matrices. All harmonic columns are tested. A separate local check using permanents, rational Gram projection, finite differences and determinants gave the same counts. The proof of the inequalities from these tests, the residual estimate, the covariance bound and the equality argument are mathematical arguments in the text. They are outside the Lean verification.
+
+## Independent sign checks in Sections 19–24
+
+Run `python -B -S color_check.py` and compare the output with [color_check.txt](color_check.txt). This separate calculation uses only the Python standard library. Starting from sparse complex exterior forms it expands the occupied minors in orbital order. It compares the relevant coefficients with direct products, contractions, the covariance and cyclic traces. The degree pairs include (7,13) and (9,11). The tests are small checks of conventions. The paper proves the identities for general inputs.
+
 ## Exact checks
 
 [checks.py](checks.py) is the original finite test suite from [version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0). It uses signed determinants and Gaussian integers. It tests 87,380 basis transitions through eight orbitals, 960 paired examples covering all parity choices, two-body matrix entries in the support calculation and the projection of paired polynomials.
@@ -175,7 +271,7 @@ All 1,756 matrix comparisons have residual below \(10^{-10}\) after division by 
 
 All six original modules and the aggregate import were rebuilt with Lean 4.19.0 using the Mathlib revision in [lakefile.toml](lean/lakefile.toml). The [verification record](lean/verification.txt) lists the SHA-256 digest of each source and the axioms reported by the kernel for all 28 named statements. The rebuilt record is byte-for-byte identical to the original. The allowed axioms were propext, Quot.sound and Classical.choice.
 
-The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1, 16.1, 17.1 and 18.1, and Corollary 12.1 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
+The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1, 16.1, 17.1 and 18.1, Corollary 12.1 and all results of Sections 19–24 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
 
 ~~~sh
 cd lean

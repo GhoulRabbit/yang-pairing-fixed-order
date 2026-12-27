@@ -1,0 +1,17 @@
+  r=10   123 matrices   239 nonzero polynomials
+  r=12   123 matrices   239 nonzero polynomials
+  r=14   123 matrices   239 nonzero polynomials
+  r=16   123 matrices   239 nonzero polynomials
+  r=18   123 matrices   239 nonzero polynomials
+  r=20   123 matrices   239 nonzero polynomials
+  r=22   123 matrices   239 nonzero polynomials
+  r=24   123 matrices   239 nonzero polynomials
+  r=26   123 matrices   239 nonzero polynomials
+  r=28   123 matrices   239 nonzero polynomials
+  r=30   123 matrices   239 nonzero polynomials
+  r=32   123 matrices   239 nonzero polynomials
+  r=34   123 matrices   239 nonzero polynomials
+  r=36   123 matrices   239 nonzero polynomials
+  r=38   123 matrices   239 nonzero polynomials
+  r>=40   123 matrices   239 nonzero polynomials
+PASS 16 identities, 1968 matrices, 3824 nonzero polynomials

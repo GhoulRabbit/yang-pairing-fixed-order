@@ -1,0 +1,17 @@
+  r=10   72 matrices   237 nonzero polynomials
+  r=12   72 matrices   237 nonzero polynomials
+  r=14   72 matrices   237 nonzero polynomials
+  r=16   72 matrices   237 nonzero polynomials
+  r=18   72 matrices   237 nonzero polynomials
+  r=20   72 matrices   237 nonzero polynomials
+  r=22   72 matrices   237 nonzero polynomials
+  r=24   72 matrices   237 nonzero polynomials
+  r=26   72 matrices   237 nonzero polynomials
+  r=28   72 matrices   237 nonzero polynomials
+  r=30   72 matrices   237 nonzero polynomials
+  r=32   72 matrices   237 nonzero polynomials
+  r=34   72 matrices   237 nonzero polynomials
+  r=36   72 matrices   237 nonzero polynomials
+  r=38   72 matrices   237 nonzero polynomials
+  r>=40   72 matrices   237 nonzero polynomials
+PASS 16 identities, 1152 matrices, 3792 nonzero polynomials

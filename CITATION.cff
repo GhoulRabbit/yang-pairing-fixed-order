@@ -1,22 +1,22 @@
 cff-version: 1.2.0
 message: "Cite the version of the preprint used in your work."
-title: "Explicit thresholds for Yang's eigenvalue conjecture in all parities"
+title: "Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities"
 type: software
 authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "4.0"
+version: "5.0"
 date-released: "2026-12-27"
 repository-code: "https://github.com/GhoulRabbit/yang-pairing-fixed-order"
 url: "https://ghoulrabbit.github.io/yang-pairing-fixed-order/"
 preferred-citation:
   type: report
-  title: "Explicit thresholds for Yang's eigenvalue conjecture in all parities"
+  title: "Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities"
   authors:
     - family-names: Nie
       given-names: Zirun
   year: 2026
   month: 12
-  version: "4.0"
-  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0"
+  version: "5.0"
+  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0"

@@ -1,0 +1,9 @@
+q= 5   151 nonzero coefficient matrices
+q= 7   178 nonzero coefficient matrices
+q= 9   178 nonzero coefficient matrices
+q=11   178 nonzero coefficient matrices
+q=13   178 nonzero coefficient matrices
+q=15   178 nonzero coefficient matrices
+q=17   178 nonzero coefficient matrices
+q=19   178 nonzero coefficient matrices
+PASS 1397

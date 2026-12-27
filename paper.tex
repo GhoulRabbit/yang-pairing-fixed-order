@@ -24,7 +24,7 @@
 \newcommand{\sV}{\mathcal V}
 \newcommand{\N}{\mathcal N}
 \newcommand{\Q}{\mathcal Q}
-\hypersetup{pdftitle={Explicit thresholds for Yang's eigenvalue conjecture in all parities},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
@@ -33,25 +33,27 @@
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Explicit thresholds for Yang's eigenvalue\\ conjecture in all parities\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture at the fifth cut\\ and explicit thresholds in all parities\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 4.0, 27 December 2026
+\vspace{3pt}Version 5.0, 27 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We prove C.~N. Yang's conjecture on the largest eigenvalue of a fermionic reduced density matrix at every cut when the particle and orbital counts are even and there are at most eighteen particles or at most 28 orbitals. Independently we prove the sharp bound for a reduction of $N$ fermions on $M$ orbitals to $K=2k+\tau\ge2$ particles whenever $\min\{\lfloor(N-K)/2\rfloor,\lfloor(M-N)/2\rfloor\}\ge10^{23}k^3(1+\tau\log k)$, with $\tau\in\{0,1\}$. This explicit threshold covers all parities without a restriction on the filling fraction. In this range we classify the pure and mixed maximizers and prove quantitative stability. For even order we retain two terms of a positive representation due to Zhang and Cui. For odd order we bound the sum of the first $4k$ eigenvalues at order $2k$ by integrating symmetric products of commuting contractions. Seven polynomial identities treat fourteen, sixteen and eighteen particles with dimension as a free parameter. For the middle cut at eighteen particles we average a maximizing pair over unitary changes of basis in its span. Comparisons between different cuts then give the other bounds at eighteen particles and all remaining cases in 28 orbitals.
+We prove C.~N. Yang's conjectured maximum for the five-particle reduced density matrix at every particle number and dimension in Open Quantum Problems B26. We also classify the pure and mixed maximizers away from the trivial boundary. In the exterior product formulation we prove the third-cut formula for all parities, including three odd degrees, and the fourth-cut formula in every odd dimension. For even particle and orbital counts we obtain all cuts through twenty particles or 28 orbitals. The main step at degree five is to find an orbital of occupation one in every maximizing five-form. Two inequalities for the orthogonal remainder force exact occupation from a preliminary bound of $19/25$. A third moment then detects the unpaired orbital in the fourth-cut problem on the orthogonal complement. We prove the inequalities by polynomial identities on three-color exterior powers, with exact certificates for unbounded ranges of two degrees. For general $K=2k+\tau\ge2$ we prove the formula, equality classification and stability in all parities when $\min\{\lfloor(N-K)/2\rfloor,\lfloor(M-N)/2\rfloor\}\ge10^{23}k^3(1+\tau\log k)$, where $\tau\in\{0,1\}$.
 
 \section{Largest eigenvalues of fermionic density matrices}
 
-Yang asked how large an eigenvalue of a reduced density matrix of fermions can be. For even particle and orbital counts, an equal superposition of complete pairs attains the largest two-particle eigenvalue \cite{Yang62,Yang63}. For a reduction to $K$ particles the conjectured value depends on whether $K$ is even or odd. In the formulation of Reuvers \cite[Section II.5]{Reuvers} and Open Quantum Problems B26 \cite{B26}, both $N$ and $M$ are even. The first version of this paper \cite{Nie} proved the formula for fixed $K$ and sufficiently many particles and holes in all parities. We now give a threshold that permits $K$ to grow. This answers the request in B26 for an explicit threshold at odd orders.
+For $N=2n$ fermions on $M=2m$ orbitals, Yang's conjecture asks how large a single eigenvalue of their $K$-particle reduced density matrix can be \cite{Yang62,Yang63,Reuvers,B26}. At $K=2$ the optimal state is an equal superposition of configurations of complete pairs. At $K=5$ one particle in the selected group has no partner there. Open Quantum Problems B26 \cite{B26} singles out the sharp bound at this cut for arbitrary size. We prove that for every $m\ge n\ge3$ it is
+\[
+             \frac{\binom{n-1}{2}\binom{m-n+2}{2}}{\binom{m-1}{2}}
+\]
+at trace $\binom{2n}{5}$. At $n=7$, $m=12$ this is $63/11$. Theorems~\ref{allfive} and \ref{eq5all} give the value and, for $m>n\ge4$, all equality cases. In particular every maximizing state in this interior range is pure.
 
-A second result concerns a different range. At $N=14$ and $M=24$ the bounds for $K=5,7$ are $63/11$ and $224/33$. These are the first two open odd cuts listed in B26. Theorem~\ref{fourteentheorem}, proved in version 2.0 \cite{Nie2}, treats both cuts for every even $M\ge24$, and hence all cuts for fourteen particles in every even dimension. It uses the two three-color identities of Kuprel \cite{Kuprel} at a maximizer for the cut under consideration. The dimension enters some of the resulting matrix coefficients through factorials of unbounded order. By placing the additional indices in a single symmetric power we reduce the ratios of these factorials to polynomials of degree at most two.
+The proposed five-form is a product of a single orbital with two pairs. Suppose one could show that a maximizing five-form must contain some orbital with certainty. Removing the orbital would leave a four-form. But its partner in the exterior product would have odd degree and the ambient dimension would now be odd as well. Even the sharp even-dimensional paired bound at degree four would lose a factor if one rounded this dimension up. Both steps are needed.
 
-Version 3.0 \cite{Nie3} added the next three theorems. Theorem~\ref{t24} settles every remaining reduction for even particle numbers in 24 orbitals. A change of colors followed by a multiplication or contraction compares the largest eigenvalue at one split with the largest eigenvalue at another. The ratios of these unknown eigenvalues would normally enter the coefficient inequalities. By ordering the eight remaining odd splits in three stages, we replace these ratios by explicit factorial ratios. This makes the comparisons linear on the same coefficient tables used for fourteen particles.
+In Section~\ref{twenty} we treat twenty particles with the number of holes free. A first certificate detects an orbital with occupation greater than $19/25$. If the occupation is less than one, stationarity forces a sum of two normalized squared norms of the remaining component to be at least one. A second certificate bounds the same sum by $99/100$. Section~\ref{reduction5} gives this argument with both particle and hole numbers free. Section~\ref{cones5} proves the required fourth-cut bound by comparing a four-particle contraction at successive degrees. A third moment identifies the remaining occupied orbital at equality.
 
-Theorem~\ref{t16} then treats all cuts at sixteen particles. At $M=26$ the two odd cuts $K=5,7$ have maxima $147/22$ and $98/11$. For cut five, a polynomial identity based at 28 orbitals continues down to 26 because coefficients with an impossible Hodge margin vanish. Theorem~\ref{t26} completes the ten remaining odd splits in 26 orbitals. For example, the sharp value at $(K,N,M)=(9,18,26)$ is $980/99$. In the last five identities we repeat a form of even degree to control the two odd degrees simultaneously.
-
-The new step in Theorem~\ref{t18} is at the middle cut of eighteen particles. Two nine-forms anticommute, so every orthonormal basis of a maximizing plane is again a maximizing pair. Averaging over the plane yields 78 independent relations between three-color coefficients. These relations allow one polynomial certificate to give the middle cut in every even dimension from 28 onwards. Its value in 28 orbitals is $1764/143$. A comparison that leaves one particle out of two copies of the same form then transfers the bound from cut nine to cut five and from cut five to cut seven, in each case with dimension still free. Finally Theorem~\ref{t28} uses these results at the first stage of eleven comparisons in 28 orbitals.
+Sections~\ref{seventh20} and \ref{all20} give the odd cuts still needed for twenty particles. Finally Section~\ref{thirdodd} settles the case of three odd degrees left open at the third cut in \cite{GL}. Here the two preceding estimates on the remainder need not be separated by a constant. We strengthen the lower estimate by retaining a loss in the principal component and use a covariance bound to improve the upper estimate by the corresponding amount.
 
 Let $H$ be a complex Hilbert space of dimension $M$, with $2\le K\le N\le M$. Increasing basis products are orthonormal in $\bigwedge H$. Write $L_f X=f\wedge X$, $a(f)=L_f^*$ and $a_i=a(e_i)$ for an orthonormal basis $(e_i)$. For an increasing list $I$ put $a_I=a(e_I)$. We use inner products linear in the second argument. The particle density of a unit $n$-form $U$ is defined by
 \[
@@ -92,12 +94,30 @@ The example gives the lower bound without a size assumption. Each full-pair mono
   \binom nk\binom{m_0-n+k}k\bigg/\binom{m_0}k,\qquad
   \binom{n-1}k\binom{m_0-n+k}k\bigg/\binom{m_0-1}k.
 \]
-The extra occupied orbitals in the second case form a filled pair. These are the values in the formulation of Yang's conjecture in \cite{Reuvers,B26}. The unrestricted finite problem remains open.
+The extra occupied orbitals in the second case form a filled pair. These are the values in the formulation of Yang's conjecture in \cite{Reuvers,B26}. 
+
+\head{Finite results.}
+In addition to the size condition above, the following statements hold with no lower threshold on the two remaining degrees. Write $q=N-K$, $r=M-N$.
+\begin{itemize}
+\item At $K=3$ we obtain the maximum for all $q,r$, and at $K=4$ in odd dimension. At $K=5$ we obtain it whenever $q$ or $r$ is even. For these cases and $q,r\ge2$, the maximizing pairs are exactly those in Theorem~\ref{main} and the maximizing mixed states are given by Corollary~\ref{mixed}. See Theorems~\ref{allthree}, \ref{allfive}, \ref{eq5all} and Corollary~\ref{odd4all}.
+\item For even $N,M$ we obtain all cuts when $N\le20$ or $M\le28$. For odd $N,M$ we obtain all cuts when $N\le19$ or $M\le27$. These are statements about the values. See Corollary~\ref{through20} and the combined ranges below.
+\end{itemize}
+The unrestricted conjecture is open. In particular, the fifth cut with both $q$ and $r$ odd lies outside the even-dimensional formulation of B26 and is not covered in general here.
+
 
 \head{Prior results and the range of the theorem.}
 For the equivalent Schmidt coefficient problem see \cite{CLR,Schmidt}. Luo \cite{Luo} obtained sufficient conditions involving a fixed paired subspace. Reuvers \cite[Theorems 7 and 8]{Reuvers} proved the leading term for fixed order by a quantitative de Finetti theorem for fermion pairs. Our proof in \cite{Nie} used that theorem to locate an almost optimal pair function.
 
-For even $M,N,K$, Zhang and Cui \cite{wide,ZC} proved a cubic threshold with a much smaller constant. In particular it suffices in their result to take $a,b\ge k+\max_{1\le i\le2k}i^2(2k+1-i)$. Their subsequent work covers all even cuts through 68 orbitals or 32 particles, and through 36 particles in 70 orbitals. For even $M,N$, Gallardo Loya \cite{GL} and Kuprel \cite{Kuprel} proved the three-particle case, giving the four-particle case also by a comparison of consecutive degrees. Kuprel covers all cuts through 22 orbitals or twelve particles. Our main extensions concern triples with at least one odd degree. The new proof replaces the de Finetti step in \cite{Nie} by two-copy inequalities and a moment bound. It keeps the critical pair and the estimates for singly occupied sites, with constants independent of $k$ in the final comparison. Theorems~\ref{evenstability} and \ref{oddstability} quantify the loss away from the paired and occupied-orbital configurations, respectively.
+For even $M,N,K$, Zhang and Cui \cite{wide,ZC,stencil} proved a cubic threshold with a much smaller constant. For the value and all equality cases it suffices in \cite{stencil} to take $a,b\ge k+\tfrac12\max_{1\le i\le2k}i^2(2k+1-i)$. Their work covers the sixth cut in all even dimensions, including equality \cite{spectrum,ridge}, and gives the sharp values at all even cuts through 32 particles or 70 orbitals \cite{full32,close70}. Their subsequent results in 72 orbitals include all cuts of even order for 34 particles and the unequal even cuts for 36 particles \cite{cut72}. The consecutive-degree inequality gives a second proof of the sixth-cut value from our fifth-cut result.
+
+Gallardo Loya \cite[Sections 3, 9 and 11]{GL} and Kuprel \cite{Kuprel} proved the third-cut formula for even $M,N$, giving the fourth as well by a comparison of consecutive degrees. Gallardo Loya obtained the third-cut formula whenever at least one of the two other degrees is even. Kuprel covers all cuts through 22 orbitals or twelve particles for even $M,N$. Our main extensions concern triples with at least one odd degree.
+
+The first version \cite{Nie} proved the formula for fixed $K$ and sufficiently many particles and holes in all parities. The proof of Theorem~\ref{main} in version 2.0 \cite{Nie2} permits $K$ to grow and gives an explicit threshold also at odd orders, as requested in B26. It replaces the de Finetti step by two-copy inequalities and a moment bound, while keeping the critical pair and the estimates for singly occupied sites. Theorems~\ref{evenstability} and \ref{oddstability} quantify the loss away from the paired and occupied-orbital configurations, respectively.
+
+\head{Finite-particle comparisons.}
+At fourteen particles and 24 orbitals the odd cuts $K=5,7$ singled out in B26 give $63/11$ and $224/33$. Theorem~\ref{fourteentheorem} treats both cuts in every even dimension. It uses the two three-color identities of Kuprel \cite{Kuprel} at a maximizer for the cut under consideration. Placing the additional indices in a single symmetric power reduces ratios of factorials of unbounded order to polynomials of degree at most two.
+
+Version 3.0 \cite{Nie3} treated sixteen particles and all even particle numbers in 24 and 26 orbitals. A change of colors followed by multiplication or contraction compares the maxima at different cuts. Ordering the comparisons allows us to substitute known bounds for the ratios of unknown maxima. In version 4.0 \cite{Nie4} we used an extra symmetry at the middle cut for eighteen particles. Two nine-forms anticommute, so every orthonormal basis of a maximizing plane is again a maximizing pair. Averaging over that plane yields 78 independent relations between three-color coefficients. These give the middle cut in every even dimension. Theorems~\ref{t18} and \ref{t28} complete the comparisons through eighteen particles and 28 orbitals.
 
 \head{A quantitative use of the even problem.}
 Suppose $K=4$ and $L$ is odd. Adding a new orbital to the input changes $L$ to the next even degree without changing the product norm. The even estimate with this new degree is larger than the conjectured value. However the small difference controls the first two constraints in a positive representation of the even deficit. This gives an almost maximal inner product between the two-particle densities of the two factors. A bound for the sum of the first sixteen pair occupations of the second factor then forces the first factor to have a pair occupation close to two. The same argument for $K=2k$ uses $4k^2$ pair occupations. We give the transfer argument of Zhang and Cui in the small-parameter regime with an explicit lower bound on the first two multipliers.
@@ -1515,21 +1535,1016 @@ The eight rows with even $p$ have $q,r>p$ and retain all full contractions. In t
 At any stage suppose the current ratio exceeds one. All comparison matrices in the identity are positive semidefinite by \eqref{ratio24}. The left side of \eqref{certificate24} is strictly negative by \eqref{stationlist} and the positive weight of $g_{1,0}^0$, whereas every summand on the right is nonnegative. This contradiction proves each bound in turn. The paired examples and convexity finish the proof.
 \end{proof}
 
+\section{The fifth and sixth cuts at twenty particles}\label{twenty}
+
+\begin{theorem}\label{five20}
+For every even $M=2m\ge20$, the exact largest eigenvalues at $N=20$ and cuts $K=5$ and $K=6$ are respectively
+\[
+ 36\frac{(m-9)(m-8)}{(m-2)(m-1)},\qquad
+ 120\frac{(m-9)(m-8)(m-7)}{(m-2)(m-1)m}.
+\]
+The same values hold at the complementary cuts $15$ and $14$. The paired states attain all four bounds.
+\end{theorem}
+
+At eighteen particles we used the equal odd degrees $9,9$. At twenty particles the middle cut is even. We instead separate an occupied orbital from the five-form. The principal term has degree four on the orthogonal complement. A possible remainder has degree five there and is orthogonal to every one-particle extension of the principal term. We show that a nonzero remainder forces two squared norms to have sum at least one after normalization. A three-color inequality bounds the same sum by $99/100$.
+
+\subsection{A necessary inequality for a nonzero remainder}
+
+\begin{lemma}\label{residualtest}
+Let $x,y$ be unit forms of positive degrees $p,q$ with $\|x\wedge y\|^2=F=D(p,q,r)$, and let $e$ be a natural orbital of $x$ of occupation $\mu>0$. Put $\epsilon=1-\mu$. For $\epsilon>0$, write
+\[
+  x=\sqrt\mu\,e\wedge\omega+\sqrt\epsilon\,\theta,\qquad
+  y=\sqrt{1-l}\,t+e\wedge u,\qquad l=\|u\|^2,
+\]
+where the displayed components $\omega,\theta,t,u$ are on $e^\perp$ and the first three have unit norm. Then $l<1$, $a(\omega)\theta=0$, and
+\begin{align}
+ \|\omega\wedge t\|^2 &\ge F\left(1-\frac{\epsilon^2}{4\mu}\right),\label{wtest}\\
+ \frac{\|\theta\wedge t\|^2}{F}
+  +\frac{\|a(\theta)(\omega\wedge t)\|^2}{F^2}&\ge1.\label{twoterms}
+\end{align}
+\end{lemma}
+\begin{proof}
+Orthogonality of $a(e)x$ and $a(f)x$ for every $f\perp e$ gives $a(\omega)\theta=0$. Set $W=x\wedge y/\sqrt F=e\wedge s+z$ with $s,z$ on $e^\perp$ and $n=\|z\|^2$. The maximizing equations state that the adjoints of $v\mapsto v\wedge y$ and $v\mapsto x\wedge v$ take $W$ to $\sqrt F x$ and $\sqrt F y$, respectively. Testing the first equation against $e\wedge\omega$ shows that $l<1$ and gives
+\[
+ \sqrt{1-l}\,\langle s,\omega\wedge t\rangle=\sqrt{F\mu}.
+\]
+Testing both equations against the components containing $e$ and adding gives $1-n=\mu+l$. Indeed the number projection $L_ea(e)$ acts as a derivation on a wedge product, and its expectation in $W$ is $1-n$. Cauchy--Schwarz now yields
+\[
+ \|\omega\wedge t\|^2\ge\frac{F\mu}{(1-l)(1-n)}
+   =\frac{F\mu}{\mu+ln}\ge F\left(1-\frac{\epsilon^2}{4\mu}\right),
+\]
+since $l+n=\epsilon$.
+
+Write $D=L_\theta$ on $\bigwedge^{q-1}e^\perp$ and $\sigma=(-1)^p$. The two components of the product and the component containing $e$ in its second maximizing equation give
+\[
+ \sqrt F\,s=\sqrt{\mu(1-l)}\,\omega\wedge t+\sigma\sqrt\epsilon\,D u,\qquad
+ \sqrt F\,z=\sqrt{\epsilon(1-l)}\,\theta\wedge t,\qquad
+ \sqrt F\,u=\sigma\sqrt\epsilon\,D^*s.
+\]
+For a unit input $v$ of degree $q-1$ on $e^\perp$, $\|Dv\|=\|\theta\wedge(e\wedge v)\|\le\sqrt F$. Hence $I-\epsilon D^*D/F\ge\mu I$. Substituting for $u$ and applying $D^*$ gives
+\[
+ \sqrt{\mu(1-l)}\,a(\theta)(\omega\wedge t)
+   =\sqrt F\,(I-\epsilon D^*D/F)D^*s.
+\]
+The two terms in \eqref{twoterms} are therefore $n/(\epsilon(1-l))$ and at least $\mu l/(\epsilon(1-l))$. Their sum is at least one.
+\end{proof}
+
+\subsection{Occupation and contraction inequalities}
+
+For even $r\ge10$, put $b=r/2$ and
+\[
+    Y_0=Y(2,7,b)=\frac{36(b+1)(b+2)}{(b+8)(b+9)}.
+\]
+We use the following three estimates. Their integer certificates are proved below.
+
+\begin{proposition}\label{three20}
+For each even $r\ge10$ the following statements hold.
+\begin{enumerate}
+\item If $D(5,15,r)\ge Y_0$, then in every maximizing pair of degrees $5,15$ the five-form has an orbital of occupation strictly greater than $19/25$.
+\item On $19+r$ orbitals let $\omega,\theta,t$ be unit forms of degrees $4,5,15$ with $a(\omega)\theta=0$. If $\|\omega\wedge t\|^2\ge981Y_0/1000$, then
+\[
+ \frac{\|\theta\wedge t\|^2}{Y_0}
+ +\frac{\|a(\theta)(\omega\wedge t)\|^2}{Y_0^2}\le\frac{99}{100}.
+\]
+\item $D(4,15,r)\le Y_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{five20} from Proposition~\ref{three20}]
+For $M\le28$ use the preceding results. For $r=M-20\ge10$ choose a maximizing pair of degrees $5,15$. We have $F\ge Y_0$ by the paired example. Use part 1 and choose the indicated orbital $e$. If $\mu<1$ then
+\[
+ \frac{(1-\mu)^2}{4\mu}<\frac{9}{475}<\frac{19}{1000}.
+\]
+By \eqref{wtest} part 2 applies. Its upper bound contradicts \eqref{twoterms} since $F\ge Y_0$. Thus $x=e\wedge\omega$ and $y$ avoids $e$ by the number projection identity in the proof of Lemma~\ref{residualtest}. Part 3 gives $F\le Y_0$. Applying Lemma~\ref{transfer} with $p=6$ and $l=14$ proves the six-particle bound. Complementary spectra, convexity and the paired states give the other assertions.
+\end{proof}
+
+\subsection{Positive functionals on three-color polynomials}\label{harmonic20}
+
+In Section~\ref{fixedcut} we used selected positive matrices in the Fischer pairing. Here we give a different test. The three forms may have different degrees. We split a proposed inequality into linear functionals, one for each choice of a Hodge complement. In each channel it is enough to check the functional on the matrix coefficients of irreducible representations of $\mathrm{GL}_3$. We give the details to specify every polynomial tested in the proof.
+
+Let $E=\C^3$, with indices $0,1,2$, and write $D^\#$ for the cofactor matrix of $D$. For an ambient dimension $d$ and three degrees $m=(m_0,m_1,m_2)$ the color action on $\bigwedge^{|m|}(E\otimes\C^d)$ has a weight space of weight $m$. A three-color polynomial is a diagonal matrix coefficient at a vector of this weight. A real functional $\mathcal L$ is specified by its values on the monomials $D^T$ with both margins $m$. We take $\mathcal L(D^T)=\mathcal L(D^{T^t})$.
+
+\begin{lemma}\label{irrep20}
+For $u,v,h\ge0$ with
+\[
+ u+2v+3h=|m|,\qquad u+v+h\le d,
+\]
+consider the polynomial representation on
+\[
+ \operatorname{Sym}^u E\otimes\operatorname{Sym}^v(\bigwedge^2 E)
+               \otimes\det^h .
+\]
+Use variables $X_i$ for $E$ and $Y_i$ for the signed basis of $\bigwedge^2 E$ in which $D$ acts by $D^\#$. Put
+\[
+ R=\sum_i X_iY_i,\qquad \Delta=\sum_i\partial_{X_i}\partial_{Y_i}.
+\]
+Give the monomials $X^aY^b$ squared norm $a!b!$ and make distinct monomials orthogonal. Let $\Pi$ be orthogonal projection onto $\ker\Delta$.
+
+Put
+\[
+ a_i=(m_i-v-h)_+,\qquad b_i=(v+h-m_i)_+,\qquad
+ k=u-|a|=v-|b|.
+\]
+If $k<0$ there is no test. Otherwise choose an index $g$ and take the columns
+\[
+   \Pi\frac{X^{a+l}Y^{b+l}}{(a+l)!(b+l)!},
+   \qquad |l|=k,\quad l_g=0.
+\]
+If applying $\mathcal L$ entrywise to the matrix coefficients between these columns gives a positive semidefinite matrix for every listed triple, then $\mathcal L$ is nonnegative on the real part of every three-color polynomial of weight $m$.
+\end{lemma}
+
+\begin{proof}
+The inner product is unitary invariant. Multiplication by $R$ has adjoint $\Delta$ and transforms with the determinant character. Thus $\ker\Delta$ is invariant, first under the unitary group and hence under its complexified Lie algebra and all invertible matrices. On the weight space in question the columns span the kernel since, modulo multiples of $R$, one may eliminate every factor $X_gY_g$.
+
+We recall a short proof that these kernels suffice. Any polynomial tensor representation splits orthogonally into irreducibles by unitary invariance, and the splitting extends to all matrices. A lexicographically maximal weight vector is fixed by the upper unitriangular group. Its weight $\lambda$ is decreasing, since permutation matrices also act. Each coordinate is between zero and $d$ in the exterior representation. Two irreducibles with the same maximal weight are equivalent by an isometry. Indeed on a lower-diagonal-upper factorization with unitriangular outer factors the matrix coefficient at a highest unit vector is $\prod_j d_j^{\lambda_j}$, where $d_j$ are the diagonal entries of the middle factor. The lower factor acts trivially on the left by adjointness. This determines the polynomial everywhere by density. Substitution of $A^*B$ gives equal Gram matrices for the orbits of the two unit vectors, which span by irreducibility.
+
+In the displayed symmetric powers the upper unitriangular invariants are spanned by
+$X_0^{u-i}Y_2^{v-i}R^i$, $0\le i\le\min(u,v)$. Indeed where $X_0Y_2\ne0$, upper unitriangular substitutions set $X_1,X_2,Y_1$ to zero, leaving $Y_0=R/X_0$. Bihomogeneity gives the displayed expression there. A negative exponent of $X_0$ would give a pole at $X_0=0$ with $R Y_2\ne0$, so no such term occurs. The commutator $[\Delta,R]=3+\sum_i(X_i\partial_{X_i}+Y_i\partial_{Y_i})$ shows that just the $i=0$ term survives in the kernel. The kernel is therefore irreducible, with maximal weight $(u+v+h,v+h,h)$. These exhaust the possible maximal weights.
+
+Resolve a given color vector into the irreducible summands. Its components still have weight $m$. After the isometries just constructed, each component is a linear combination of the indicated columns. Applying $\mathcal L$ to its coefficient is nonnegative by the assumed matrix test, also for complex combinations because the test matrix is real symmetric. Summing over summands proves the lemma.
+\end{proof}
+
+
+\subsection{Integer verification of the two separating inequalities}
+
+For $p=5,4$ the original degrees in this subsection are $(p,5,15)$, the ambient dimension is $d=p+15+r$, and
+\[
+ z=\frac{r-10}{20},\qquad A=36(6+10z)(7+10z),\qquad
+ B=(13+10z)(14+10z),\qquad Y_0=A/B.
+\]
+The variables $z$ used here and in the four-form comparison below are scaled separately. Let $\phi_c$ be the substitution in \eqref{colorcross}, with color $c$ put last, and let $\phi_{-1}$ be the identity. On the slice $D_{cc}=1$ the substitution is an involution. Thus $P=P_c\circ\phi_c$, where $P_c$ has the complemented weight $m$. Apply the substitution first, then set the remaining diagonal entries of the argument $D$ to one. The off-diagonal exponents determine a monomial in each prescribed weight.
+
+The certificate assigns to each channel $c$ a functional $L_c$ in the original coefficient coordinates. We use Lemma~\ref{irrep20} on the functional $Q\mapsto L_c(Q\circ\phi_c)$ of weight $m$. A positive result yields $L_c(\Rea P)\ge0$. From now on all coefficients are real parts. The polynomials representing $L_c$ are stored in \texttt{particles20-5.json}. Each row lists the values on the lexicographically ordered smaller members of pairs $T,T^t$, with a symmetric table listed once. The rows are ordered by increasing powers of $z$. The channel order is $-1,2,0$ for $p=5$ and $-1,2,1,0$ for $p=4$.
+
+\head{The matrix entries.}
+Write $[a,a']_D=\sum_N D^N/N!$ over tables with margins $a,a'$, and $(s)_{\underline j}=s(s-1)\cdots(s-j+1)$. For column indices $(x,y)=(a+l,b+l)$ and $(x',y')=(a+l',b+l')$ in the lemma, the required matrix entry before substitution is
+\begin{align*}
+ \sum_{i=0}^k
+ \frac{(-1)^i i!\,(\det D)^{h+i}}{(u+v+1)_{\underline i}}
+ \sum_{\substack{|J|=|J'|=i\\J\le x,y,\ J'\le x',y'}}
+  \frac{[x-J,x'-J']_D\,[y-J,y'-J']_{D^\#}}{J!\,J'!}.
+\end{align*}
+Indeed on this weight space
+\[
+ \Pi=\sum_{i=0}^k\frac{(-1)^i R^i\Delta^i}
+                         {i!\,(u+v+1)_{\underline i}}.
+\]
+The commutator in the proof of Lemma~\ref{irrep20} gives $\Delta\Pi=0$, and $\Pi$ fixes every vector in the kernel and is self-adjoint. Move $R^i$ to the other argument and use
+$\Delta^i\rho(D)=(\det D)^i\rho'(D)\Delta^i$ for the two symmetric powers of the reduced degrees. Expanding the two derivatives on divided monomials gives the formula.
+
+Take $g=c$ in a complemented channel and $g=2$ in the original channel. At $z=0$ we have $m_g=\max m_i$ and $b_g=0$. Indeed $v+h\le |m|-\max m_i-h\le m_g$ for these margins. In the original channel the list of triples is constant, since $d\ge |m|$. In a complemented channel
+\[
+ 0\le h\le\min m_i,\qquad
+ \max(0,|m|-d-2h)\le v\le |m|-\max m_i-2h
+\]
+give a fixed list, omitting $k<0$. The lower bound on $v$ follows from $u+v+h\le d$. For the latter, the largest entry of a weight cannot exceed $u+v+h$. Only $m_g,u,x_g,x'_g$ increase by $20z$. In particular $k$ stays fixed. For the original channel one imposes the same bounds at the reference dimension.
+
+Multiply the entry by the positive factor
+\[
+ (u+v+1)_{\underline k}\, x_g!\,(2(u-x_g))!\,v!\,(k!)^2 .
+\]
+The only varying factorial quotient in the first symmetric power is $x_g!/N_{gg}!$, with $N$ its table. It is the falling product of $x_g-N_{gg}$ factors starting at $x_g$. Here $J_g=J'_g=0$ and $0\le x_g-N_{gg}\le u-x_g\le10$. The verifier enumerates the off-diagonal data with ten extra indices in row and column $g$, so an impossible diagonal at the reference point has vanishing falling product. The other factorials in the scaling clear all remaining denominators. This gives a polynomial with integer coefficients in $z$. For each power the program applies the specified functional, including its polynomial multiplication, and checks the resulting nonzero coefficient matrices by exact positive pivots. Thus the test holds at every allowed $z\ge0$.
+
+\head{The occupation bound.}
+For the three forms $x,x,y$ of degrees $5,5,15$, use \eqref{stationlist}. Denote the seven listed moments and their partners by $g_i,h_i$, in order $(1,0),(1,1),(1,2),(2,1),\ldots,(2,4)$, starting at index zero. Put
+\[
+ T=g_{2,4}\ \text{in the two-index notation},\qquad
+ U=-[D^{N_*}]P,\qquad
+ N_*=\begin{pmatrix}0&1&4\\1&4&0\\4&0&11\end{pmatrix}.
+\]
+In a natural basis of $x$ with occupations $\mu_j$ these numbers satisfy
+\[
+ T=\sum_j\|a(a_jx)y\|^2,\qquad
+ U=\sum_j\mu_j\|a(a_jx)y\|^2.
+\]
+The first identity follows from \eqref{density}. For the second, contracting the four indices that stay in the middle color gives the one-particle matrix of $x$ between its incoming and outgoing single indices. Its diagonal entry $\mu_j$ leaves the four indices of $a_j x$ exchanged with the last color in both directions. The shuffle of blocks has sign $-1$ since $\sum_{a<a',b>b'}(N_*)_{ab}(N_*)_{a'b'}$ is odd. This gives the stated coefficient.
+
+The first part of the file gives a positive integer $Q$, seven nonnegative integers $w_i$ and the identity
+\begin{equation}\label{occup20}
+ \sum_c L_c(P)=1000\sum_{i=0}^6 w_i(A g_i-B h_i)
+     +Q\bigl[B(1000U-760T)-A g_0\bigr].
+\end{equation}
+Use the real signed orbits of the two repeated odd inputs. We delete the full-contraction terms as in Section~\ref{finiteverify}, since $a(x)y=0$ at a maximizer. If $F\ge Y_0$, each term in the first sum is nonpositive. Thus $U-(19/25)T\ge Y_0/1000>0$, which proves part 1.
+
+\head{The two squared norms.}
+For the three forms $\omega,\theta,t$ of degrees $4,5,15$ put
+\[
+ X=\|\omega\wedge t\|^2,\qquad V=\|\theta\wedge t\|^2,\qquad
+ Z=\|a(\theta)(\omega\wedge t)\|^2.
+\]
+Write $g$ for the diagonal table coefficient. It equals one. For each of $X,V$ sum the coefficients with unchanged spectator, respectively $N_{11}=5$ and $N_{00}=4$. For $Z$ take the negative of the sum over $N_{11}=0$. Indeed merge colors zero and two and exchange all five particles of color one with the merged form. This is the same signed two-color contraction as in \eqref{stationlist}. The sign is $(-1)^5$. A table with $N_{01}=4$ or $N_{10}=4$ vanishes by $a(\omega)\theta=0$, since it contracts all four indices of $\omega$ with $\theta$ on one side. There is no repeated input in this polynomial.
+
+The second part of the file supplies $Q>0$ and $w\ge0$ and verifies
+\begin{equation}\label{gap20}
+ \sum_c L_c(P)
+   = (990Q+981w)A^2g-1000AB(QV+wX)-1000Q B^2 Z.
+\end{equation}
+The nonnegative left side yields part 2 when $X\ge981Y_0/1000$.
+
+The program \texttt{verify\_20.py} checks \eqref{occup20} on 51 signed orbits, with 36 sectors per channel and 649 positive definite coefficient matrices in all. It checks \eqref{gap20} on 130 transpose orbits, with 30 sectors per channel and 950 positive definite coefficient matrices. Zero coefficients are omitted in these counts.
+
+
+\subsection{The four-form estimate on the orthogonal complement}
+
+It remains to prove part 3 of Proposition~\ref{three20}. Choose a maximizing pair of unit forms $x,y$ of degrees $4,15$ on $19+r$ orbitals and put $G=\|x\wedge y\|^2$. Assume $G>Y_0$. Use $P$ on $x,x,y$ and the moments in \eqref{stationlist}. The repeated degree is now even. In the notation of this subsection write
+\[
+ z=(r-10)/12,\qquad b=5+6z,\qquad
+ A=36(b+1)(b+2),\qquad B=(b+8)(b+9).
+\]
+The only comparison with another cut is
+\[
+ \mathcal C=42(b+3)(b+4)h_{2,4}
+          -72(b+1)(b+2)\|a(x)(x\wedge *y)\|^2\ge0 .
+\]
+Indeed $h_{2,4}=G\|x\wedge *y\|^2$. The squared norm of $a(x)$ on degree $r+8$ is bounded by
+\[
+ D(4,11,r+4)\le D(5,11,r+4)
+   =Y(2,5,b+2)=Y_0\frac{42(b+3)(b+4)}{72(b+1)(b+2)} .
+\]
+For the inequality add a new orbital to the four-form and to the ambient space. The equality is the sixteen-particle theorem. This proves the comparison under our assumption.
+
+The file \texttt{particles20-4.json} uses the Fischer tests \eqref{fischertest} with reference dimension $29$ and the shift $12z$ on the complemented coordinate. Columns are in powers of $z$. Its identity is
+\[
+ \sum_{i,j} b_{ij}(z)(A g_{i,j}-B h_{i,j})
+       = \sum_{\nu}\mathcal F_\nu(z)+c(z)\mathcal C ,
+\]
+where $\mathcal F_\nu$ denotes the positive tests including their weights as in \eqref{certid}. All multiplier coefficients are nonnegative and $b_{1,0}(0)>0$. The program \texttt{verify\_20\_four.py} checks the identity by the calculation of Section~\ref{finiteverify}. For the comparison, complement the last color, merge it with color zero, and sum the coefficients for which the middle color has no diagonal entry. The four-particle exchange sign is positive and the sum gives $\|a(x)(x\wedge *y)\|^2$. The real orbits now have unsigned row and column swaps of the first two colors. The 38 orbit identities have degree at most four on the left. The calculation checks all powers on the right, including the cancellation of any higher powers. There are 21 positive weights on the left, 210 positive definite blocks in 59 Fischer sectors and three positive coefficients of $c$. By \eqref{stationlist} the left side is negative and the right side nonnegative. This proves part 3 and completes the proof of Proposition~\ref{three20}.
+
+
+\section{Reduction of the fifth cut to the fourth in one fewer dimension}\label{reduction5}
+
+\begin{theorem}\label{fivefour}
+For every positive odd $q$ and every nonnegative even $r$,
+\[
+                         D(5,q,r)=D(4,q,r).
+\]
+If $q\ge15$, $r\ge4$ and $q+r\ge25$, then in every maximizing pair $x,y$ of degrees $5,q$ there is a unit orbital $e$ such that
+\[
+          x=e\wedge\omega,\qquad a(e)y=0,\qquad a(e)\omega=0 .
+\]
+In particular, the fifth-cut conjecture for even particle and orbital counts is equivalent to the fourth-cut conjecture with an odd particle count in an odd dimension.
+\end{theorem}
+
+The distinction between the two fourth-cut problems is important. The known theorem at the fourth cut for even particle and orbital counts gives $D(4,q-1,r)$. Here we must allow the $q$-form a further orbital and a further particle. The theorem removes the entire fifth-degree obstruction without assuming the fourth-cut conjecture in this larger space.
+
+\begin{proof}
+Put
+\[
+ Y=Y(2,(q-1)/2,r/2)
+   =\frac{(q+1)(q+3)(r+2)(r+4)}{8(q+r+1)(q+r+3)}.
+\]
+By the paired example and extension of a four-form by a new orbital,
+$Y\le D(4,q,r)\le D(5,q,r)$. If $q\le13$ or $q+r\le23$, our results through eighteen particles or 28 orbitals and those of Kuprel give $D(5,q,r)=Y$. At $r=0$ use duality. At $r=2$ use the two-hole bound of Kuprel \cite{Kuprel}.
+
+It remains to consider the range in the second assertion. We prove below the following two statements with the same constants as in Proposition~\ref{three20}.
+\begin{enumerate}
+\item At a maximum $F=D(5,q,r)\ge Y$, some occupation of the five-form exceeds $19/25$.
+\item For unit forms $\omega,\theta,t$ on $4+q+r$ orbitals, of degrees $4,5,q$ with $a(\omega)\theta=0$, put
+\[
+ X=\|\omega\wedge t\|^2,\qquad V=\|\theta\wedge t\|^2,\qquad
+ Z=\|a(\theta)(\omega\wedge t)\|^2.
+\]
+Then $X\ge981Y/1000$ implies $V/Y+Z/Y^2\le99/100$.
+\end{enumerate}
+Choose a natural orbital $e$ as in the first statement. If its occupation $\mu$ were less than one, Lemma~\ref{residualtest} would give $X>981Y/1000$ and $V/Y+Z/Y^2\ge1$, contrary to the second statement. Hence $\mu=1$. The number projection identity gives $a(e)y=0$. The remaining product is on $e^\perp$ and its squared norm is bounded by $D(4,q,r)$. This proves both conclusions subject to the two estimates.
+\end{proof}
+
+\subsection{The two polynomial inequalities}
+
+We give integer certificates for the two statements in the proof. Use the two sets of inputs from Section~\ref{twenty}, now of degrees $(p,5,q)$ on $d=p+q+r$ orbitals. For $p=5$ take $x,x,y$ and for $p=4$ take $\omega,\theta,t$. Use the channels $-1,2,0$ in the first case and $-1,2,1,0$ in the second. Define $g_i,h_i,T,U$ as in \eqref{occup20} and its derivation, replacing the last diagonal entry of $N_*$ by $q-4$. All the coefficient rules there and for \eqref{gap20} are unchanged. Indeed the last diagonal determines the number of particles staying in color two. Increasing $q$ adds just this many particles to that entry in each table. The off-diagonal exponents still determine the whole table.
+
+The data specify functionals $L_c$ on the original real coefficient coordinates as in Section~\ref{harmonic20}. We will verify $\sum_c L_c(P)\ge0$. After division by a common positive factor the two identities have right sides
+\begin{align}
+ &\tau+\frac{U-(19/25)T}{Y}
+   +\sum_{i=0}^6\left(\alpha_i+\beta_i\frac{Y_*}{Y}\right)
+                 \left(g_i-\frac{h_i}{Y}\right),\label{bivocc}\\
+ &\tau+\alpha\left(\frac{981}{1000}-\frac{X}{Y}\right)
+                      -\frac VY-\frac{Z}{Y^2}.\label{bivgap}
+\end{align}
+Here $Y_*$ is the value at the initial point of the relevant region, the multipliers $\alpha_i,\beta_i,\alpha$ are nonnegative and $\tau$ is at most $-1/1000$ in \eqref{bivocc} and at most $99/100$ in \eqref{bivgap}. Constants stand for multiples of the diagonal coefficient $1$. As $h_i=F g_i$ and $g_i\ge0$, the first inequality gives $U-(19/25)T\ge Y/1000$, proving the occupation assertion. The second gives the required bound for the sum.
+
+\head{Regions and coordinates.}
+For $p=5$ take $(q_0,r_0)=(19,14)$ and for $p=4$ take $(q_0,r_0)=(25,20)$. The two regions with initial point $(Q,R)=(q_0,r_0)$ are parametrized by $z,w\ge0$ as follows.
+\[
+\begin{array}{c|cc}
+\text{chart}&q&r\\\hline
+4 & Q+20z & R+20z+20w\\
+5 & Q+20z+20w & R+20z
+\end{array}
+\]
+Together they contain all $q\ge q_0$, $r\ge r_0$. The remaining parameters lie on the following rays, where $z\ge0$.
+\[
+\begin{array}{c|cc|l}
+\text{chart}&q&r&\text{initial points}\\\hline
+6 & Q+20z & R & R=4,6,\ldots,r_0-2,\quad Q=\max(15,25-R)\\
+7 & Q & R+20z & Q=15,17,\ldots,q_0-2,\quad R=10
+\end{array}
+\]
+Only integer degrees of the indicated parities are used in the representations.
+
+For the polynomial coordinates put $A=D_0E_0$ and $B=GH$, where
+\[
+ D_0=(q+1)(r+2),\quad E_0=(q+3)(r+4),\quad G=q+r+1,\quad H=G+2.
+\]
+In charts 4 and 5 use
+\[
+ (P_0,\ldots,P_4)=(A^2,AB,B^2,D_0^2 E_0 G,D_0G^2H).
+\]
+Write $P_i^*$ for the value at $(Q,R)$. The nine rows in each functional multiply $P_i/P_i^*$ for $0\le i\le4$, then $20wP_i/(GP_i^*)$ for $1\le i\le4$. The common positive factor in the two identities is $P_0/P_0^*$. In particular, dividing the second and third coordinates by this factor yields $Y_*/Y$ and $(Y_*/Y)^2$. In \eqref{bivocc} only $\alpha_0,\alpha_1,\alpha_2$ are used along with all seven $\beta_i$. On rays the rows are in increasing powers of $z$. The common factor is $A/A^*$ in \eqref{bivocc} and $(A/A^*)^2$ in \eqref{bivgap}, with $A^*=A(Q,R)$. Here all $\beta_i$ are zero.
+
+In \texttt{reduction.json} the rows use the transpose representatives of Section~\ref{twenty} for $(p,5,15)$. Divide them by \texttt{denominator}. Divide \texttt{tau} and \texttt{weights} by \texttt{scale} to obtain $\tau$ and the listed multipliers in order. As before, the identities are checked on 51 signed or 130 transpose orbits, respectively, after deleting the coefficients that vanish by full contraction.
+
+
+\subsection{Polynomial tests with two varying degrees}
+
+We use the projected columns and the formula for their matrix entries in Section~\ref{harmonic20}. We explain how two unbounded degrees enter this computation, and which columns are needed. Throughout, we make the substitution $\phi_c$ before setting the remaining diagonal variables to one.
+
+\head{Reference sectors.}
+Take $q=15,r=14$ as reference and use the margins $m=(p,5,15)$, replacing $m_c$ by $d-m_c$ when $c\ge0$. Set $g=2$ for the original channel and $g=c$ otherwise. The chosen index has the largest margin. In channels $0,1$ set $s=1-c$. For the actual parameters the shifts of the reference data are
+\[
+\begin{array}{c|ccc|cc}
+ c & \Delta u & \Delta v & \Delta h & \Delta a_g & \Delta b_s\\\hline
+ -1 & q-15 &0&0&q-15&\text{--}\\
+  2 & r-14 &0&0&r-14&\text{--}\\
+ 0,1 & r-14&q-15&0&r-14&q-15
+\end{array}
+\]
+All other components of $a,b$ and $k$ stay fixed. To check this, use
+\[
+ 0\le h\le\min m_i,\quad
+ \max(0,|m|-d-2h)\le v\le |m|-m_g-2h,\quad
+ u=|m|-2v-3h.
+\]
+For $p=4$ the lower endpoint in channels $0,1$ is respectively $q+1-2h$ and $q-1-2h$. For $p=5$ the lower endpoint in channel $0$ is $q-2h$. In all three cases $v+h\ge m_s$. In every channel $v+h\le m_g$ for admissible sectors. In fact the excess of the other two margins together over $m_g$ is at most one. If it is one the only possible exception has $h=0$ and $u=-1$, which is excluded. At $r=4$ some sectors may disappear, including the original channel with $h=v=0$. Keeping the extra tests is harmless. This proves that every actual sector is represented.
+
+Index the columns by $0\le j\le k$. In channels $-1,2$ take $l=(j,k-j,0)$. In channels $0,1$ take
+\[
+\begin{array}{c|ccc}
+ \text{charts}&l_2&l_s&l_g\\ \hline
+ 4,7 &j&k-j&0\\
+ 5,6 &j&0&k-j .
+\end{array}
+\]
+Write the exponents as $(\xi,\eta)=(a+l,b+l)$, and put
+\[
+ X_0=\max_j \xi_g,\quad L_x=2(u-X_0+k),\qquad
+ Y_1=\max_j \eta_s,\quad L_y=2(v-Y_1+k).
+\]
+In channels $-1,2$ use $Y_1=0$, $L_y=v$ instead. Multiply each matrix in the harmonic formula by the same positive scalar for all its entries,
+\[
+       (u+v+1)_{\underline k}(k!)^2 X_0!\,Y_1!\,L_x!\,L_y! .
+\]
+The entry with index $gg$ in the first symmetric power is one after substitution. In channels $0,1$ the cofactor entry $ss$ is also one, by the two-by-two determinant on indices $g,2$. The variable factorials thus give just $X_0!/N_{gg}!$ in the first power and, in channels $0,1$, $Y_1!/N'_{ss}!$ in the second, where $N,N'$ are the two tables. Their falling product lengths are invariant under the shifts above. All remaining factorials are cleared by the fixed factors of the scaling.
+
+For completeness, the verifier checks after every differentiation at the reference that both margins at the distinguished index are at least half the total of that table. Hence any off-diagonal assignment that occurs after increasing the margins was already included at the reference. Indeed the smallest possible distinguished diagonal is at least the sum of those two margins minus the total. Upon decreasing a margin, the falling product is zero whenever that diagonal would be negative. Consequently the scaled matrices are exact polynomials on the full stated regions.
+
+\head{Restrictions at a vanishing contraction.}
+On the rays we test all columns. For charts 4 and 5 we can use the linear equations satisfied by each vector before forming its diagonal matrix coefficient. They hold separately in every invariant summand of Lemma~\ref{irrep20}. Write $e_j$ for the $j$th projected divided column and $E_{ij}$ for the infinitesimal transfer from color $j$ to color $i$. In the harmonic representation
+\[
+                 E_{ij}=X_i\partial_{X_j}-Y_j\partial_{Y_i}\quad(i\ne j).
+\]
+It commutes with projection onto the harmonic kernel, by the invariant splitting. On exterior weight spaces $E_{ij}^t/t!$ transfers each choice of $t$ particles from the source to the destination with its exterior sign. This follows by expanding the change of colors $I+zE_{ij}$. Transferring all particles of one input into a complemented input computes the wedge with that complement. Filling the complemented input to the top degree instead contracts the transferred particles with its original form, leaving the other particles in the source color. Both assertions follow by expanding in the determinant basis, where only the complementary indices can fill the top degree.
+
+For the repeated five-form, $a(x)y=0$ by the maximizing equation and $a(x)^2=0$. In channels $-1,2$ swapping colors zero and one acts by $-1$ on the input. It sends the projected column $e_j$ to $(-1)^{v+h}e_{k-j}$, using the cofactor and determinant factors. We therefore use
+\[
+            e_j+(-1)^{5+v+h}e_{k-j}\qquad (0\le j\le k/2)
+\]
+and keep a central column only when its sign is positive. In channel $2$, $E_{20}^5$ and $E_{21}^5$ kill the input since $x\wedge *y=0$. When $h=0$ and $v\le5$ this deletes the two endpoints. Indeed $k=v$ and $\eta_2=0$, and the two operators act nontrivially just at $j=k$ and $j=0$ respectively. Their images there are nonzero since after the transfer the corresponding monomial has no common $X_i,Y_i$ factor and is already harmonic.
+
+For $p=4$, the condition $a(\omega)\theta=0$ gives $E_{01}^4=0$ on the input in channel $0$, and $E_{10}^4=0$ in channel $1$. As $\xi_s+\eta_g=k-j$, for $k=4$ the only column with a nonzero image is $e_0$. In either chart the transfer leaves no common factor, so the image stays nonzero after projection. We delete this column.
+
+For $p=5$ in channel $0$ we have $E_{02}^5=0$ on the input. We restrict the test when $u+v+h=d$. Here $v=q-2h$, $k=5-h$, $a_2=h$ and $b_2=0$. In chart 4 just $e_k$ has nonzero image, so we delete it. In chart 5 the image of $e_j$ is a fixed divided monomial times
+\[
+ C_j=(-1)^{k-j}\binom5{h+j}
+              \frac{(X_0+h)!}{(X_0-j)!}\frac{k!}{j!}.
+\]
+Indeed $h+j$ derivatives act on $X_2$ and $k-j$ on $Y_0$, and the resulting monomial is harmonic. Since all $C_j$ are nonzero, the kernel is spanned by the $k$ independent columns
+\[
+          (k-j)(X_0-j)e_j+(h+j+1)(j+1)e_{j+1},
+                   \qquad 0\le j<k .
+\]
+
+\head{Coefficient tests.}
+Finally, in channels $0,1$ of charts 4 and 5, rescale the columns by positive factors $(T_0+20z)^i T_0^{i_{\max}-i}$ with $T_0=Q$ in chart 4 and $T_0=R$ in chart 5. The exponents $i\in\{0,1,2\}$ are given by \texttt{mx} at each reference $(c,u,v,h)$, after the five-form restrictions and before the four-form deletion. This changes the polynomial coefficients while preserving positivity at each parameter.
+
+The program \texttt{verify\_reduction.py} applies the functionals and the indicated column operations, then tests every nonzero coefficient matrix by exact integer pivots after deleting identically zero rows and the matching columns. The counts for charts 4 and 5 and for each ray are respectively $7719,8000,649$ for \eqref{bivocc}, and $9712,9712,950$ for \eqref{bivgap}. The 24 regions give $52\,036$ positive definite matrices after these deletions. The two identities and coefficientwise positivity prove both estimates, completing Theorem~\ref{fivefour}.
+
+
+\section{The fifth and sixth cuts in every even dimension}\label{cones5}
+
+\begin{theorem}\label{allfive}
+For every positive odd $q$ and every nonnegative even $r$,
+\begin{equation}\label{sharp45}
+ D(4,q,r)=D(5,q,r)=Y(2,(q-1)/2,r/2)
+   =\frac{(q+1)(q+3)(r+2)(r+4)}{8(q+r+1)(q+r+3)}.
+\end{equation}
+In particular, Yang's conjecture holds at both $K=5$ and $K=6$ for all even $M=2m\ge N=2n\ge6$. The sharp maxima, in order, are
+\[
+ \binom{n-1}{2}\binom{m-n+2}{2}\bigg/\binom{m-1}{2},
+ \qquad
+ \binom n3\binom{m-n+3}{3}\bigg/\binom m3 .
+\]
+The same maxima hold at the complementary cuts of positive degree.
+\end{theorem}
+
+Theorem~\ref{fivefour} leaves a four-form and an odd form in odd dimension. Adding an orbital to the odd form would increase the proposed bound. We instead contract four particles out of that form, keeping the ambient dimension fixed. The multiplier of the fourth contraction can have either sign. The comparison bounds that contraction tightly enough to keep the sum of the weighted moments positive.
+
+\begin{proof}
+By Theorem~\ref{fivefour} it suffices to prove the upper bound for $D(4,q,r)$. For $q\le13$, $q+r\le23$ or $r\le2$ use the initial cases in its proof, including the matching bound for $D(5,q,r)$. We proceed by induction on $q$, with all even $r$ allowed. Henceforth
+\[
+              q\ge15,\qquad r\ge4,\qquad q+r\ge25 .
+\]
+Put
+\[
+\begin{aligned}
+  A&=(q+1)(q+3)(r+2)(r+4),& B&=8(q+r+1)(q+r+3),\\
+  X&=(q-1)(q-3)(r+6)(r+8).
+\end{aligned}
+\]
+By induction and symmetry,
+\begin{equation}\label{lowerfour}
+               D(4,q-4,r+4)=D(4,r+4,q-4)=X/B .
+\end{equation}
+Let $x,y$ be a maximizing pair of unit forms of degrees $4,q$ and set $F=\|x\wedge y\|^2$. Use $P$ on $x,x,y$. In \eqref{stationlist} take the indices $(1,0),(1,1),(1,2),(2,1),\ldots,(2,4)$, in that order, and denote the two lists by $g_i,h_i$ starting at $i=0$. Thus $g_0=1$, $g_i\ge0$ and $h_i=Fg_i$.
+Put
+\[
+        g_6=\|a(x)y\|^2=\|x\wedge *y\|^2,\qquad
+        Z=\|a(x)(x\wedge *y)\|^2 .
+\]
+The first norm formula for $g_6$ follows by using the rank-one fourth density of $x$ in the trace formula. The second follows by Hodge duality. The adjoint of multiplication by $x$ has squared norm at most $X/B$ on the output degrees $q$ and $r+8$ by \eqref{lowerfour}. Consequently
+\begin{equation}\label{conecompare}
+         C_0=Xg_0-Bg_6\ge0,\qquad C_1=Xg_6-BZ\ge0 .
+\end{equation}
+
+The polynomial identities proved below have the form
+\begin{equation}\label{coneid}
+ \sum_{i=0}^6 \beta_i(A g_i-Bh_i)
+       =L_{-1}(P)+L_0(P)+\beta_7 C_0+\beta_8 C_1 ,
+\end{equation}
+where both functionals are nonnegative on the indicated inputs and
+\begin{equation}\label{conesigns}
+  \beta_i>0\quad(0\le i\le8,\ i\ne6),\qquad B\beta_0+X\beta_6>0 .
+\end{equation}
+These signs suffice even where $\beta_6<0$. Indeed $0\le g_6\le X/B$, so
+\[
+     \beta_0+\beta_6g_6
+          \ge \min\{\beta_0,\ \beta_0+(X/B)\beta_6\}>0 .
+\]
+The left side of \eqref{coneid} is $(A-BF)\sum_{i=0}^6\beta_i g_i$. Its second factor is positive and the right side is nonnegative. This gives $F\le A/B$. The paired example attains this bound.
+
+For the sixth cut apply Lemma~\ref{transfer} with $p=6$, $l=N-6$ and $b'=M-N$. Its factor $N(M-N+6)/(6M)$ takes the fifth value to the sixth. The paired states give equality. Complementary spectra and convexity give the remaining conclusions.
+\end{proof}
+
+Two consequences will be useful. First, in the inductive range, equality forces both comparisons in \eqref{conecompare} to be equalities. In particular, for any maximizing $x,y$ above, the pair
+\[
+                  x,\qquad (B/X)^{1/2}a(x)y
+\]
+maximizes the problem with $q$ replaced by $q-4$ and $r$ by $r+4$. Indeed the second form has unit norm, and the absolute inner product of the new product with $y$ is $(X/B)^{1/2}$.
+
+Second, by symmetry \eqref{sharp45} settles the fourth cut in every odd dimension and the fifth whenever the two other degrees have opposite parity. If both other degrees are even, append a fresh orbital to one of them. This leaves the product norm and the proposed value unchanged and gives the upper bound at the fifth cut in this case as well. Thus at $K=5$ the value $Y(2,\lfloor(N-5)/2\rfloor,\lfloor(M-N)/2\rfloor)$ holds whenever $M$ is even or $N$ is odd.
+
+\subsection{The two polynomial regions and the boundary rays}
+
+We prove \eqref{coneid} and \eqref{conesigns} with integer polynomial coefficients. In the two regions and on each ray use $t=t_0+z$, where $z,w\ge0$. The letters $Q,R$ in the last two rows denote fixed integer degrees.
+\[
+\begin{array}{c|ccc|l}
+\text{chart}&q&r&t_0&\text{fixed degrees}\\ \hline
+4&t&t-1+w&25&\\
+5&t+1+w&t&14&\\
+6&t&R&\max(15,25-R)&R=4,6,8,10,12\\
+7&Q&t&\max(4,25-Q)&Q=15,17,19,21,23
+\end{array}
+\]
+These twelve sets cover the inductive range. Indeed after the rays it suffices to treat $q\ge25$ and $r\ge14$, and we split at $r=q-1$.
+
+\head{The coefficient identity.}
+Take real parts throughout. Tables of margins $(4,4,q)$ are indexed by the off-diagonal entries at $q=15$, since the last margin is at least the sum of the other two. The $155$ tables give $105$ representatives under transpose and $38$ representatives under transpose and separate swaps of rows or columns zero and one. Take the lexicographically least table of each orbit, reading by rows. The repeated four-form gives sign $+1$ for either swap.
+
+The file \texttt{four-cones.json} lists the charts in the displayed order, with the fixed degrees increasing in each family. The keys $8,-1,0$ give the nine $\beta_i$, the weights of $L_{-1}$ on the $38$ representatives and those of $L_0$ on the $105$ representatives, respectively. A record $(i,j,V)$ adds $q^i r^j V$ on the two regions and $t^i V$ on a ray, where $j=0$ on the rays. Degrees are at most nine on the regions and three on the rays. Each functional reads the real coefficient of just the stated representative with the specified weight. In its symmetric extension to monomials split the weight equally between a representative and its transpose if they differ. Give all other monomials weight zero.
+
+Use the expansion of the moments in Section~\ref{finiteverify}. To compute $Z$ complement the last color by \eqref{colorcross} and sum the coefficients with middle diagonal entry zero as in Section~\ref{twenty}. The exchange sign is positive since the repeated degree is four. The new margins are $(4,4,r+4)$, whose last entry is again at least eight. The off-diagonal data therefore suffice in this sum as well. Substitute in \eqref{coneid}, collect terms on each of the $38$ unsigned orbits and compare all polynomial coefficients. They agree in each chart. The nine polynomials in \eqref{conesigns} have nonnegative coefficients in $z,w$ and strictly positive constant terms.
+
+\subsection{Positivity of the two functionals}
+
+For $c=-1,0$ apply Lemma~\ref{irrep20} to $Q\mapsto L_c(Q\circ\phi_c)$. Use the projected divided columns and matrix scaling of Section~\ref{reduction5} with the following margins and conventions.
+
+\head{Sectors and columns.}
+At the reference $q=15,r=14$ the ambient dimension is $33$ and the margins are $(4,4,15)$ and $(29,4,15)$. For $0\le h\le4$ the ranges of $v$ at the actual degrees are
+\[
+          0\le v\le8-2h\quad(c=-1),\qquad
+          q-2h\le v\le q+4-2h\quad(c=0).
+\]
+Indeed $v$ has the bounds of Section~\ref{reduction5} with $d=q+r+4$. Use $u=|m|-2v-3h$ and discard $k<0$. In channel $-1$ the index $g=2$ has the largest margin, and $u,a_2$ shift by $q-15$. In channel $0$ take $g=0$, $s=1$. Then $v+h\ge4$ and $v+h\le q+r$. Thus $u,a_0$ shift by $r-14$ and $v,b_1$ by $q-15$. In particular $k$ does not change. The falling products of Section~\ref{reduction5} apply also for $4\le r<14$ since negative distinguished diagonal entries give zero.
+
+For $0\le j\le k$ use $l=(j,k-j,0)$ in channel $-1$. In channel $0$ use $l=(0,k-j,j)$ except on chart 6 where $l=(k-j,0,j)$. In channel $-1$ the input is invariant under exchange of the first two colors. Use the columns $e_j+(-1)^{v+h}e_{k-j}$ for $j<k/2$ and, when $k$ is even and $v+h$ is even, $e_{k/2}$ itself. These span the required subspace by the swap calculation of Section~\ref{reduction5}. In channel $0$ retain all columns at this stage.
+
+\head{Polynomial null vectors.}
+Denote the resulting symmetric matrix by $H$. The file gives a vector $v_*$ in each of $38$ sectors per chart. Its label $(c,u,v,h)$ uses the reference degrees. The first list applies to charts 4, 5 and 7, the second to chart 6. A triple $(i,j,s)$ adds $s q^i r^j$ to the indicated coordinate. We check $Hv_*=0$ identically. Delete the row and column with index zero, except in sector $(0,19,13,1)$ of charts 4 and 5, where we delete index one. In each case the deleted coordinate of $v_*$ is a nonzero polynomial on the chart. The remaining principal matrix suffices for positivity. Wherever that coordinate is nonzero one can subtract a multiple of $v_*$ from any vector to set its deleted coordinate to zero without changing its quadratic form. Continuity handles the zero set. This argument uses the polynomial matrix on the real parameter region. Only the final application to exterior powers requires integer degrees.
+
+\head{Changes of columns.}
+Write $e_i$ for the remaining columns in order, renumbering from zero. The degree of a column matters when testing polynomial coefficients. For example, in the second region the degrees in $w$ of the four diagonal entries for $(0,18,15,0)$ after the first change below are $10,12,14,16$. The corresponding off-diagonal degrees are their pairwise averages. Multiplying the columns by $q^3,q^2,q,1$ places the leading quadratic form at a single degree.
+
+Use simultaneous changes of rows and columns. In charts 4 and 5 replace $e_2$ for $(0,18,15,0)$ by
+\[
+                         -3q e_0+q e_1+9 e_2 .
+\]
+In the three sectors
+\[
+                (0,14,17,0),\quad (0,20,11,2),\quad (0,16,13,2)
+\]
+use the ordered pair $(-e_0+e_1,e_1)$ on chart 4 and $(-e_0+e_1,q e_0)$ on chart 5. On chart 7 replace $e_2$ for $(0,19,13,1)$ by $r((q-4)e_0+9e_2)$. All unmentioned columns stay fixed. These changes are invertible on their regions.
+
+On chart 5 let $d_i$ be the $w$-degree of the new diagonal entry $i$ and $d_*=\max_i d_i$. Multiply column $i$ by $q^{(d_*-d_i)/2}$. The exponents are nonnegative integers. On both regions expand the resulting matrix as $\sum_j w^j H_j(t)$. For each nonzero $H_j$ separately let $s_i$ be the degree in $t$ of diagonal entry $i$, $s_*=\max_i s_i$. In this matrix multiply column $i$ by $t^{\lfloor(s_*-s_i)/2\rfloor}$. This last change may depend on $j$, since it suffices to prove $H_j(t)\succeq0$ separately for every $j$.
+
+\head{Coefficient tests.}
+After these operations take all coefficients in $z=t-t_0$. Each nonzero coefficient matrix is positive definite after removal of zero rows and matching columns. The program \texttt{verify\_cones.py} checks this by exact integer pivots. The numbers of matrices in charts 4 and 5 are $2493$ and $3435$, and each ray of charts 6 and 7 contributes $232$ and $178$ respectively. Thus the computation checks $7978$ matrices, $456$ polynomial null vectors and $456$ orbit identities. The nine sign tests in each chart have $468$ nonzero coefficients in total. This proves positivity and completes the verification of Theorem~\ref{allfive}.
+
+\subsection{A third moment and equality at cuts four and five}
+
+\begin{proposition}\label{eq45}
+In \eqref{sharp45} suppose $q\ge15$, $r\ge4$ and $q+r\ge25$. Write $a=(q-1)/2$ and use $m=2+a+r/2$ pairs. Up to phases and a common change of orthonormal basis, all maximizing input pairs are
+\[
+  (F_2,w\wedge F_a)\quad\text{at degree four},\qquad
+  (v\wedge F_2,w\wedge F_a)\quad\text{at degree five},
+\]
+where $v,w$ denote distinct extra orbitals as in Theorem~\ref{main}. At these cuts every maximizing state is pure and is given by the normalized product.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{fivefour} the degree-five statement for pairs follows from the degree-four one. Let $x,y$ be a maximizing pair of degrees $4,q$ and put $d=4+q+r$. Write $S=\gamma_x^{(1)}$, $T=\gamma_y^{(1)}$. We show
+\begin{equation}\label{trace45}
+             \Tr\bigl(((d-1)S-4\id)^2(\id-T)\bigr)=0.
+\end{equation}
+In the paired example $S$ is $4/(d-1)$ on the paired space and $T$ is one on the remaining orbital. The point of the third moment is that it detects the latter orbital without specifying it in advance.
+
+Let $[A]$ denote the real coefficient of table $A$ in $P$ on $x,x,y$. Use the four tables
+\[
+\begin{aligned}
+ A&=\begin{pmatrix}1&3&0\\3&1&0\\0&0&q\end{pmatrix},&
+ B&=\begin{pmatrix}1&3&0\\3&0&1\\0&1&q-1\end{pmatrix},\\
+ C&=\begin{pmatrix}0&3&1\\4&0&0\\0&1&q-1\end{pmatrix},&
+ D&=\begin{pmatrix}0&4&0\\4&0&0\\0&0&q\end{pmatrix}.
+\end{aligned}
+\]
+Interchanging the first two rows gives respectively a single exchange, a three-cycle, a single exchange and the identity. The two exchanges have sign $-1$, the cycle sign $+1$. Indeed moving each selected orbital to the front of its own list in both determinants produces the entries of the one-particle densities. Permuting the selected orbitals then gives the sign and summing their indices gives a cyclic trace, as in \eqref{rotation}. Thus
+\[
+ [A]=-\Tr S^2,\qquad [B]=\Tr(S^2T),\qquad
+ [C]=-\Tr(ST),\qquad [D]=1 .
+\]
+The left side of \eqref{trace45} is the functional
+\[
+ \mathcal T(P)=-(d-1)^2([A]+[B])
+        -8(d-1)(4[D]+[C])+16(d-q)[D].
+\]
+
+Apply the channel $0$ calculation above to $\mathcal T$, splitting the weights between transposed tables as before. In the projected divided columns all sector matrices vanish identically except for
+\[
+               (0,18,15,0)\qquad\text{and}\qquad (0,16,16,0).
+\]
+In the first sector the matrix of $\mathcal T$ annihilates the same vector $v_*$ as the matrix of $L_0$, with strictly positive first coordinate on each chart. In the second sector there is no deletion. For $L_0$ both remaining matrices have order four and are positive definite at $z=w=0$ on each chart. These are direct polynomial tests, supplied in \texttt{verify\_equality.py}.
+
+In fact the two remaining matrices of $L_0$ are positive definite throughout the chart. For a ray this follows from the coefficient tests and invertibility of the changes of columns. In either region the coefficient of $w^0$ is positive definite at $z=0$. Its own change of columns is invertible and all its higher coefficients in $z$ are positive semidefinite. Adding the higher powers of $w$ preserves strict positivity. Consequently the kernel of $L_0$ in either sector lies in that of $\mathcal T$. Equality in \eqref{coneid} implies $L_0(P)=0$. Each vector in the decomposition of Lemma~\ref{irrep20} must then lie in the kernel of the corresponding positive semidefinite matrix. This gives \eqref{trace45}.
+
+In an eigenbasis of $S$, every vector with eigenvalue different from $4/(d-1)$ must have occupation one in $y$, since $0\le T\le\id$. Such a vector $w$ has occupation zero in $x$. Indeed $y$ is divisible by $w$, so projecting $x$ onto the forms avoiding $w$ leaves the product unchanged, and maximality forces the projection to have norm one. Since $\Tr S=4$, there is exactly one such basis vector. Removing it reduces the problem to $D(4,q-1,r)$ with the same maximum. The equality theorem of Zhang and Cui \cite{fourall} gives the asserted common pairing. The pure-state argument in Section~\ref{eqcases} and the proof of Corollary~\ref{mixed} now apply to these maximizing pairs. Here $w$ spans the only extra line after removing $v$ when present, so the support has dimension one.
+\end{proof}
+
+\subsection{Equality at the fourth cut in all odd dimensions}
+
+\begin{corollary}\label{odd4all}
+For every odd $q\ge3$ and every even $r\ge2$, the classification at degree four in Proposition~\ref{eq45} holds. Thus for the fourth cut in odd dimension, if both remaining degrees are at least two, the paired examples of Theorem~\ref{main} exhaust the maximizers, including mixed states.
+\end{corollary}
+
+\begin{proof}
+When $q=3$, extend the four-form by a new orbital. The problem becomes $D(3,5,r)$ with no change in the optimal value. When $r=2$, use the maximizing triple of degrees $4,q,2$ and extend its two-form by a new orbital, giving $D(3,q,4)$ with the same value. In either case the equality proof for the third cut in \cite{GL} gives common pairing with one filled orbital in each of the odd factors. The new orbital is the unique filled line of the extended factor since each orbital in its paired space has occupation less than one. Removing it gives the claim.
+
+For $q\ge5$ and $r\ge4$, only the rays with $q=5,7,\ldots,19$ need further treatment. We already know the sharp value by Theorem~\ref{allfive}. Hence the left side of \eqref{coneid} vanishes for any multipliers. We use eight additional identities in the format of chart 7, now with $r=4+z$ and $z\ge0$. The weights in \texttt{eq-rays.json} are in order of increasing $q$. Only $\beta_7,\beta_8$ need be positive, and both have positive constant terms and nonnegative coefficients in $z$. The bounds \eqref{conecompare} hold by Theorem~\ref{allfive} applied to $q-4,r+4$.
+
+Here are the details for shorter margins. In the orbit identity keep the same formal coordinates of margins $(4,4,15)$. At the actual degree $q$ a negative last diagonal gives a zero coordinate, and the comparison in these formal coordinates still holds before such terms are dropped. In the sector tests take the actual fixed $q$ from the start and use $r=14$ as reference. For each channel take the full list of Lemma~\ref{irrep20} for these margins, with $l=(j,k-j,0)$ in channel $-1$ and $l=(0,k-j,j)$ in channel $0$. Keep the same exchange subspace in channel $-1$. The first and second symmetric powers there have only fixed degrees. Multiply their harmonic formula by
+\[
+              (u+v+1)_{\underline k}(k!)^2u!\,v!.
+\]
+For channel $0$ the margins are $(q+r,4,q)$. The largest entry is always the first one and $v+h\le q+4$, so only $u,a_0$ change with $r$. With $X=a_0$, use the factor
+\[
+        (u+v+1)_{\underline k}(k!)^2X!\,(2(u-X))!\,v!.
+\]
+The same falling products as before apply in the first power. The second power has fixed degree.
+
+For the vector and column rules label the reference sector by $(c,u+15-q,v,h)$ in channel $-1$ and $(c,u,v+15-q,h)$ in channel $0$. Skip a zero matrix. For every other matrix with a stored vector in the first list of \texttt{four-cones.json}, use the initial segment of that vector of length equal to the matrix size. Check the null equation and the nonvanishing of its first coordinate as a polynomial before deletion. Use the chart 7 column rule and test every coefficient. For $\mathcal T$ repeat the two-sector check in Proposition~\ref{eq45} with these same labels. At $z=0$ the two indicated principal matrices for $L_0$ are positive definite, and the first coordinate of the common null vector has positive constant term and nonnegative coefficients. The program \texttt{verify\_odd4.py} checks these identities and the $1397$ coefficient matrices, $151$ for $q=5$ and $178$ for each remaining ray.
+
+Thus \eqref{trace45} holds, and the same argument removes the unique extra orbital. Permuting the two remaining degrees exchanges the roles of the input and the complemented output. The support argument of Corollary~\ref{mixed} gives purity in either order.
+\end{proof}
+
+\subsection{The fifth cut in even dimension and at odd particle number}
+
+\begin{theorem}\label{eq5all}
+Let $q,r\ge2$, with at least one of $q,r$ even. Write
+$a=\lfloor q/2\rfloor$, $b=\lfloor r/2\rfloor$. Then
+$D(5,q,r)=Y(2,a,b)$. All maximizing pairs are, up to phases and a common change of orthonormal basis,
+\[
+               x=v\wedge F_2,\qquad y=w\wedge F_a
+\]
+on $2+a+b$ pairs with the extra factors of Theorem~\ref{main}. Every maximizing $(5+q)$-particle state is pure and given by the normalized product.
+\end{theorem}
+
+\begin{proof}
+Take first $q$ odd and $r$ even. By Theorem~\ref{allfive} the value is known. We will show that some orbital has occupation one in the five-form $x$. The other input avoids it by maximality. Stripping that orbital then gives equality in the fourth-cut problem on one fewer orbital, and Corollary~\ref{odd4all} gives the classification.
+
+For $q=3$ the equality proof for optimal three-forms in \cite{GL} gives the pair directly. For $r=2$ put $2m=5+q+2$, so $m\ge5$. In a maximizing triple take the two-form in its normal pair basis and multiply it by $x$. Split $x$ by its singleton labels as in Lemma~\ref{cost}. If there are $j=1,3,5$ singletons, there are $l=(5-j)/2$ full input pairs on $m-j$ active sites. For a nonzero block Lemma~\ref{subset} bounds the squared norm of the multiplication map by
+\[
+        \frac{(l+1)(m-j-l)}{m-j}
+\]
+times the squared norm of the active part of the two-form. The value for $j=1$ is $3(m-3)/(m-1)$, strictly larger than $2(m-4)/(m-3)$ and $1$. Thus only $j=1$ contributes. The two-form vanishes at the blocked site and is uniform on all other sites by equality in Lemma~\ref{subset}. Both orientations at this one site multiply the same $F_2$, so $x$ has the required occupied orbital.
+
+For $q\ge15$, $r\ge4$ and $q+r\ge25$, apply Theorem~\ref{fivefour}. Its proof also applies when $q=13$ and $r\ge12$ using an additional pair of certificates for \eqref{bivocc} and \eqref{bivgap} in chart 7 with initial point $(13,12)$. In the original channel $13\ge p+5$, and in channels $0,1$ the lower bounds for $v+h$ are $q+1-h$ and $q-1-h$ when $p=4$, and $q-h$ when $p=5$. Thus the same reference sectors suffice, with all columns retained as on the other rays. The checks give $649$ and $950$ positive coefficient matrices, respectively.
+
+\head{Two comparisons at the sharp value.}
+It remains to treat the following sets, with the stated parities.
+\[
+\begin{array}{c|c}
+ q&r\\ \hline
+ 5,7,9,11&4\ \text{or}\ r\ge6\\
+ 13,15,17,19&4\le r\le23-q
+\end{array}
+\]
+In each case either $5+q\le18$ or $5+q+r\le28$. Hence the ninth cut at particle number $5+q$ is known. This allows us to use the two comparisons of Section~\ref{eighteen} simultaneously.
+
+Use the seven moments $g_i,h_i$ and the numbers $T,U$ from \eqref{occup20}, with last diagonal $q-4$ in $N_*$. Put
+\[
+\begin{aligned}
+ A&=(q+1)(q+3)(r+2)(r+4), & B&=8(q+r+1)(q+r+3),\\
+ X&=(q-1)(q-3)(r+6)(r+8), & H&=48(q+r-3)(q+r-1).
+\end{aligned}
+\]
+At a maximizing pair $F=A/B$ and $h_i=Fg_i$. Define
+\[
+ V=\sum_j\|(a_jx)\wedge x\|^2=5g_0-3g_1+g_2,\qquad
+ Z=\sum_j\|x\wedge a(a_jx)y\|^2 .
+\]
+The formula for $V$ follows from Lemma~\ref{oneleft}, since complementary reductions of $x$ have equal purities. We have
+\begin{equation}\label{twocontacts}
+                      XV-HT\ge0,\qquad XT-BZ\ge0.
+\end{equation}
+Indeed, the first comparison is \eqref{double18} since $U_0/V_0=X/H$ for $p=5$. For the second, $D(5,q-4,r+4)=X/B$ by Theorem~\ref{allfive}, and the sum of the squared norms before multiplication by $x$ is $T$.
+
+To read $Z$ from $P$, take $d_0=1$ in \eqref{short18}. The first selected output keeps one particle of $x$ and the second contains $(a_jx)\wedge *y$ at index $j$. Contracting the latter with $x$ gives the Hodge dual of the product in $Z$ up to a phase. Thus
+\[
+               Z=-\sum_{N_{11}=0} N_{00}[D^N]P_2 .
+\]
+Here $P_2$ denotes the polynomial with the last color complemented. In this sum only $N_{00}\ge1$ matters, so the two off-diagonal entries in the last row sum to at most nine, even at $r=4$. The coefficient rule is independent of $r$ throughout this range.
+
+For each row of the table we use two identities of the form
+\begin{align}
+ \sum_{i=0}^6 b_i(Ag_i-Bh_i)
+   &=\sum_{c\in\{-1,2,0\}}L_c(P)+b_7(XV-HT)+b_8(XT-BZ)\notag\\
+   &\quad+b_9(T-U)+b_{10}(BT-Xg_0).\label{twoidentities}
+\end{align}
+In each identity $b_7,b_8,b_9$ are strictly positive. The signs of $b_{10}$ are opposite. All three functionals are nonnegative on the inputs under consideration. Since $g_0=1$ and $T\ge U$, the two identities first give $BT=X$ and then $T=U$. In particular $T>0$. In a natural basis of $x$,
+\[
+                  0=T-U=\sum_j(1-\mu_j)\|a(a_jx)y\|^2 .
+\]
+A nonzero summand of $T$ therefore supplies the required occupied orbital.
+
+\head{Verification of \eqref{twoidentities}.}
+The file \texttt{fifth-equality.json} gives the two identities at fourteen points and on four rays. The rows are coefficients in increasing powers of $r$, with constant rows at the points. Key $8$ lists the eleven multipliers. For channels $-1,2$ use the lexicographically least representatives under the signed swaps and transpose, omitting orbits with conflicting signs. Channel $0$ uses transpose representatives. All three lists use the actual margins $(5,5,q)$. As in Section~\ref{harmonic20}, the functional reads the real coefficient at each representative. The identity test uses the full-contraction deletions.
+
+Apply Lemma~\ref{irrep20} at fixed $q$ with reference $r=14$. In the original channel take the columns and scaling of Corollary~\ref{odd4all} with both repeated degrees now five. For channels $2,0$ the margins are $(5,5,5+r)$ and $(q+r,5,q)$. Use $l=(j,k-j,0)$ and $l=(0,k-j,j)$, respectively. Only $u,a_c$ shift by $r-14$, and the scaling is that of channel $0$ in Corollary~\ref{odd4all} with $X$ there replaced by $a_c$. At $r=4$ omit sectors with $u<0$ or $u+v+h>5+q+r$. These lists are exhaustive since the other two margins together exceed the distinguished one by at most one in the complemented channels, as in Section~\ref{reduction5}.
+
+In channels $-1,2$ use the exchange columns of Section~\ref{reduction5} and in channel $2$ make its endpoint deletion when $h=0$, $v\le5$. In channel $0$ delete $e_k$ when $v=q-2h$ and $k+h=5$. Indeed here $a_2=h$, $b_0=b_2=0$, and $\xi_2=h+j$. Only $j=k$ survives $E_{02}^5$, with nonzero harmonic image as before. All other columns in channel $0$ are retained.
+
+For each resulting real symmetric matrix $M$ compute $\det(I+tM)$ by Newton's identities. At a point every coefficient is nonnegative. On the rays every coefficient is a polynomial in $r-6$ with nonnegative coefficients. Hence this determinant is positive for $t>0$, excluding a negative eigenvalue. The program \texttt{verify\_fifth\_equality.py} checks all $36$ identities, the multiplier signs and the $3104$ nonzero coefficients of positive $t$-degree from $2036$ nonzero matrices. It also checks the additional chart at $q=13$.
+
+\head{Other parities and mixed states.}
+Interchanging $q,r$ in a maximizing triple exchanges the input and the complemented output. If both are even, extend the $q$-form by one new orbital. The upper bound for $D(5,q+1,r)$ equals the paired lower bound for $D(5,q,r)$. At equality the new orbital must be the unique filled line of the extended factor, so removing it gives the stated classification. Finally, in every case the support argument of Corollary~\ref{mixed} applies. The five-form determines the filled line and the paired space, and the remaining space has dimension at most one. Thus every maximizing state is pure.
+\end{proof}
+
+
+
+\section{The seventh cut at twenty particles}\label{seventh20}
+
+\begin{theorem}\label{thmseven13}
+For every even $r\ge0$,
+\[
+ D(7,13,r)=D(6,13,r)=D(7,12,r)=D(6,12,r)
+   =84\,\frac{(r+2)(r+4)(r+6)}{(r+14)(r+16)(r+18)} .
+\]
+In particular, this gives the sharp bounds at $K=7,13$ for twenty particles in any even dimension.
+\end{theorem}
+
+The first comparison in Lemma~\ref{oneleft} usually leads to a new cut at the same particle number. At $p=7$, $q=13$ it interchanges the two inputs, so it costs no additional hypothesis. The second comparison uses only the middle cut at fourteen particles. This gives a proof without any information about the other new cuts at twenty particles.
+
+\begin{proof}
+It suffices to treat $D(7,13,r)$. Each of the other products embeds isometrically into this problem by adjoining a new orbital to each input of even degree, using different orbitals if both degrees are even. The paired lower bounds agree. Through $r=8$ the value follows from the results through 28 orbitals. Take $r\ge10$. Put
+\[
+\begin{aligned}
+ A&=14\cdot16\cdot18(r+2)(r+4)(r+6),\\
+ B&=48(r+14)(r+16)(r+18),\\
+ X&=8\cdot10\cdot12(r+8)(r+10)(r+12).
+\end{aligned}
+\]
+Write $F=D(7,13,r)$, so $F\ge A/B$, and choose maximizing inputs $x,y$. For their color polynomial $P$ on the three inputs $x,x,y$ use the moments of \eqref{stationlist}, now in the order
+\[
+  (g_0,\ldots,g_9)=(g_{1,0},\ldots,g_{1,3},g_{2,1},\ldots,g_{2,6}),
+ \qquad h_i=Fg_i.
+\]
+Use $T=g_9$ and $U$ as in \eqref{occup20}, replacing $N_*$ by the table whose rows are $(0,1,6)$, $(1,6,0)$ and $(6,0,7)$. In particular
+\[
+ T=\sum_j\|a(a_jx)y\|^2,\qquad
+ U=-[D^{N_*}]P,\qquad T\ge U
+\]
+by the same computation in a natural orbital basis of $x$. Define
+\[
+ V=\sum_j\|(a_jx)\wedge x\|^2=7g_0-5g_1+3g_2-g_3,\qquad
+ Z=\sum_j\|x\wedge a(a_jx)y\|^2.
+\]
+Complementary reductions of $x$ have equal purities, giving the displayed formula for $V$ from Lemma~\ref{oneleft}. That lemma and Theorem~\ref{fourteentheorem} give
+\begin{equation}\label{seventhcomparisons}
+                    V-T\ge0,\qquad XT-BZ\ge0 .
+\end{equation}
+Indeed $D(13,7,r)=F$ and $D(7,7,r+6)=X/B$.
+
+The coefficient rule for $Z$ simplifies in the original variables:
+\[
+ Z=-\sum_{N_{11}=0}N_{00}[D^N]P_2
+   =\sum_{\substack{N_{00}=1\\ N_{01}=N_{10}=0}}[D^N]P .
+\]
+The first identity is the same complemented contraction as in \eqref{twocontacts}. To get the second, set all entries equal to one except $D_{11}=0$, $D_{00}=1+s$, and take the negative coefficient of $s$ in $P_2$. By \eqref{colorcross} the upper left block of the argument of $P$ is $\operatorname{diag}(s,-1)$. The sign before the outer minus is $(-1)^{N_{11}+N_{20}+N_{21}}=-1$ on the selected tables.
+
+\head{Additional nonnegative combinations of moments.}
+For $d=7,13$ form the matrix with indices $0\le i,j\le7$
+\[
+ C(d)_{ij}=\sum_{s=0}^i(-1)^s
+        \binom{7-j}{s}\binom{d-j}{s}\binom{j}{i-s}.
+\]
+Then $C(d)^{-1}G$ is entrywise nonnegative for
+$G_i=g_{1,i}$ if $d=7$, or $G_i=g_{2,i}$ if $d=13$. Indeed apply the two-color representation to the two inputs of degrees $7,d$. On the matrix with first row $(1,1)$ and second row $(t,1)$ the polynomial is $\sum_i(-1)^iG_it^i$. In the summand
+$\det^j\otimes\operatorname{Sym}^{7+d-2j}$ the given weight is a line. Its diagonal coefficient equals
+\[
+ (1-t)^j\sum_s\binom{7-j}{s}\binom{d-j}{s}t^s .
+\]
+Thus the coordinates of $C(d)^{-1}G$ are the squared projection norms. The distinct orders at $t=1$ prove invertibility.
+
+Use rows $7,5,3,1$ of the inverse for $d=7$ and rows $7,6,\ldots,0$ for $d=13$, each scaled to a primitive integer row by a positive factor. In the first case replace $G_i$ by $g_{\min(i,7-i)}$. In the second take $G_0=g_0$, $G_i=g_{3+i}$ for $1\le i\le6$ and $G_7=0$ by $a(x)y=0$. Denote the resulting twelve rows of length ten by $R_j$.
+
+\head{Certificate identity.}
+Use the channels and real coefficients of Section~\ref{reduction5}, now with margins $(7,7,13)$ and the signed orbits for odd repeated degree seven. The certificate gives $25$ nonnegative multipliers $b_0,\ldots,b_{24}$, with $b_0>0$. Set
+\[
+ (\lambda_0,\ldots,\lambda_9)
+    =(b_0,\ldots,b_9)+\sum_{j=0}^{11}b_{13+j}R_j .
+\]
+The checked identity is
+\begin{align}
+ \sum_{i=0}^9 \lambda_i(Ag_i-Bh_i)
+   &=\sum_{c\in\{-1,2,0\}}L_c(P)
+       +b_{10}(V-T)+b_{11}(XT-BZ)\notag\\
+   &\qquad +b_{12}(T-U).\label{seventhidentity}
+\end{align}
+Every term on the right is nonnegative. The left side is $(A-BF)\sum_i\lambda_i g_i$, and the last sum is at least $b_0$ since $g_0=1$. Hence $F=A/B$.
+
+\head{Verification.}
+The file \texttt{seventh-13.json} has separate entries for $r=10,12,\ldots,38$ and one entry for $r\ge40$. The rows in each array multiply increasing powers of $r$. The key $8$ supplies the multipliers. The keys $-1,2,0$ supply the functionals with exactly the ordering and normalization in the proof of Theorem~\ref{eq5all}. Delete full contractions at the four positions linking a repeated input to the last one, since $a(x)y=0$. The identity holds on every remaining signed orbit.
+
+Use the columns and harmonic scaling from that proof with repeated degree seven, $q=13$ and reference $r=14$. In the complemented channels the distinguished margin exceeds the sum of the others by $r-7$, so the same labels apply throughout. In channel $2$ delete the exchange endpoint for $h=0$, $v\le7$, and in channel $0$ delete $e_k$ for $v=13-2h$, $k+h=7$. These are the same transfer conditions, with seven applications of the transfer operator. In channel $-1$ the margins are fixed and their sum is at most the ambient dimension.
+
+The program \texttt{verify\_seventh\_13.py} checks the $16$ identities and the signs. It tests the coefficients of $\det(I+tM)$ as in Theorem~\ref{eq5all}. On the ray the coefficients in $t$ are expanded in $r-40$. All resulting coefficients are nonnegative. There are $1968$ nonzero matrices and $3824$ nonzero coefficients of positive $t$-degree.
+\end{proof}
+
+\section{All cuts through twenty particles}\label{all20}
+
+\begin{theorem}\label{nine11}
+For every even $r\ge0$,
+\[
+\begin{aligned}
+ D(9,11,r)&=D(8,11,r)=D(9,10,r)=D(8,10,r)\\
+   &=126\,\frac{(r+2)(r+4)(r+6)(r+8)}
+                  {(r+12)(r+14)(r+16)(r+18)} .
+\end{aligned}
+\]
+\end{theorem}
+
+At the ninth cut both comparisons lead to the third cut, one at the original particle number and one at a smaller particle number. A single complemented channel suffices to complete the argument.
+
+\begin{proof}
+Once again it suffices to treat the first triple, and the results through 28 orbitals cover $r\le8$. Let $r\ge10$ and write
+\[
+\begin{aligned}
+ A&=126(r+2)(r+4)(r+6)(r+8),\\
+ B&=(r+12)(r+14)(r+16)(r+18),\\
+ C&=14(r+4)(r+6)(r+8),\\
+ D_0&=(r+12)(r+14)(r+16),\qquad X=5(r+10).
+\end{aligned}
+\]
+Choose a maximizing pair $x,y$ and put $F=D(9,11,r)\ge A/B$. Use $P$ on $x,x,y$ and the moments
+\[
+ (g_0,\ldots,g_{12})=(g_{1,0},\ldots,g_{1,4},g_{2,1},\ldots,g_{2,8}),
+ \qquad h_i=Fg_i .
+\]
+Take $T,U,V,Z$ as in Section~\ref{seventh20} with the new degrees. In particular $T=g_{12}$, the table for $U$ has rows $(0,1,8)$, $(1,8,0)$ and $(8,0,3)$, and
+\[
+ V=9g_0-7g_1+5g_2-3g_3+g_4,\qquad
+ Z=\sum_{\substack{N_{00}=1\\N_{01}=N_{10}=0}}[D^N]P .
+\]
+The argument for $Z$ is unchanged, since $N_{11}+N_{20}+N_{21}=17$ on these tables.
+
+The third-cut bound of \cite{GL} gives
+\[
+ D(17,3,r)=\frac{9(r+2)}{r+18}=\frac AB\frac{D_0}C,
+ \qquad D(9,3,r+8)=\frac X{r+18}.
+\]
+By the proof of Lemma~\ref{oneleft}, $FT\le D(17,3,r)V$. Multiplication by $x$ on the three-forms $a(a_jx)y$ gives $Z\le D(9,3,r+8)T$. We obtain
+\[
+          D_0 V-CT\ge0,\qquad XT-(r+18)Z\ge0.
+\]
+The identity in \texttt{ninth-11.json} is
+\begin{align}
+ \sum_{i=0}^{12}b_i(Ag_i-Bh_i)
+   &=L_0(P)+b_{13}(D_0V-CT)\notag\\
+   &\qquad +b_{14}\bigl(XT-(r+18)Z\bigr)+b_{15}(T-U).
+ \label{ninthidentity}
+\end{align}
+All $b_i$ are nonnegative with $b_0>0$. Since $L_0(P)\ge0$, $T\ge U$, $g_0=1$ and all moments $g_i$ are nonnegative, we get $F=A/B$.
+
+The verification uses the same fifteen points and the same ray as in Section~\ref{seventh20}. Entries under key $8$ give the sixteen multipliers. Entries under key $0$ give the functional on transpose representatives for margins $(9,9,11)$. Each list is in ascending powers of $r$. The test uses the signed orbits with full contractions deleted. In the complemented channel the margins are $(11+r,9,11)$ and $11+r\ge9+11$. Use the same harmonic formula at reference $r=14$, now deleting $e_k$ for $v=11-2h$, $k+h=9$, by the transfer condition $E_{02}^9=0$ on the input. The program \texttt{verify\_ninth\_11.py} checks the $16$ identities and all signs, including the $3792$ nonzero determinant coefficients of positive degree from $1152$ nonzero matrices.
+\end{proof}
+
+\begin{corollary}\label{through20}
+Yang's bound is sharp at every cut for even particle number $N\le20$ in every even dimension. It is also sharp at every cut for odd particle number $N\le19$ in every odd dimension.
+\end{corollary}
+\begin{proof}
+In even dimension, the even cuts for even $N$ follow from Zhang and Cui \cite{full32}. For the odd cuts it remains after Theorem~\ref{t18} and the earlier results to take $N=20$. By symmetry the smaller degree is one of $1,3,5,7,9$. Apply the one-particle bound, the third-cut theorem of \cite{GL}, and Theorems~\ref{allfive}, \ref{thmseven13} and \ref{nine11}, respectively.
+
+If $M,N$ are both odd and $N\le19$, one of the input degrees $K,N-K$ is even. Adjoin one new orbital to that input, leaving the other input unchanged. Both counts increase by one while the product norm and the three integer parts of the half-degrees are unchanged. This proves the upper bound. The paired examples attain it.
+\end{proof}
+
+\section{The third cut with three odd degrees}\label{thirdodd}
+
+\begin{theorem}\label{allthree}
+For every $q,r\ge0$, write $a=\lfloor q/2\rfloor$ and $b=\lfloor r/2\rfloor$. Then
+\[
+                  D(3,q,r)=\frac{(a+1)(b+1)}{a+b+1}.
+\]
+If $q,r\ge2$, the maximizing pairs and the maximizing mixed states are precisely those of Theorem~\ref{main} and Corollary~\ref{mixed} with $k=1$, without a size condition.
+\end{theorem}
+
+Gallardo Loya \cite{GL} proves the value when at least one of $q,r$ is even and singles out the remaining parity class, starting with $(3,3,3)$ and $(3,3,5)$. For three odd degrees the paired example has an extra empty orbital in the normalized output. Here the two terms of Lemma~\ref{residualtest} alone give a poor estimate at small degrees. We keep the loss in the first inequality of that lemma and relate it to the gain in the second. A further constraint couples two multiplication operators on the same input. Both refinements apply to arbitrary degrees.
+
+\subsection{Two inequalities for a residual form}
+
+\begin{lemma}\label{resgain}
+Use the setting and notation of Lemma~\ref{residualtest} with $0<\mu<1$. Put
+\[
+ X=\|\omega\wedge t\|^2,\qquad V=\|\theta\wedge t\|^2,\qquad
+ Z=\|a(\theta)(\omega\wedge t)\|^2.
+\]
+Then
+\begin{equation}\label{resgainineq}
+          \frac{V}{F}+\frac{Z}{F^2}
+          \ge 1+\frac{2\mu}{\epsilon}\left(1-\frac{X}{F}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Recall $W=x\wedge y/\sqrt F=e\wedge s+z$, $n=\|z\|^2$, $l+n=\epsilon$ and $D=L_\theta$ on degree $q-1$ in $e^\perp$. Set
+\[
+ u_0=s/\sqrt{1-n},\qquad P=DD^*/F,\qquad
+ b_j=\langle u_0,P^j u_0\rangle,\qquad c=\frac{1-n}{\mu(1-l)}.
+\]
+Here $0\le P\le I$. Substitution for $u$ in the two equations for the components containing $e$ gives
+\[
+ l=\epsilon(1-n)b_1,\qquad
+ \omega\wedge t=\sqrt{Fc}\,(I-\epsilon P)u_0 .
+\]
+Consequently
+\[
+ \frac{X}{F}=c(1-2\epsilon b_1+\epsilon^2 b_2),\qquad
+ \frac{Z}{F^2}=c(b_1-2\epsilon b_2+\epsilon^2 b_3).
+\]
+Since $1=c(1-2\epsilon b_1+\epsilon^2 b_1)$ and
+$1-V/F=1-n/(\epsilon(1-l))=c\mu^2b_1$, subtraction yields
+\[
+ \frac{V}{F}+\frac{Z}{F^2}-1-\frac{2\mu}{\epsilon}
+    \left(1-\frac XF\right)
+       = c\epsilon^2\langle u_0,P(I-P)^2u_0\rangle\ge0 .
+ \qedhere
+\]
+\end{proof}
+
+For unit forms $\omega,\theta,t$ define
+\[
+ C=\Rea\langle L_\omega^* L_\omega t,L_\theta^* L_\theta t\rangle .
+\]
+Suppose the squared norms of both multiplication maps on the degree of $t$ are bounded by $Y>0$. With $d_0=1-X/Y$ we have for every $\rho>0$
+\begin{equation}\label{rescov}
+ \frac C{Y^2}-\frac VY+
+       \left(\frac12+\frac1{4\rho}\right)d_0+\frac{\rho}{4}\ \ge\ 0.
+\end{equation}
+Indeed $A_0=L_\omega^* L_\omega/Y$ and $B_0=L_\theta^* L_\theta/Y$ are positive contractions. Thus $\|(I-A_0)t\|\le\sqrt{d_0}$ and $\|(B_0-I/2)t\|\le1/2$. Subtracting $V/Y$ from $C/Y^2$ gives at least $-d_0/2-\sqrt{d_0}/2$. Use $2\rho\sqrt{d_0}\le d_0+\rho^2$.
+
+The quantity $C$ has a particularly simple three-color expansion on $(\omega,\theta,t)$. It is the sum of the real coefficients for which $N_{01}=0$. To see this, denote by $J_{i2}$ the identity matrix with its $i,2$ principal block replaced by ones. The action of $J_{i2}$ compressed to the given weight is the Gram operator of merging colors $i,2$, as in \eqref{stationlist}. In the product $J_{12}J_{02}$ the intermediate weight is forced to be the original one. The first map preserves the number in color one, and the last preserves that in color zero. With the spectator factors contracted, the product of the two compressed maps gives the stated inner product up to conjugation. The product matrix has all entries one except for its zero at $(0,1)$.
+
+\subsection{Proof at the third cut}
+
+We first record the needed two-form equality case. Let $q=2a+1$, $r=2b+1$ with $a,b\ge1$, and put
+\[
+ Y=\frac{(q+1)(r+1)}{2(q+r)}=\frac{(a+1)(b+1)}{a+b+1}.
+\]
+In a skew normal basis for the two-form on $2+q+r$ orbitals there are $a+b+2$ sites. A block of the input with $2j+1$ singletons has $a-j$ full pairs on $a+b+1-2j$ active sites. By Lemma~\ref{subset} the squared norm of multiplication on every nonzero block is bounded by
+\[
+  Y(1,a-j,b-j)=1+\frac{(a-j)(b-j)}{a+b+1-2j}
+\]
+times the squared norm of the active part of the two-form. This is strictly less than $Y$ for $j>0$. Thus $D(2,q,r)=Y$, and equality requires a single blocked site and a uniform two-form on all the other sites. Its unique zero site fixes the blocked plane. Both orientations there multiply the same $F_a$ by equality in Lemma~\ref{subset}.
+
+\begin{proposition}\label{twotests3}
+For odd $3\le q\le r$ set
+\[
+\begin{array}{c|ccc}
+     &\alpha&\delta&\beta\\ \hline
+ q=3 &19/25&981/1000&63/10\\
+ q\ge5&11/15&975/1000&11/2
+\end{array}
+\]
+Every maximizing pair of degrees $3,q$ on $3+q+r$ orbitals has a natural occupation greater than $\alpha$ in the three-form. On $2+q+r$ orbitals, take unit forms $(\omega,\theta,t)$ of degrees $(2,3,q)$ with $a(\omega)\theta=0$. For $q=3$ require also $\langle\theta,t\rangle=0$. If $X\ge\delta Y$, then
+\begin{equation}\label{stronggap}
+               \frac VY+\frac Z{Y^2}
+                     \le\frac{997}{1000}+\beta(1-X/Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{allthree} from Proposition~\ref{twotests3}]
+If a remaining degree is zero or one, duality or the one-particle bound gives one. For $q,r\ge2$ with opposite parities use the value and equality argument for the third cut in \cite{GL}. When both are even, extend the $q$-form by a new orbital. The upper bound is unchanged, and at equality the new orbital is the unique filled line of the extended factor. This also proves the classification for two even degrees.
+
+By symmetry take $3\le q\le r$ both odd. In a maximizing pair $x,y$ put $F=\|x\wedge y\|^2\ge Y$. For $q=3$ we make a preliminary rotation. Since $x\wedge x=0$, maximality gives $x\perp y$. A unitary change of the pair preserves the product up to phase. Among unit vectors in their span choose $x$ with largest possible top natural occupation, and take $y$ to be the orthogonal companion. If $e$ is a top natural orbital of this $x$, then $x$ maximizes $\|a(e)x\|^2$ on that span, so
+$\langle a(e)x,a(e)y\rangle=0$. In the decomposition of Lemma~\ref{residualtest}, $x\perp y$ now gives $\theta\perp t$ whenever the remainder is present.
+
+For all $q$ let $\mu$ be the largest occupation of $x$. By the proposition $\mu>\alpha$. If $\mu<1$, \eqref{wtest} yields $X\ge\delta Y$, since $(1-\alpha)^2/(4\alpha)\le1-\delta$. The two-form bound gives $X\le Y$. As $2\mu/(1-\mu)>\beta$, Lemma~\ref{resgain} implies
+\[
+ \frac VY+\frac Z{Y^2}\ge 1+\beta(1-X/Y),
+\]
+contrary to \eqref{stronggap}. Hence $x=e\wedge\omega$ and $y$ avoids $e$. The two-form result gives $F=Y$ and the common paired basis, with distinct orthogonal singleton lines in the three factors of the volume product. If we rotated two three-forms, undoing the rotation simply rotates their singleton lines. Corollary~\ref{mixed} applies by the same support argument.
+\end{proof}
+
+\subsection{Exact verification of the two tests}
+
+\begin{proof}[Proof of Proposition~\ref{twotests3}]
+For the occupation test use $(x,x,y)$ with the four moments of \eqref{stationlist} in order $(1,0),(1,1),(2,1),(2,2)$. Put $T=g_{2,2}$ in the two-index notation and
+\[
+         U=-[D^{N_*}]P,\qquad N_*=
+           \begin{pmatrix}0&1&2\\1&2&0\\2&0&q-2\end{pmatrix}.
+\]
+As in \eqref{occup20}, $T$ is a sum of squared norms of contractions by $a_jx$ and $U$ is the same sum weighted by the respective natural occupations. For the second test use $(\omega,\theta,t)$ and the rules of \eqref{gap20}, replacing $4,5$ by $2,3$. In \eqref{rescov} take $\rho=7/50$. Its two norm hypotheses hold by the two-form bound and $D(3,q,r-1)=Y$ from \cite{GL}. Denote the left side of \eqref{rescov} by $H$.
+
+After a common positive scaling in each case, we express the following quantities as sums of nonnegative channel functionals.
+\begin{align}
+ &-\frac1{10000}+\frac{U-\alpha T}{Y}
+     +\sum_{i=0}^3 \left(b_i+\frac{b_{i+4}}Y\right)
+                  (g_i-h_i/Y),\label{occ3id}\\
+ &\frac{997}{1000}+\beta d_0-\frac VY-\frac Z{Y^2}
+          +b_0(\delta-X/Y)-b_1d_0-b_2 H .\label{gap3id}
+\end{align}
+All $b_i$ are nonnegative. The first expression forces $U>\alpha T$ by \eqref{stationlist}, and the second gives \eqref{stronggap}. We detail the polynomial verification so that the full range of integer parameters is explicit.
+
+Use respectively $p=3,2$ in the margins $(p,3,q)$ with $p+q+r$ orbitals. For $p=3$ use the channels $-1,2,0$ and the signed orbits with full contractions deleted as in \eqref{occup20}. For $p=2$ use $-1,2,1,0$ and the transpose orbits, deleting $N_{01}=2$ or $N_{10}=2$ by $a(\omega)\theta=0$. When $q=3$ also delete $N_{12}=3$ or $N_{21}=3$ by orthogonality. Set $A=(q+1)(r+1)$, $B=2(q+r)$ and write $A_*,B_*$ for the initial values in each chart. The common scaling is $(A/A_*)^2$. The charts, with $z,w\ge0$, are
+\[
+\begin{array}{c|cc|rr}
+\text{chart}&q&r &p=3&p=2\\ \hline
+0&3&3&36&40\\
+7&3&5+8z&160&176\\
+7&5&5+8z&212&220\\
+4&7+8z&7+8z+8w&1411&1304
+\end{array}
+\]
+The last two columns count positive coefficient matrices. At a point each functional is constant and on a ray its rows multiply $1,z,z^2$. In chart 4 the rows multiply
+\[
+       (A/A_*)^2,\quad AB/(A_*B_*),\quad
+       (B/B_*)^2,\quad w A/A_*,\quad w B/B_* .
+\]
+In \texttt{third-odd.json} divide \texttt{weights} by \texttt{scale} to obtain the $b_i$ in order, separately for each identity. Divide \texttt{forms} by \texttt{denominator} for the channel functionals on transpose representatives. The program checks each identity as a polynomial on every indicated orbit.
+
+In chart 4 use the reference $q=r=9$ and the entry formula and column choices of Section~\ref{reduction5}, with $p,3$ replacing the first two degrees. All columns are retained. The shifts are $q-9,r-9$ in place of $q-15,r-14$. In channels $0,1$ the lower bounds for $v+h$ are $q+3-p-h$ and $q+p-3-h$, at least the respective small margins $3,p$. In all channels the largest margin is at least the sum of the other two. Thus the sector rules and polynomial scaling apply without exceptions. In channels $0,1$ multiply column $j$ by $q^{i_j}$ before taking coefficients, with the nonnegative exponents given by \texttt{levels} at each reference $(c,u,v,h)$.
+
+For the point and rays take the actual fixed $q$ and reference $r=9$. Use all columns of the same form. In channel $-1$ the margins and the sector list are fixed since $r\ge3$. Use the positive scaling
+$(u+v+1)_{\underline k}(k!)^2u!\,v!$. In a complemented channel the largest margin is the complemented one, at least the sum of the others. Only $u$ and $a_c$ shift by $r-9$. With $X_0=a_c$ use the scaling
+\[
+ (u+v+1)_{\underline k}(k!)^2 X_0!\,(2(u-X_0))!\,v!.
+\]
+Here the cofactor power is fixed and the first power uses the same falling products as in Section~\ref{reduction5}. As before, off-diagonal data requiring a negative original diagonal have functional value zero.
+
+The program \texttt{verify\_third\_odd.py} checks the eight polynomial identities and all $3559$ coefficient matrices by integer arithmetic, deleting zero rows and their columns before positive pivot tests. Lemma~\ref{irrep20} now proves the two inequalities.
+\end{proof}
+
 \head{Combined ranges.}
-Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16}, \ref{t26}, \ref{t18} and \ref{t28}, together with the results of Kuprel \cite{Kuprel}, give the conjectured maximum for even $N,M$ whenever $N\le18$ or $M\le28$. The paired states attain it throughout this range. The classification of maximizers in Section~\ref{eqcases} uses the size hypothesis \eqref{range}.
+For even $N,M$ the value is now sharp at every cut if $N\le20$ or $M\le28$. Indeed use Corollary~\ref{through20} for the particle bound and Theorems~\ref{t24}, \ref{t26}, \ref{t28} with \cite{Kuprel} for the dimension bound. For these parities, even with no size bound on $N,M$, we have the value whenever $\min(K,N-K)\le6$. This uses Theorem~\ref{allfive} and the known smaller cuts. If one of $p,q,r$ is three we have the value in every parity by Theorem~\ref{allthree}.
 
 If exactly one of the three degrees $p,q,r$ is odd, say $p$, then
 \[
        D(p,q,r)\le D(p,q+1,r).
 \]
-Indeed we can append one new orbital to the second factor without changing the product norm. Since $q$ is even, the proposed value does not change. Hence by interchanging $q$ and $r$ if needed, we also obtain the sharp value for these triples whenever $p+q+r\le27$ or $p+\min(q,r)\le17$.
+Adjoining one orbital to the second factor preserves both the product norm and the conjectured value. Interchanging $q,r$ if necessary gives the sharp value when $p+q+r\le27$ or $p+\min(q,r)\le19$. In particular the dimension statement holds for all odd $N,M$ with $M\le27$. The paired states attain each of the displayed bounds. For the scope of the equality classifications see Section~\ref{eqcases}, Theorems~\ref{allfive}, \ref{eq5all}, \ref{allthree} and Corollary~\ref{odd4all}.
 
 \head{Scope of verification.}
-We retain the Lean files and verification from version 2.0. They verify 28 supporting statements, including the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the two stability theorems and the classification are proved in the text. Separate finite checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The proofs of Theorems~\ref{fourteentheorem}, \ref{t24}, \ref{t16}, \ref{t26}, \ref{t18} and \ref{t28} use integer certificates, checked by the accompanying programs. The verification guide describes each calculation.
+The Lean files retained from version 2.0 verify 28 supporting statements. They include the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the stability theorems and the classifications are proved in the text. Separate checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The exact certificates in Sections~\ref{fourteen}--\ref{thirdodd} are verified by the accompanying programs. They establish polynomial identities and positivity in the stated coordinates. The representation arguments, reductions, parameter coverage and deductions from the certificates are mathematical proofs in the paper. The verification guide records the inputs and checks for each part.
 
-\Needspace{10\baselineskip}
+\Needspace{9\baselineskip}
 \section*{Acknowledgment}
-I asked Astra, an AI assistant from OpenAI, to use the subsequent results listed in B26 to pursue the full conjecture. This led to the transfer estimates for odd degrees and to the extensions through eighteen particles and 28 orbitals. I thank Astra for selecting the original problem, developing and checking the proofs, and preparing the manuscripts, Lean files, certificates and verification programs.
+I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. I thank Astra for selecting the original problem, developing and checking the arguments, and preparing the manuscript, Lean files, certificates and verification programs.
 
 \begingroup\fontsize{11bp}{15bp}\selectfont
 \begin{thebibliography}{10}
@@ -1540,7 +2555,7 @@ Comm. Math. Phys. \textbf{344} (2016), 655--671.
 
 \bibitem{GL} D. Gallardo Loya,
 \href{https://github.com/DGallardoL/yang-conjecture/tree/d466d89e772fe32de65916fec4bd70261febaaca}{\emph{Yang's conjecture for three- and four-particle reduced density matrices}},
-preprint, 22 December 2026, Section 3.
+preprint, 22 December 2026, Sections 3, 9 and 11.
 
 \bibitem{Kuprel} B. Kuprel,
 \href{https://github.com/Kuprel/oqm-b26/tree/a217db4d8600002361676c1fa807b57dbf223470}{\emph{Sharp bounds for fermionic reduced density matrices}},
@@ -1561,6 +2576,9 @@ version 2.0, 27 December 2026, Sections 1--13.
 \href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0}{\emph{Explicit thresholds for Yang's eigenvalue conjecture in all parities}},
 version 3.0, 27 December 2026, Sections 14--16.
 
+\bibitem{Nie4} Z. Nie,
+\href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0}{\emph{Explicit thresholds for Yang's eigenvalue conjecture in all parities}},
+version 4.0, 27 December 2026, Sections 17--18.
 \bibitem{B26} Open Quantum Problems,
 \href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}}, problem B26, accessed 27 December 2026.
 
@@ -1588,6 +2606,9 @@ Rev. Mod. Phys. \textbf{34} (1962), 694--704.
 \href{https://doi.org/10.1063/1.1703969}{\emph{Some properties of the reduced density matrix}},
 J. Math. Phys. \textbf{4} (1963), 418--419.
 
+\bibitem{fourall} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/bc4d9fa602a7c002111dcf5a1102b37c52a7b442/fourall.pdf}{\emph{Yang pairing for the four-particle reduction in every even dimension}},
+Physics Commons PC-90157, December 2026.
 \bibitem{wide} X. Zhang and Z. Cui,
 \href{https://github.com/DelicateNorman/pc-90157/blob/e2aef8f1311c460fffc152d6cd291b450091ac30/wide.pdf}{\emph{An exact regime for Yang pairing at arbitrary even cut order}},
 Physics Commons PC-90157, December 2026, sections on two trace vectors, transfers, and normalized rows.
@@ -1596,6 +2617,24 @@ Physics Commons PC-90157, December 2026, sections on two trace vectors, transfer
 \href{https://github.com/DelicateNorman/pc-90157/blob/bc4d9fa602a7c002111dcf5a1102b37c52a7b442/midpoint.pdf}{\emph{Yang pairing at arbitrary cut order via a midpoint identity}},
 Physics Commons PC-90157, December 2026. See also
 \href{https://github.com/DelicateNorman/pc-90157/tree/69b328dfac12e129e17d334172291800ebecc549}{subsequent notes through 70 orbitals}.
+\bibitem{spectrum} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/761682f3b677972d21c1e099abc81a6381790516/spectrum.pdf}{\emph{The six-particle Yang bound in every even dimension}},
+Physics Commons PC-90157, December 2026.
+\bibitem{ridge} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/771109cb12510716a6cbc2b50a2a3e983c42c412/ridge.pdf}{\emph{Rigidity of Yang pairing at six particles and beyond}},
+Physics Commons PC-90157, December 2026, Theorem 1.
+\bibitem{stencil} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/d71e2ec1d287b89ae5b47cf61ca48e0a488e4424/stencil.pdf}{\emph{An exact Yang pairing bound at threshold two in every cut order}},
+Physics Commons PC-90157, December 2026.
+\bibitem{full32} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/f7add6c2b58acf867a8b34a35094869de9684c9b/full32.pdf}{\emph{Yang pairing through 32 fermions: the last five middle splits}},
+Physics Commons PC-90157, December 2026, Corollary.
+\bibitem{close70} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/f7add6c2b58acf867a8b34a35094869de9684c9b/close70.pdf}{\emph{Sharp Yang pairing for every even cut in 70 orbitals}},
+Physics Commons PC-90157, December 2026.
+\bibitem{cut72} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/f7add6c2b58acf867a8b34a35094869de9684c9b/cut72.pdf}{\emph{Even cuts of 34 fermions and unequal even cuts of 36 fermions in 72 orbitals}},
+Physics Commons PC-90157, December 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

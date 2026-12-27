@@ -1,0 +1,12 @@
+Odd degree 3 partner 3 U 39 Z 57
+Odd degree 3 partner 5 U 42 Z 32
+Odd degree 5 partner 7 U 36 Z 27
+Odd degree 7 partner 13 U 9 Z 9
+Odd degree 9 partner 11 U 10 Z 12
+Covariance 2 3 C 0 Z 8
+Covariance 2 5 C 2 Z 4
+Covariance 4 5 C 0 Z 0
+Covariance 4 9 C 0 Z 1
+Trace of S squared times T, partner 3 14
+Trace of S squared times T, partner 5 54
+Trace of S squared times T, partner 7 59

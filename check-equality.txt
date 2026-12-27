@@ -1,0 +1,3 @@
+PASS 12 charts, 300 sector matrices
+PASS 24 positive definite constant matrices of order four
+PASS 12 common null vectors with positive first coordinate
