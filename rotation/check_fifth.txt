@@ -1,0 +1,7 @@
+441 exact integer polynomial identities and initial conditions
+tilted MGF 36 max relative discrepancy 1.333e-15
+tilted Hessian, full matrix 12 max relative discrepancy 2.229e-16
+tilted Hessian vs derivation 12 max relative discrepancy 4.178e-17
+mixed occupation coefficient 52 max relative discrepancy 5.552e-16
+dephasing 12 max relative discrepancy 1.332e-15
+plane factorization 72 max relative discrepancy 4.441e-16

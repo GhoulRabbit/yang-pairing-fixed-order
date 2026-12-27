@@ -1,5 +1,80 @@
 # Verification of the sharp bounds
 
+## Additions in version 6.0
+
+Sections 25–36 are new. Sections 29, 30 and 33 use the exact checks described below. The other new results follow from the arguments in the paper. The existing Lean files cover 28 supporting statements from the earlier versions. No additional Lean claims are made for Sections 25–36.
+
+### Uniform seventh cut and its consequence at the eighth cut
+
+Run `python -B verify_uniform7.py` in this directory with assertions enabled. The check uses Python 3.11 or later and python-flint. The recorded run used Python 3.12.14 and python-flint 0.9.0. The supporting files are `verify_finite.py`, `verify_20.py`, `edge4.json`, `ledger.json`, `rawdual0.json.gz` and `rawdual2.json.gz`. The first two are the existing routines for the three-color coefficients. A complete run is in `uniform7-results.txt`. No numerical solver is involved.
+
+The check starts from the three-color polynomial and both harmonic projection matrices. At four holes it solves the rectangular systems, checks the compatibility equations and verifies a positive separation with 102 matrix weights. For all even hole counts at least six it constructs the limiting linear tests at thirty integer nodes. Exact degree bounds and finite differences give polynomial identities, including a formula for the inverse of the changing system. After rescaling, the verifier proves rank 143 for all integer parameters and reconstructs two polynomial relations at each of 31 nodes. Positivity on the thirty full intervals follows from integer Bernstein coefficients with a rigorous rounding allowance. There are 132000 strict scalar or leading-minor checks in this last step.
+
+The arithmetic establishes the finite linear algebra in the limiting moment lemma. The derivation of the tests, the compactness and rigidity arguments, the passage from a fixed number of holes to a uniform threshold, and the eighth-cut equality argument are analytic proofs in the paper. This is an exact certificate check in Python. It does not add a Lean formalization or compute a numerical threshold.
+
+### The seventh cut at fixed particle number and large dimension
+
+Run `python -B verify_reverse.py` in the directory containing the scripts, with Python assertions enabled. The recorded check used Python 3.12.14 and python-flint 0.9.0. It imports `reverse_channels.py`, `reverse_tests.py`, `verify_arc.py` and the pre-existing `verify_uniform7.py`, `verify_20.py` and `verify_finite.py`. It reads `reverse-map.json.gz` and `reverse-dual.json.gz`. The transcript is in `reverse-results.txt`. No optimization software is needed.
+
+The first stage reconstructs three 540 by 540 matrices from the harmonic projections. It certifies the numerator and denominator formulas for their restrictions to 144 signed coordinates. It checks the polynomial kernel of the 110-variable system after removing a fully occupied orbital. The finite check solves 120 rational systems and verifies their ranks, zero identities and strict positivity for integer parameters from 10 through 49.
+
+For larger parameters, the program constructs polynomial matrices of sizes 838 by 144 and 435 by 109. Integer arithmetic proves positivity of 113 and 121 Bernstein matrix coefficients in the two Gram tests. A floating-point Cholesky calculation proposes dyadic matrices for this step. Every residual is checked by exact integer diagonal dominance. A separate calculation proves positive margins on the weights and bounds the norms of their residuals on 38 and 15 intervals. The projection estimate in the paper turns the margins and norm bounds into exact positive identities.
+
+These checks establish the linear algebra of the limiting moment lemma. The comparisons with other degrees, the passage to the limit, the occupied-orbital argument, the local rigidity theorem and the resulting existence of a common dimension threshold are proved in the text. The scripts give neither a numerical dimension threshold nor a Lean proof.
+
+### Verification of local parity on blocks of size at most four
+
+Run `python verify_parity.py` in the directory containing `blocks.json`.
+The program needs only the Python standard library. The results shown
+in `parity-results.txt` were obtained with integer and rational
+arithmetic. No numerical optimizer is required for verification.
+
+Each row of `blocks.json` specifies the four block counts, a common
+denominator, three numerators with that sum, and nonnegative integer
+multipliers in the order described in the paper. The verifier forms
+the partial transpose polynomials in all three choices of output.
+For a local product of a two-form and an orbital in dimension four
+the two projection eigenvalues before and after transposition have
+parameters (3,3). For two orbitals they have parameters (2,4) in
+dimension four and (2,3) in dimension three. The count tests couple
+the three outputs by the local one-body densities of a maximizing
+triple. The proof of these constraints is in the paper.
+
+The verifier checks the 24 rational dual rows. It also checks the
+polynomial step inequalities for the two unbounded ranges and the
+initial values needed to apply them. Among the 364 sorted triples
+of mark counts from zero through eleven, it checks the grouping
+criterion at each remaining three-dimensional count from zero
+through seven and in the single range from eight on. Two exceptional
+orientation sums are checked separately. This leaves 3,274 grouping
+tests. A grouping is accepted only if it works simultaneously for
+all assignments. A mark class is never split.
+
+A separate local cross-check reconstructed the small exterior
+multiplication operators on determinants, transposed them, and
+checked their projection identities. It reproduced the 24 dual
+values by tensor products of coefficient matrices. It also tested
+each accepted grouping using the original unsorted assignments,
+direct factorial ratios, and no reduction to the least ratio at a
+fixed match count.
+
+The proof uses the stated low-degree Yang bounds and the subset
+convolution inequality. The script verifies finite arithmetic steps
+in the proof. The tensor estimates and their application to exterior
+products are proved in the text.
+
+### Section 36
+
+The proof of Theorem 36.1 is analytic. Optional independent checks of the conventions and scale choices are in [rotation](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0/rotation). In that directory, run the following with Python 3.12, NumPy and SciPy. Keep assertions enabled. The exponent check requires only the standard library.
+
+    python -B check_moment.py
+    python -B check_sixth.py
+    python -B check_fifth.py
+    python -B check_quarter.py
+    python -B check_beyond_powers.py
+
+Each script has a matching text transcript. The first tests the normalization of the Majorana expansion and the two-copy rotations. The second checks the measurement identities, Gram derivatives and other exact matrix identities on small examples. The third includes 441 exact integer polynomial checks of the radial equation, together with finite-dimensional comparisons of tilted rotations and their Hessians. The fourth computes exterior powers by minors and checks the recursive matrix coefficient, the third cycle, signed angles and the tilted formula for two states. The last checks 45 scale inequalities at 84 rational endpoints. The numerical comparisons illustrate the identities on finite systems. The uniform estimates, compactness arguments, pressure propagation and exponent conclusion are proved in the paper.
+
 The [paper](paper.pdf) proves the threshold and stability results analytically. Its proof of Theorem 13.1 for fourteen particles uses the two exact polynomial certificates below. The proof of Theorem 14.1 uses the separate comparisons for 24 orbitals. The proof of Theorem 15.1 uses two more polynomial identities for sixteen particles. Theorem 16.1 uses ten further identities in 26 orbitals. Theorem 17.1 uses three polynomial identities in the order nine, five, seven. Theorem 18.1 uses eleven further comparisons in 28 orbitals. The new certificates for Sections 19–24 verify single-variable and bivariate polynomial identities, matrix positivity and the equality conditions described below. The remaining scripts illustrate the analytic argument or test it on small spaces. The Lean files certify 28 auxiliary statements.
 
 ## Reproduction
@@ -271,7 +346,7 @@ All 1,756 matrix comparisons have residual below \(10^{-10}\) after division by 
 
 All six original modules and the aggregate import were rebuilt with Lean 4.19.0 using the Mathlib revision in [lakefile.toml](lean/lakefile.toml). The [verification record](lean/verification.txt) lists the SHA-256 digest of each source and the axioms reported by the kernel for all 28 named statements. The rebuilt record is byte-for-byte identical to the original. The allowed axioms were propext, Quot.sound and Classical.choice.
 
-The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1, 16.1, 17.1 and 18.1, Corollary 12.1 and all results of Sections 19–24 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
+The [module guide](lean/README.md) maps each file to the argument. The verified material includes the scalar identity behind Lemma 8.1, factorial ratios and counts, a rectangular complex Gram inequality, inequalities for transfer and exchange, and scalar implications for the earlier deficit argument. The new sphere-moment and transfer-system proofs, Proposition 6.1, the exterior representation, the new numerical thresholds, Theorems 1.1, 10.2, 11.2, 13.1, 14.1, 15.1, 16.1, 17.1 and 18.1, Corollary 12.1 and all results of Sections 19–36 have no end-to-end Lean verification. For a fresh rebuild run the following commands with Lean and Lake installed. Fetching Mathlib requires network access unless already cached.
 
 ~~~sh
 cd lean

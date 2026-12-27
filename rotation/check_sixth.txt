@@ -1,0 +1,22 @@
+verified M=2 trial=0
+verified M=2 trial=1
+verified M=2 trial=2
+verified M=3 trial=0
+verified M=3 trial=1
+verified M=3 trial=2
+verified M=4 trial=0
+verified M=4 trial=1
+verified M=4 trial=2
+verified M=5 trial=0
+verified M=5 trial=1
+verified M=5 trial=2
+F 5.375627618944984e-16
+completeness 9.992018259081917e-15
+signs 2.8775204051418596e-18
+mean error 4.1945613682225716e-15
+L2 3.470109933273573e-18
+S2 7.441887860675872e-16
+pair 1.6653345369377348e-16
+derivative2 6.515140110178801e-16
+derivative4 5.784509027838546e-16
+derivative6 7.048819706361011e-16

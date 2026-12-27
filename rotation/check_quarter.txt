@@ -1,0 +1,7 @@
+copied diagonal 32 max relative discrepancy 1.11e-16
+first coefficient via minors 32 max relative discrepancy 1.11e-15
+remainder via minors 32 max relative discrepancy 1.998e-15
+third cycle diagonal 288 max relative discrepancy 1.11e-16
+third cycle vs Gram trace 36 max relative discrepancy 1.857e-15
+mixed tilted MGF 24 max relative discrepancy 9.992e-16
+anisotropic signed angles 36 max relative discrepancy 2.247e-16

@@ -1,0 +1,13 @@
+recovering 2
+channel 2 map degree 0 identity degree bound 0
+recovering 0
+channel 0 map degree 13 identity degree bound 45
+recovering -1
+channel -1 map degree 13 identity degree bound 57
+paired polynomial and 110-variable kernel checked
+120 finite dual certificates checked
+model 1 Gram coefficients 113
+model 1 intervals 38
+model 2 Gram coefficients 121
+model 2 intervals 15
+All bidirectional tests passed.

@@ -1,0 +1,12 @@
+24 partial transpose certificates verified.
+Two exceptional orientation sums verified.
+h = 0 configurations 363
+h = 1 configurations 363
+h = 2 configurations 364
+h = 3 configurations 364
+h = 4 configurations 364
+h = 5 configurations 364
+h = 6 configurations 364
+h = 7 configurations 364
+h = 8+ configurations 364
+All exact parity checks passed.

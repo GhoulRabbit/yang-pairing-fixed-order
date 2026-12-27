@@ -1,0 +1,86 @@
+"""Rational endpoint arithmetic for beyond.tex, separate from the analytic arguments."""
+from fractions import Fraction as R
+from collections import Counter
+count=Counter()
+def le(a,b,tag):
+    assert a<=b,(a,b,tag)
+    count[tag]+=1
+def small(a,b,tag):
+    assert a<b,(a,b,tag)
+    count[tag]+=1
+e=R('.0001'); log=e/10
+# 1/F <= C T log T. It suffices to check both endpoints since
+# every exponent comparison below is affine in f=-log_T(F).
+for f in (R(0),1+log):
+    M=R('3.76')
+    t=R('.5002')
+    B=R('2.253')
+    L=R('2.255')
+    step=R('3.759')
+    n1=R('5.1')
+    lam=R('.75')
+    small(step+2*log,M,'propagation of exponential moments')
+    small(1+R('.5001')+L,M,'spin potential on large cap')
+    small(3*t-M/2,0,'short cycles')
+    small(1+log,2*R('.5001'),'low cap mass')
+    small(4*t,M,'degree localization')
+    small(11*t/2-M+f/2,0,'odd-square remainder')
+    small(-1+f/2,0,'upper bound for gamma')
+    le(1+(R(1,2)+e)*(1+log),R('1.5002'),'inverse gamma after factoring out F')
+    gi=R('1.5002')-f
+    le(-M,-step,'single derivative')
+    le(-2*B,-step,'single penalty')
+    a0=-f-R('4.505')
+    le(-step-lam-f+log,a0,'joint step')
+    le(2-2*M,a0,'joint gradient first term')
+    le(1-M,-R('2.76'),'joint gradient second term')
+    le(lam-M,-R('3.01'),'double residual')
+    le(-2*B-f+log+e,a0,'joint penalty diagonal')
+    le(lam-B-M/2,-R('3.01'),'joint penalty residual')
+    small(-step+gi+f,0,'single good indices')
+    small(n1/2+a0+gi+f,0,'joint good indices first term')
+    small(-R('2.76')+log/2+gi+f,0,'joint good indices second term')
+    colerr=-R('5.519')
+    le(4*t-2*M,colerr,'column error')
+    top=-f-R('2.258')
+    a=-2*f-R('3.004')
+    b=-f-R('1.259')
+    le(colerr,a,'column error absorbed')
+    le(gi-step,top,'top singular value squared')
+    le(gi+a0,a,'singular values first term')
+    le(gi-R('2.76'),b,'singular values second term')
+    D=2*t-f
+    small(2*lam+3*top/2,-5*f/2,'Schatten head')
+    small(a/2+D,-5*f/2,'Schatten constant')
+    small(b+D/2+(log-f)/2,-5*f/2,'Schatten weak tail with overlap')
+    small(b+D/2-R('.25'),-5*f/2,'Schatten weak tail with residual')
+    small(3*D/2-n1/2,-5*f/2,'Schatten long tail')
+    le(3-step,-R('.759'),'charge covariance')
+    le(6-2*M,-R('.759'),'charge contraction error')
+    small(1+R('.5001')+R('.31')*M,M,'initial penalty allowance')
+A=R('.255')
+C=R('.25525')
+Z=R('.0105')
+cap=1/R('3.76')
+B=R('.29')
+t=R('.04')
+small(C+Z,cap,'small spins')
+small(C+Z+R('.30')*3/4,R('.5'),'turning spins')
+small(C+Z+(R('.5')-t)/2,R('.5'),'intermediate spins')
+le(C,R('.25')+Z/2,'largest spins by integration by parts')
+small(A+R('.0002')+log,C,'fixed-angle lower bound')
+small(R('.75')+log,R('.8'),'fixed-angle steps')
+for f in (R(0),2*t):
+    Q=2*t-C+log-f
+    le(Q,-R('.175')-f,'penalty control')
+    invgamma=A+2*t-f
+    cov=max(-R('.75')+Q,-R(1),Q-2*B+R('.0001'))
+    small(cov+invgamma,-R('.419')-2*f,'low-angle covariance')
+    small(2*t-1,-R('.20')-f,'raising term')
+    small(-R('.20')-f+2*t-f,-3*f,'cubic singular values')
+    small(R(11,2)*t-1+f/2,0,'fixed selection odd square')
+    small(A-1,-R('.648'),'charge residual')
+    small(A-2*B+R('.0001'),-R('.324'),'charge absorption')
+print('Affine estimates:',len(count),'rational vertex tests:',sum(count.values()))
+print('Passed for both the cap argument and the fixed-angle selection.')
+print('Checks scale arithmetic. Operator inequalities require the written arguments.')

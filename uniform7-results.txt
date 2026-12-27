@@ -1,0 +1,36 @@
+Four holes, 102 positive definite weights, rank 143
+Sample 6
+Sample 7
+Sample 8
+Sample 9
+Sample 10
+Sample 11
+Sample 12
+Sample 13
+Sample 14
+Sample 15
+Sample 16
+Sample 17
+Sample 18
+Sample 19
+Sample 20
+Sample 21
+Sample 22
+Sample 23
+Sample 24
+Sample 25
+Sample 26
+Sample 27
+Sample 28
+Sample 29
+Sample 30
+Sample 31
+Sample 32
+Sample 33
+Sample 34
+Sample 35
+Rank 143 for every integer u >= 6
+Polynomial identities, class 0 at 31 nodes
+Polynomial identities, class 2 at 31 nodes
+Strict positivity on 30 intervals, 132000 tests
+PASS for every even hole count at least 4

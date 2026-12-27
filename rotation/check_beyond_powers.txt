@@ -1,0 +1,3 @@
+Affine estimates: 45 rational vertex tests: 84
+Passed for both the cap argument and the fixed-angle selection.
+Checks scale arithmetic. Operator inequalities require the written arguments.

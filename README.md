@@ -1,8 +1,24 @@
-# Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities
+# Sharp cuts and a power saving for Yang's eigenvalue conjecture
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 5.0 · 27 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 6.0 · 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Lean scope](lean/README.md) · [Version 5.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0)
+[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Lean scope](lean/README.md) · [Version 6.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+
+## Proportional cuts and the seventh and eighth cuts
+
+Theorem 36.1 improves the upper bound in [C. N. Yang's eigenvalue conjecture, Open Quantum Problems B26](https://openquantumproblems.com/p/B26) when the cut, its complement and the number of holes all grow proportionally to the number of orbitals. For unit exterior forms of degrees $p,q$ on $M=p+q+r$ orbitals, write $D(p,q,r)$ for the maximum squared norm of their exterior product. Equivalently this is the largest possible eigenvalue of the $p$-particle density matrix of $p+q$ fermions at trace $\binom{p+q}p$.
+
+For fixed $\eta>0$ and $\min(p,q,r)\ge\eta M$, in every parity, we obtain
+
+$$
+D(p,q,r)\le C_\eta M^{-51/200}G(p,q,r)
+\quad\text{and hence}\quad
+D(p,q,r)\le C'_\eta M^{49/200}Y_{pqr}.
+$$
+
+Here $Y_{pqr}$ is the paired value below and $G$ is the entropy bound in [Kuprel's Theorem A](https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/UNIFORM.md). In proportional degrees $G/Y_{pqr}$ has order $\sqrt M$. Section 36 uses a rotation estimate on any number of copies, two successive selections by quadratic observables and local averages of spin coefficients to reduce the exponent from $1/2$ to $49/200$.
+
+For even $N,M$ the exact Yang values hold at $K=7$ and $K=8$ for every sufficiently large $M$, uniformly for $K\le N\le M$. Theorems 29.1 and 30.1 leave only finitely many parameter pairs at these cuts. The thresholds are existential. Sections 25–28 give rigidity and stability estimates. Section 31 relates the large-dimension problem at fixed degrees to an obstruction on a finite common support. Sections 32–35 give reductions and bounds under block sign symmetries, prescribed local degrees and prescribed residues. In particular, Section 33 gives the Yang upper bound for blocks of at most four orbitals when the subgroups preserving the three input lines generate the full block sign group.
 
 ## Largest eigenvalues of fermionic reduced density matrices
 
@@ -42,18 +58,20 @@ This gives the explicit threshold for odd order requested in B26. The general fi
 
 ## Versions
 
-[Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) proved the result at fixed order for sufficiently many particles and holes. [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) gave explicit thresholds, stability and the fourteen-particle result. [Version 3.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0) reached sixteen particles or 26 orbitals. [Version 4.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0) reached eighteen particles or 28 orbitals. The present version includes all earlier finite arguments and adds Sections 19–24.
+[Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) proved the result at fixed order for sufficiently many particles and holes. [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) gave explicit thresholds, stability and the fourteen-particle result. [Version 3.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0) reached sixteen particles or 26 orbitals. [Version 4.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0) reached eighteen particles or 28 orbitals. [Version 5.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0) added the fifth cut at every size and the twenty-particle case. Version 6.0 retains these results and adds Sections 25–36.
 
 ## 费米子约化密度矩阵的最大特征值
+
+第 6 版给出杨振宁猜想在三个次数都与轨道数成正比时的幂次改进。任取固定的正数 η，若切分阶数、剩余粒子数、空穴数都至少为 ηM，最大特征值与配对猜想值之比的上界从 M 的二分之一次幂降至 M 的二百分之四十九次幂。轨道数和粒子数均为偶数时，第七阶与第八阶在充分大的所有轨道数、全部允许粒子数下得到精确值，尚余有限多组参数。另给出局部奇偶、分块定次数与模约束下的结论。
 
 第 5 版给出杨振宁猜想在五阶的任意规模解。粒子数和轨道数均为偶数时，确定五粒子约化密度矩阵最大特征值，并在余下的粒子数和空穴数都至少为二时分类极值态。三阶覆盖全部奇偶情形，四阶覆盖所有奇数维数。偶数粒子与偶数轨道下，粒子数至多 20 或轨道数至多 28 时全阶成立。粒子数和轨道数均为奇数时，相应范围为 19 或 27。一般阶另有显式门槛、等号分类与稳定性估计。完整猜想仍开放。
 
 ## Verification and authorship
 
-The [verification guide](VERIFICATION.md) gives the exact checks for the polynomial identities, moment inequalities, equality tests, and determinant signs. The [Lean files](lean/README.md) cover 28 supporting statements. The new theorems in Sections 19–24 use the arguments in the paper and polynomial certificates verified by the accompanying Python programs.
+The [verification guide](VERIFICATION.md) gives the exact checks for the polynomial identities, moment inequalities, equality tests, and determinant signs. The [Lean files](lean/README.md) cover 28 supporting statements. Sections 19–24 and 29–30 include exact polynomial checks. Section 33 uses rational certificates. The power saving is proved analytically. The accompanying small-matrix and exponent checks are separate from the proof.
 
-After reading the B26 progress reports, the author asked that the subsequent results be used in a renewed attempt at the unrestricted conjecture. Astra, an AI assistant from OpenAI, selected the original question, identified the methods, developed the proofs, constructed the polynomial certificates and checked the results. Astra prepared the manuscripts and accompanying files.
+I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs.
 
 ## Citation
 
-Zirun Nie (2026). *Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities*. Version 5.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0
+Zirun Nie (2026). *Sharp cuts and a power saving for Yang's eigenvalue conjecture*. Version 6.0. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0

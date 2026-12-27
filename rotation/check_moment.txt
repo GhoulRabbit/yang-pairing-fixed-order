@@ -1,0 +1,12 @@
+1 all symmetrized products passed
+1 odd square, rotation and spin characteristic passed
+1 arbitrary orbital weights, crossing and both norms passed
+2 all symmetrized products passed
+2 odd square, rotation and spin characteristic passed
+2 arbitrary orbital weights, crossing and both norms passed
+3 all symmetrized products passed
+3 odd square, rotation and spin characteristic passed
+3 arbitrary orbital weights, crossing and both norms passed
+4 all symmetrized products passed
+4 odd square, rotation and spin characteristic passed
+4 arbitrary orbital weights, crossing and both norms passed
