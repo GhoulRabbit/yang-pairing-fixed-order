@@ -74,7 +74,7 @@ theorem decrement {k j a b : ℝ} (hk : 0 < k) (hj : 0 < j)
   have ha := hj.trans_le hja
   have hb := ha.trans_le hab
   apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
-  have t1 := mul_le_mul_of_nonneg_right (add_le_add_left hja k) (by positivity : 0 ≤ j+b)
+  have t1 := mul_le_mul_of_nonneg_right (add_le_add_right hja k) (by positivity : 0 ≤ j+b)
   have t2 := mul_le_mul_of_nonneg_left (by linarith : j+b ≤ 2*b) (by positivity : 0 ≤ k+a)
   have t3 := mul_le_mul_of_nonneg_left (t1.trans t2) hk.le
   linarith

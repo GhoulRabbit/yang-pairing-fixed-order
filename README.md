@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 6.0 · 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Lean scope](lean/README.md) · [Version 6.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Verification](VERIFICATION.md) · [Lean scope](lean/README.md) · [Version 6.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0) · [Citation](CITATION.cff) · [Original checksums](https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/1ab353b8d39fc35e27b6a8d73d2d4aae59e5e1ca/SHA256SUMS)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/1ab353b8d39fc35e27b6a8d73d2d4aae59e5e1ca). The manuscript remains at version 6.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## Proportional cuts and the seventh and eighth cuts
 

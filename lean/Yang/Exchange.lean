@@ -15,7 +15,7 @@ theorem absorption {p c x y C δ : ℝ} (hc : 0 < c)
   have h := mul_le_mul_of_nonneg_left lower hc.le
   rw [show (2*p/c)*δ+(C^2/c^2)*x^2 = (2*p*δ*c+C^2*x^2)/c^2 by
     field_simp
-    ring]
+    ]
   apply (le_div_iff₀ (by positivity : 0 < c^2)).mpr
   nlinarith [sq_nonneg (c*y-C*x)]
 
