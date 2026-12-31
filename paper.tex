@@ -24,7 +24,7 @@
 \newcommand{\sV}{\mathcal V}
 \newcommand{\N}{\mathcal N}
 \newcommand{\Q}{\mathcal Q}
-\hypersetup{pdftitle={Sharp cuts and a power saving for Yang's eigenvalue conjecture},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
@@ -33,19 +33,29 @@
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp cuts and a power saving\\ for Yang's eigenvalue conjecture\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for even cuts\\ with unrestricted degree ratios\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 6.0, 27 December 2026
+\vspace{3pt}Version 7.0, 31 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-For C.~N. Yang's eigenvalue conjecture at proportional cuts, we reduce the loss over the conjectured value from order $M^{1/2}$ to $O_\eta(M^{49/200})$, with $M$ the number of orbitals. This holds whenever the order, the complementary particle number and the number of holes are each at least $\eta M$, in all parities. The proof uses an estimate for orthogonal rotations on arbitrarily many copies of a fermionic state. Two stages of quadratic measurements turn a bound for small spherical caps into a bound at a fixed angle. For even particle and orbital counts we prove the exact formula at cuts seven and eight for all sufficiently large $M$, uniformly in the particle number. At cut five we prove the formula for every size in Open Quantum Problems B26 and classify the maximizers away from the boundary. We also give explicit thresholds for growing orders, a finite-support criterion at fixed degrees, and sharp bounds under block sign symmetries.
+We prove Yang's eigenvalue conjecture for every even cut of an even number of fermions with an even number of holes, provided the particle and hole counts are sufficiently large. More generally, for positive even degrees $K,N-K,M-N$ it suffices that the middle of the three be sufficiently large. Every maximizing state is a pure pairing state. For sorted half-degrees $r\le s\le t$ with $r$ large, Zhao and Yu proved the result for $s\le Cr^2$. We remove this restriction by normalizing mixed creation and annihilation operators before applying their exponential estimates. A second proof joins a cubic extension of their range to our earlier fixed-order bounds. We also prove the fifth-cut formula at every size in Open Quantum Problems B26, the seventh and eighth for all sufficiently large even dimensions and even particle counts, and an $O_\eta(M^{49/200})$ loss in all parities when each degree is at least $\eta M$.
 
 \section{Largest eigenvalues of fermionic density matrices}
 
-For $N$ fermions on $M$ orbitals, consider the largest possible eigenvalue of the $K$-particle density matrix at trace $\binom NK$. Yang's conjecture \cite{Yang62,Yang63,Reuvers,B26} predicts the value given by a uniform superposition of complete pairs, with a modification at odd orders. Two regimes lead to different problems. At a fixed order one can try to identify the maximizing state exactly. When $K$, $N-K$ and $M-N$ all grow in proportion to $M$, the entropy comparison of Kuprel \cite[Theorem A of the uniform bounds]{Kuprel} exceeds the proposed value by a factor of order $\sqrt M$.
+For $N$ fermions on $M$ orbitals, consider the largest possible eigenvalue of the $K$-particle density matrix at trace $\binom NK$. Yang's conjecture \cite{Yang62,Yang63,Reuvers,B26} predicts the value given by a uniform superposition of complete pairs, with a modification at odd orders.
 
-We reduce this factor to $O_\eta(M^{49/200})$ when each of the three degrees is at least $\eta M$. Theorem~\ref{thm:powersave} applies without a parity assumption or a restriction on the supports of the forms. It leaves a polynomial factor in the proportional regime. In the two-copy comparison a determinant can have rotation coefficient one at every angle. We use stationarity of a maximizing triple to rule out concentration on a determinant in any basis. A bound on small spherical caps alone would then give a factor $M^{1/4}$ over the conjectured value by summing absolute values of the spin coefficients. To go further we estimate the width of a peak at the specified angle and use cancellation on an interval about it.
+For even $M,N$ consider all the nontrivial even cuts $K$ at once. If $N$ and $M-N$ are sufficiently large, the maximum at every one of them is
+\[
+ \binom{N/2}{K/2}\binom{(M-N+K)/2}{K/2}\bigg/\binom{M/2}{K/2}.
+\]
+The equality condition is the same at every cut. The state must be pure and, in some basis, the normalized sum over all choices of $N/2$ of the $M/2$ orbital pairs. In fact it suffices that the median of the three positive even degrees $K,N-K,M-N$ be large (Corollary~\ref{cor:yang-median}).
+
+Write the three degrees in increasing order as $2r,2s,2t$. At large $r$, Zhao and Yu \cite[Theorem~1.1]{ZY} prove the exact result for $s\le Cr^2$ with $C$ fixed and $t$ arbitrary. They use estimates from version 6.0 of this paper \cite{Nie6} and develop a concentration and rigidity argument. Our proof in Section~\ref{sec:yang-large} uses that argument. We control products of normalized test operators at a cost independent of the middle degree. This allows $s$ to grow arbitrarily fast with $r$. A shorter argument at the end of that section reaches $s\le Cr^3$ and then uses Theorem~\ref{main}. Both arguments leave only finitely many pairs $(r,s)$ in the all-even problem, with $t$ still unbounded.
+
+For other parities a quantitative bound is useful. When $K$, $N-K$ and $M-N$ all grow in proportion to $M$, the entropy comparison of Kuprel \cite[Theorem A of the uniform bounds]{Kuprel} exceeds the proposed value by a factor of order $\sqrt M$.
+
+We reduce this factor to $O_\eta(M^{49/200})$ when each of the three degrees is at least $\eta M$. Theorem~\ref{thm:powersave} applies without a parity assumption or a restriction on the supports of the forms. In the two-copy comparison a determinant can have rotation coefficient one at every angle. We use stationarity of a maximizing triple to rule out concentration on a determinant in any basis. A bound on small spherical caps alone would then give a factor $M^{1/4}$ over the conjectured value by summing absolute values of the spin coefficients. To go further we estimate the width of a peak at the specified angle and use cancellation on an interval about it.
 
 For $K=7,8$ and even $N,M$ we obtain Yang's exact value for all sufficiently large $M$, uniformly for $K\le N\le M$ (Theorems~\ref{thm:uniform7} and \ref{thm:reverse7}). Thus only finitely many parameter pairs remain at these two cuts. The thresholds in this assertion are existential. We prove the claim for the seventh cut first at large particle number and then in the reverse regime of fixed particle number with many holes.
 
@@ -115,7 +125,7 @@ The unrestricted conjecture is open. In particular, the fifth cut with both $q$ 
 \head{Prior results and the range of the theorem.}
 For the equivalent Schmidt coefficient problem see \cite{CLR,Schmidt}. Luo \cite{Luo} obtained sufficient conditions involving a fixed paired subspace. Reuvers \cite[Theorems 7 and 8]{Reuvers} proved the leading term for fixed order by a quantitative de Finetti theorem for fermion pairs. Our proof in \cite{Nie} used that theorem to locate an almost optimal pair function.
 
-For even $M,N,K$, Zhang and Cui \cite{wide,ZC,stencil} proved a cubic threshold with a much smaller constant. For the value and all equality cases it suffices in \cite{stencil} to take $a,b\ge k+\tfrac12\max_{1\le i\le2k}i^2(2k+1-i)$. Their work covers the sixth cut in all even dimensions, including equality \cite{spectrum,ridge}, and gives the sharp values at all even cuts through 32 particles or 70 orbitals \cite{full32,close70}. Their subsequent results in 72 orbitals include all cuts of even order for 34 particles and the unequal even cuts for 36 particles \cite{cut72}. The consecutive-degree inequality gives a second proof of the sixth-cut value from our fifth-cut result.
+For even $M,N,K$, Zhang and Cui \cite{wide,ZC,stencil} proved a cubic threshold with a much smaller constant. For the value and all equality cases it suffices in \cite{stencil} to take $a,b\ge k+\tfrac12\max_{1\le i\le2k}i^2(2k+1-i)$. Their work covers the sixth cut in all even dimensions, including equality \cite{spectrum,ridge}, and gives the sharp values at all even cuts through 32 particles or 70 orbitals \cite{full32,close70}. Their subsequent results in 72 orbitals include all cuts of even order for 34 particles and the unequal even cuts for 36 particles \cite{cut72}. They have since settled the equal split at 36 particles, all cuts of orders 10 and 12 and the $14+24$ split at 38 particles in that dimension \cite{late72}. The consecutive-degree inequality gives a second proof of the sixth-cut value from our fifth-cut result.
 
 Gallardo Loya \cite[Sections 3, 9 and 11]{GL} and Kuprel \cite{Kuprel} proved the third-cut formula for even $M,N$, giving the fourth as well by a comparison of consecutive degrees. Gallardo Loya obtained the third-cut formula whenever at least one of the two other degrees is even. Kuprel covers all cuts through 22 orbitals or twelve particles for even $M,N$. Our main extensions concern triples with at least one odd degree.
 
@@ -2538,7 +2548,7 @@ If exactly one of the three degrees $p,q,r$ is odd, say $p$, then
 Adjoining one orbital to the second factor preserves both the product norm and the conjectured value. Interchanging $q,r$ if necessary gives the sharp value when $p+q+r\le27$ or $p+\min(q,r)\le19$. In particular the dimension statement holds for all odd $N,M$ with $M\le27$. The paired states attain each of the displayed bounds. For the scope of the equality classifications see Section~\ref{eqcases}, Theorems~\ref{allfive}, \ref{eq5all}, \ref{allthree} and Corollary~\ref{odd4all}.
 
 \head{Scope of verification.}
-In version 5.0 \cite{Nie5} we reached twenty particles and the unrestricted fifth cut of B26. Sections~\ref{sec:normalgap}--\ref{sec:powersave} contain the subsequent results, including the proportional regime. The exact checks for Sections~\ref{sec:uniform7}, \ref{sec:reverse7} and \ref{sec:fourblocks} concern finite linear systems and positivity. The rotation estimates and the selection arguments in Section~\ref{sec:powersave} are proved analytically.
+In version 5.0 \cite{Nie5} we reached twenty particles and the unrestricted fifth cut of B26. Sections~\ref{sec:normalgap}--\ref{sec:powersave} contain the subsequent results, including the proportional regime. The exact checks for Sections~\ref{sec:uniform7}, \ref{sec:reverse7} and \ref{sec:fourblocks} concern finite linear systems and positivity. The rotation estimates and the selection arguments in Section~\ref{sec:powersave} are proved analytically. Section~\ref{sec:yang-large} is also analytic. The Lean files concern earlier auxiliary statements.
 
 The Lean files retained from version 2.0 verify 28 supporting statements. They include the scalar identity for the subset inequality, two ratios of the paired value, the active-site count, a complex cross Gram bound, and scalar inequalities for transfer, exchange and deficits. The moment identity, the two-copy comparison, the uniform estimates, the stability theorems and the classifications are proved in the text. Separate checks test exterior signs, normalized traces, rational transfer matrices and numerical constants. The exact certificates in Sections~\ref{fourteen}--\ref{thirdodd} are verified by the accompanying programs. They establish polynomial identities and positivity in the stated coordinates. The representation arguments, reductions, parameter coverage and deductions from the certificates are mathematical proofs in the paper. The verification guide records the inputs and checks for each part.
 
@@ -7854,8 +7864,347 @@ depending only on $\eta$. The same argument applies to $z$
 by symmetry. This gives the asserted bound.
 \end{proof}
 
+\section{Even triples with unrestricted degree ratios}\label{sec:yang-large}
+For half-degrees $r\le s\le t$, Zhao and Yu
+\cite[Theorem~1.1, p.~2]{ZY} prove Yang's exact bound and pairing
+rigidity when $r$ is sufficiently large and $s\le C_0r^2$, for each
+fixed $C_0>0$. Their paper builds on the exponential moment, rotations
+of several copies, critical pair and singleton estimates of version~6.0
+of the present paper \cite[\S\S7--8 and 36]{Nie6}, as detailed in
+\cite[\S1, p.~3]{ZY}. We use
+their concentration argument, transport across degrees and rigidity
+proof to remove the restriction on $s$.
+
+To see where a loss can occur, take $s=\lceil e^r\rceil$. The
+quadratic tests of \cite{ZY} have fluctuation bounds of order
+$\sqrt{s/r}\log r$, still small relative to $\sqrt s$. But a cost
+$s^C$ for a single application of a test operator would consume
+more than the entire logarithmic allowance for the exponential
+estimates below. We normalize each operator before applying it.
+A Hilbert--Schmidt bound on both sides of a mixed contraction then
+makes the cost independent of $s$.
+
+\begin{theorem}\label{thm:yang-large}
+There is an absolute $r_0$ such that for all $r_0\le r\le s\le t$,
+\[
+ D(2r,2s,2t)=Y(r,s,t)
+ =\frac{(r+s)!(s+t)!(t+r)!}{r!\,s!\,t!\,(r+s+t)!}.
+\]
+In a common orthonormal frame the maximizing triples are exactly the
+three flat pairing forms $F_r,F_s,F_t$ of Theorem~\ref{main}, up to
+separate phases.
+
+In particular, write $n=r+s+t$ and let $(k,h-k,n-h)$ be any
+permutation of $(r,s,t)$. Among all states on
+$\bigwedge^{2h}\C^{2n}$, the largest possible eigenvalue of the
+$2k$-particle density at trace $\binom{2h}{2k}$ is
+\[
+ \binom hk\binom{n-h+k}k\bigg/\binom nk .
+\]
+Every state attaining this value is pure, with state vector $F_h$
+in some unitary frame on the $n$ planes.
+\end{theorem}
+
+In this section we use the local notation of \cite[\S\S2--7]{ZY}. Put $p=2r$,
+$q=2s$, $n=r+s+t$, $d=2n$, $b=q/d$, $S=q(1-b)/2$, so
+$q/4\le S\le q/2$. The Wick operators $W(v)$ use $d$ creation and
+$d$ removal labels and subtract contractions at occupation $b$ as in
+\cite[\S5.1, p.~11]{ZY}. At occupation zero write $W_0$. We use
+$\iota_w=a(w)$ on the physical space and write $\partial_u$ for the
+adjoint of multiplication by $u$ on the exterior algebra of labels.
+For Hermitian $H$ of Hilbert--Schmidt norm one and a unit two-form
+$w$ put
+\[
+ \widehat H=\sum_{i,j}H_{ij}L_{e_i}a_j,\qquad
+ Z_H=\widehat H-b\Tr H,\qquad E_w=(1+L_w\iota_w)^{1/2}.
+\]
+A restriction on the degrees of an operator's inputs places no
+restriction on its outputs.
+
+\begin{lemma}\label{lem:ratioletters}
+Let $1\le a\le 2J$, $12J\le q$, and let $v$ be a coefficient of
+exterior degree $a$. On ordinary degrees at most $2q$,
+\[
+ \|e^{\alpha Q}W(v)\xi\|
+ \le (CJ)^{Ca} q^{\lfloor a/2\rfloor/2}
+       \|v\|\,\|e^{\alpha Q}\xi\|
+\]
+for $Q=Z_H$ or $E_w$ and $0\le\alpha\le c$, with absolute constants.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{purity}, for every homogeneous unit $f$ of degree
+$k\le3q$ and every $h\ge0$ we have
+$\|\gamma_f^{(h)}\|_{\HS}\le (3\mathrm e q)^{h/2}$. We denote
+this matrix by $G_h(f)$ as in \cite{ZY}, with $G_0=1$ and
+$G_h=0$ for $h>k$.
+
+First take $\alpha=0$. For an $h$-creation, $l$-removal block $v$
+of total degree $a$, pair $W_0(v)$ between homogeneous unit vectors
+$\xi,\eta$ of degrees at most $2q$ and $3q$, respectively. This covers all
+possible output degrees. The squared absolute value is at most
+\[
+ \|v\|^2\sum_{|I|=h,\,|K|=l}
+          |\langle\iota_I\eta,\iota_K\xi\rangle|^2
+ \le \|v\|^2\|G_h(\eta)\|_{\HS}\|G_l(\xi)\|_{\HS}.
+\]
+Indeed let $A,D$ be the matrices with columns $\iota_I\eta$ and
+$\iota_K\xi$, respectively. The sum is $\Tr(AA^*DD^*)$, at most
+$\|A^*A\|_{\HS}\|D^*D\|_{\HS}$ by Cauchy--Schwarz and cyclicity.
+A block shifts degree by $h-l$, so the estimate extends to sums of
+degrees by orthogonality. Summing the blocks costs at most $a+1$.
+This gives $\|W_0(v)\|\le C^a q^{a/4}\|v\|$. To pass to $W(v)$
+use the contraction expansion in \cite[\S5.2, p.~12]{ZY}.
+Write $e_i,f_i$ for the creation and removal labels. Each
+contraction by $b\sum e_i f_i$ costs at most
+$b\sqrt{d\binom a2}\le a\sqrt q$, exactly the power of $q$ saved by
+the degree drop. Consequently $\|W(v)\|\le(CJ)^{Ca}q^{a/4}\|v\|$.
+
+For odd $a$ apply \cite[(5.1), p.~11]{ZY} to
+$W(v)^*W(v)+W(v)W(v)^*$. The sum over first derivatives is bounded by
+$(CJ)^{Ca}q^{(a-1)/2}\|v\|^2$, since
+$\sum_i\|\partial_i v\|^2=a\|v\|^2$. At loss $h\ge2$ the two
+residual operators in the error have degree $a-h$ and total
+coefficient cost at most $2(8J)^h\|v\|^2$. In the quadratic form
+move one to the other side by adjunction, which preserves coefficient
+norm and degree. Each error is then bounded by
+$(CJ)^{Ca}q^{(a-2)/2}\|v\|^2$. Keeping only $W(v)^*W(v)$ on the
+left gives the asserted power of $q$ in odd degree.
+
+The commutator with $B=\widehat H$ or $\iota_w$ acts on coefficients
+by a degree-preserving term and a term lowering degree by two, with
+sum of norms at most $Ca$ times the coefficient norm
+\cite[\S5.2, pp.~12--13]{ZY}. Thus $(\operatorname{ad}_B)^l W(v)$
+has the same unweighted bound with extra factor $(Ca)^l$.
+For $Z_H$ sum the exponential series. For $E_w$ use
+\cite[Lemma~4.1, p.~9]{ZY} at $2\alpha$ to compare the weighted
+norm with the $\ell^2$ norm of
+$((2\alpha)^h\|\iota_w^h\xi\|/\sqrt{(2h)!})_{h\ge0}$.
+Commuting the $h$ removals through $W(v)$ gives convolution weights
+at most $(2\alpha Ca)^l/l!$ by
+$\binom hl\sqrt{(2h-2l)!/(2h)!}\le1/l!$. All inputs after removals
+are still in the allowed degree range. The sum of these weights is
+absorbed in the displayed constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:yang-large}]
+We give the changes to the proof of \cite[Theorem~1.1]{ZY}. For
+the middle maximizing factor $y$, let $w_0$ be a top unit eigenform
+of $G_2(y)$ and $\mu=\|\iota_{w_0}y\|^2/S\le2$. Our replacement for
+\cite[Proposition~5.1, p.~11]{ZY} uses
+\[
+ J=\lfloor r^{1/1000}\rfloor,\quad m=\lfloor r^{1/20}\rfloor,\quad
+ \tau=\max(1/2,\sqrt\mu,\mu)+r^{-1/100},\quad B=2S\tau .
+\]
+Let $\Pi_j$ denote Hilbert--Schmidt projection onto the kernel
+of the matrix contraction $A\mapsto\sum_i a_i A L_{e_i}$ at level
+$j$. We will show
+\begin{equation}\label{eq:ratio-primitive}
+ \|\Pi_jG_j(y)\|_{\HS}^2\le B^j/j!
+ \qquad (1\le j\le J).
+\end{equation}
+Set $T_0=1$, $T_{2j}^2=B^j/j!$ and $T_{2j-1}=3J T_{2j-2}$.
+
+\head{Uniform stability under normalized operators.}
+Take $\alpha=c_0\sqrt{r/q}/\log(r+2)$. In
+\cite[(2.5)--(2.6), pp.~5--6, and Lemma~4.2, p.~10]{ZY} we have
+$K_*\lesssim\sqrt r$, $\sigma=(1+\log K_*)/\sqrt r$ and
+$\gamma^2\ge r/q$, independently of $s/r$. Hence
+$\alpha^2/\gamma^2\le c_0^2$ and
+$\alpha\sqrt S\,\sigma\lesssim c_0$. Write $d(w_0)=\sqrt{S\mu}$
+and $d(w)=0$ for unit $w\perp w_0$. The exponential estimate and
+the second eigenvalue bound of that lemma, together with (2.6) for
+the one-body tests, yield
+\[
+ \|e^{\alpha Q}y\|\le r^2,\qquad
+ Q=Z_H\ \text{or}\ E_w-d(w)
+\]
+for all large $r$ and sufficiently small absolute $c_0$.
+Indeed the pair center differs from $d(w)$ by $O(\sqrt S\,\sigma)$
+in both cases, and the entropy ratio $W/F$ in (2.6) is
+$O(\sqrt r)$.
+
+Following \cite[\S5.2, pp.~12--13]{ZY}, take $\mathcal A_j$ to
+consist of unit vectors supported in ordinary degrees within
+$6mJ(J-j)$ of $q$ and satisfying the preceding tests with right side
+$\exp(L_j)$, where $L_j=r^{1/14}(1-j/(2J))$. Every class contains
+$y$. We use only operators $W(v)/T_a$ with $\|v\|\le1$ of
+coefficient degree $a\le 2J$, including the identity in degree zero.
+By Lemma~\ref{lem:ratioletters} every such operator costs
+$\exp(O(J\log(2J)))$ in both ordinary and weighted norms,
+since $B\asymp q$ and $q^{\lfloor a/2\rfloor/2}/T_a
+\le C^J\sqrt{J!}$ for every $a\le 2J$.
+Subtracting a scalar from $Q$ cancels on the two sides.
+Thus for a sum of words with total absolute weight at most one
+and length at most $3m$ the cost is at most $\exp(CmJ\log(2J))$.
+For inputs from $\mathcal A_j$, $2\le j\le J$, the displacement
+of ordinary degree is at most $6mJ$. All intermediate degrees remain
+below $2q$. Normalizing an output of norm at least
+$\theta=e^{-r^{1/15}}$ therefore gives a member of
+$\mathcal A_{j-1}$ since
+\[
+ C mJ\log(2J)+r^{1/15}<L_{j-1}-L_j.
+\]
+Once the norm falls below $\theta$, any continuation within the
+length bound has final norm at most
+\[
+ \theta\exp(CmJ\log(2J))\le\delta=e^{-r^{1/16}}.
+\]
+Consequently, whenever the induction bounds on $\mathcal A_{j-1}$
+hold for degrees at most $2j-2$, we obtain (5.4) on p.~13 for these
+degrees. Indeed, before a first crossing below $\theta$ every
+normalized prefix belongs to $\mathcal A_{j-1}$, so each subsequent
+operator has norm at most one on that vector.
+
+Let $Z$ be the span of the creation and removal coefficients
+$z_1,z_2$ of $w_0$. Integrating the spectral tails of $|Z_H|$ and
+$(E_w-d(w))_+$ above $2r^{1/14}/\alpha$ bounds their root mean
+squares on every class by $O(\sqrt q\,r^{-3/7}\log r)$.
+This is $o(\sqrt q\,r^{-1/3})$. Creation and removal are both
+controlled by $E_w$, since $[\iota_w,L_w]\le I$. Split the mixed
+coefficient block into Hermitian parts and apply the two signs of
+the one-body test. We obtain in place of \cite[(5.3), p.~13]{ZY}
+\begin{align*}
+ \sum_{i=1}^2\|W(z_i)\xi\|^2&\le2S(\mu+r^{-1/3}),\\
+ \|W(u)\xi\|&\le \sqrt q\, r^{-1/3}\|u\|
+ \qquad(u\perp Z,\ \deg u=2).
+\end{align*}
+These suffice for the base step since $2S r^{-1/3}+q r^{-2/3}
+<2S r^{-1/100}$.
+
+\head{Higher degrees.}
+We apply the induction of \cite[\S\S5.3--5.4, pp.~13--16]{ZY}
+to prove $\|W(v)\xi\|\le T_a\|v\|$ for $a=2j-1,2j$ and
+$\xi\in\mathcal A_j$. We record the error bounds to distinguish the
+two scales. Commuting two preceding normalized operators, one of even
+degree, costs at most $q^{-2/5}$ since $J\le q^{1/1000}$. Put
+$T=T_{2j-2}$. For a positive matrix $H=\sum_i g_i v_i v_i^*$ in
+coefficient degree $2j-2$, with orthonormal $v_i$, equation (5.5)
+on p.~14 gives
+\[
+ \sum_i g_i\|W(v_i)\xi\|^2
+ \le 8\mathrm e T^2(\|H\|_{\op}+\Tr H/m).
+\]
+Indeed the parameter $\beta\ge4\mathrm e/m$ in its proof bounds
+the relative error from the commutations by $O(m^4 q^{-2/5})=o(1)$,
+and $m\log m=o(r^{1/16})$ suffices for the term containing $\delta$.
+All words there use the normalized operators just considered.
+The odd anticommutator estimate and the Euler inequality (5.6) use
+$J\le q^{1/1000}$ and the displacement $6mJ^2=o(q^{1/3})$.
+
+As in \cite[\S5.4]{ZY}, suppose a maximizing unit coefficient $v$
+in degree $2j$ gives $F_0=\|W(v)\xi\|>T_{2j}$. In an orthonormal
+basis of two-label coefficients $a$, \cite[(5.6), p.~15]{ZY} reads
+\[
+ j^2F_0^2\le 2S(1+O(q^{-2/5}))
+ \left(\sum_a\|W(\partial_a v)\xi\|^2+j q^{-2/5}T^2\right).
+\]
+For a unit two-label coefficient $a$ the inverse product argument gives
+\[
+ F_0\|\partial_a v\|\le T\big(\|W(a)\xi\|+\sqrt q\,r^{-1/4}\big).
+\]
+Here the leading product costs $T(\|W(a)\xi\|+T_2\delta)$ by
+(5.4). In particular we retain the scale $T_2=O(\sqrt q)$ in
+that error. The contraction errors divided by $T$ are at most
+$[(8J)T_{2j-3}T_1+(8J)^2T_{2j-4}]/T=o(1)$.
+The claimed bound follows since $\sqrt q\,r^{-1/4}\to\infty$.
+On $z_1,z_2$ the sum of squared contraction norms is therefore at
+most $2ST^2(\mu+O(r^{-1/4}))/F_0^2$. On $Z^\perp$ the squared
+operator norm of $a\mapsto\partial_a v$ is $O(j r^{-1/2})$
+since $T^2/F_0^2<j/B$, and the squared Hilbert--Schmidt norm is at
+most $\binom{2j}2$. By (5.5) the perpendicular columns contribute
+at most $O(T^2(jr^{-1/2}+j^2/m))\le T^2 r^{-1/25}$ in (5.6).
+For $u_0=j F_0^2/(2ST^2)>\tau$ we conclude
+\[
+ u_0\le(1+O(q^{-2/5}))
+      \left(\frac{\mu+O(r^{-1/4})}{u_0}+O(r^{-1/25})\right).
+\]
+Thus $u_0=O(1)$ and $u_0^2\le\mu+O(r^{-1/25})$, contrary to
+$\tau^2\ge\mu+r^{-1/50}$. This closes the induction. The primitive
+bound \eqref{eq:ratio-primitive} follows by the duality on p.~16 of
+\cite{ZY}. Indeed the balanced creation and removal coefficient
+associated with a matrix in the kernel of the contraction has no
+trace terms, and its expectation against $y$ tests $G_j(y)$.
+
+\head{Recovery of the maximizers.}
+Take $L=p^{1/1000}/20$ in \cite[(3.6), p.~8]{ZY}. At some index
+$j\asymp L$, $j\le3L\le J$, the primitive bound now gives
+\[
+ e^{-C\log^2 p}\le
+ \frac{\|\Pi_jG_j(y)\|_{\HS}^2}{\binom qj(1-b)^j}
+ \le\tau^j\frac{q^j}{q(q-1)\cdots(q-j+1)}
+ \le \tau^j e^{j^2/q}.
+\]
+Since $j\asymp r^{1/1000}$, this gives
+$\mu\ge1-O(r^{-1/1100})$. By \cite[Lemma~4.2, p.~10]{ZY},
+the same $w_0$ satisfies
+$\|\iota_{w_0}x_i\|^2/R_i\ge1-O(r^{-1/1100})$ in all three
+maximizing factors $x_i$, as in (6.1). The spectral truncation at
+$\epsilon=r^{-1/1200}$ in \cite[\S6, p.~16]{ZY} applies. The degree transfers (7.1)--(7.3)
+use $R_i=r_i(1-r_i/n)\ge2r/3$, $R_1\le R_2\le R_3$, where
+$(r_1,r_2,r_3)=(r,s,t)$. Each move in the iteration in
+\cite[\S7.4, pp.~19--20]{ZY} changes every sorted coordinate
+relatively by $O(\sqrt{\log r/r})$. In particular the minimum
+remains comparable to $r$ for all $1100$ moves, so the uniform
+estimate applies at every neighbor. The terminal error is
+$O(r^{1/4-1100/4000})$ by the entropy bound. This yields (7.4)
+and the near equality in the weighted volume at the end of \S7.4
+of that paper. The inverse and rigidity arguments in
+\cite[\S\S8--12, pp.~20--32]{ZY} use no further growth restriction
+and give the stated pairing and common-frame equality conclusion.
+
+For the density formulation use the product identity preceding
+Theorem~\ref{main}. If $\rho$ attains the maximum and $f$ is a unit
+top eigenvector of its $2k$-particle density, the positive operator
+$Y(r,s,t)I-L_fa(f)$ has expectation zero in $\rho$. Every unit vector
+in the support therefore attains equality with the same $f$. In
+an associated frame, $f$ and the support vector are $F_k$ and $F_h$
+up to phases. As in the proof of
+Corollary~\ref{mixed}, the two-particle density of $f$ has simple
+top eigenvalue $k(n-k+1)/n$. Its eigenline is the common pairing
+line, since its gap is $k(n-k)/(n-1)>0$. This fixes $F_h$ up to phase.
+The support has dimension
+one. Conversely each such pure state attains the bound.
+\end{proof}
+
+\head{An alternative proof using the cubic threshold.}
+One can also bridge the two ranges by changing only the test scale and
+the two exponents in \cite[(5.3), p.~13]{ZY}. Indeed, for
+$s\le C_0r^3$ retain the parameters $J,m,L_j,\theta,\delta,\tau$
+of \cite[\S5]{ZY}, all in terms of $q$. Use
+$\alpha=c_0q^{-1/3}/\log(q+2)$ with $c_0$ sufficiently small
+depending on $C_0$. Then $\alpha^2/\gamma^2\lesssim c_0^2 q^{1/3}/r$
+and $\alpha\sqrt S\,\sigma\lesssim c_0 q^{1/6}/\sqrt r$, so (5.2)
+holds. The proof of stability in \cite[\S5.2]{ZY} uses only an upper
+bound on $\alpha$ for the commutations. The root mean square tail
+estimate becomes $O_{C_0}(q^{17/42}\log q)=o(q^{5/12})$.
+Thus (5.3) holds with $2S(\mu+q^{-1/12})$ and $q^{5/12}\|u\|$ on
+the right. The base step follows from
+$2S q^{-1/12}+q^{5/6}<2S q^{-1/100}$. Equations (5.4)--(5.6)
+are unchanged. In \cite[\S5.4]{ZY} the inverse product estimate
+retains its error $Tq^{1/4}$. The two distinguished columns now
+have total squared norm at most $2ST^2(\mu+O(q^{-1/12}))/F_0^2$,
+and on $Z^\perp$ the squared operator norm of the contraction map is
+$O(jq^{-1/6})$. Hence the contribution of the remaining columns is
+$O(T^2(jq^{-1/6}+j^2/m))\le T^2q^{-1/25}$, giving the original
+contradiction $u_0^2\le\mu+O(q^{-1/25})$. This proves
+\cite[Proposition~5.1, p.~11]{ZY} in the cubic range with its
+original conclusion. In \cite[\S7.4, pp.~19--20]{ZY} the finitely
+many neighboring triples satisfy
+$s'/(r')^3\le1.1 C_0/(0.9)^3<2C_0$ for large $r$, which permits
+the same iteration with an enlarged constant. The rest of the proof
+is unchanged. Taking $C_0=10^{23}$ joins this range to
+Theorem~\ref{main}.
+
+\begin{corollary}\label{cor:yang-median}
+There is an absolute integer $s_0$ such that the formula and all equality conclusions of Theorem~\ref{thm:yang-large} hold for all integers $1\le r\le s\le t$ with $s\ge s_0$. In particular, if $N,M$ are even, $N\ge4s_0$ and $M-N\ge2s_0$, they hold at every even $K$ with $0<K<N$.
+\end{corollary}
+\begin{proof}
+Take an integer $r_0$ as in Theorem~\ref{thm:yang-large} and put $s_0=10^{23}r_0^3$. If $r<r_0$, then $t\ge s\ge10^{23}r^3$. Use Theorem~\ref{main} with the smallest degree first. The symmetry of the volume coefficient gives the common pairing frame in every ordering. The argument with a fixed top eigenvector at the end of the proof of Theorem~\ref{thm:yang-large} applies also when $r=1$, since $1\le k<n$. If $r\ge r_0$, Theorem~\ref{thm:yang-large} applies directly. Finally at least one of $K,N-K$ is at least $N/2$, so two of the three degrees are at least $2s_0$ under the stated conditions.
+\end{proof}
+
 \section*{Acknowledgment}
-I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs.
+I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs. I also thank Astra for studying the subsequent work of Zhao and Yu, deriving and checking the normalized operator estimate and the alternative cubic argument, and incorporating both proofs and the equality cases into this version.
 
 \begingroup\fontsize{11bp}{15bp}\selectfont
 \begin{thebibliography}{10}
@@ -7890,12 +8239,20 @@ version 3.0, 27 December 2026, Sections 14--16.
 \bibitem{Nie4} Z. Nie,
 \href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0}{\emph{Explicit thresholds for Yang's eigenvalue conjecture in all parities}},
 version 4.0, 27 December 2026, Sections 17--18.
+\bibitem{Nie6} Z. Nie,
+\href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/1ab353b8d39fc35e27b6a8d73d2d4aae59e5e1ca/paper.tex}{\emph{Sharp cuts and a power saving for Yang's eigenvalue conjecture}},
+version 6.0, 27 December 2026, Sections 7--8 and 36.
+
+\bibitem{ZY} T. Zhao and N. Yu,
+\href{https://github.com/trzstony/yang-even-cuts/blob/f514d0846b9cd2a45988037b82f3c733e3a9b8cc/Yang-B26.pdf}{\emph{Sharp Yang bounds for growing even fermionic cuts}},
+preprint, version 2, 31 December 2026, Theorem 1.1 and Sections 2--12.
+
 \bibitem{Nie5} Z. Nie,
 \href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0}{\emph{Yang's eigenvalue conjecture at the fifth cut and explicit thresholds in all parities}},
 version 5.0, 27 December 2026, Sections 19--24.
 
 \bibitem{B26} Open Quantum Problems,
-\href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}}, problem B26, accessed 27 December 2026.
+\href{https://openquantumproblems.com/p/B26}{\emph{Yang's conjecture on the largest eigenvalue of fermionic reduced density matrices}}, problem B26, accessed 31 December 2026.
 
 \bibitem{Schmidt} R. Reuvers,
 \href{https://arxiv.org/abs/1711.07943}{\emph{An algorithm to explore entanglement in small systems}},
@@ -7950,6 +8307,11 @@ Physics Commons PC-90157, December 2026.
 \bibitem{cut72} X. Zhang and Z. Cui,
 \href{https://github.com/DelicateNorman/pc-90157/blob/f7add6c2b58acf867a8b34a35094869de9684c9b/cut72.pdf}{\emph{Even cuts of 34 fermions and unequal even cuts of 36 fermions in 72 orbitals}},
 Physics Commons PC-90157, December 2026.
+
+\bibitem{late72} X. Zhang and Z. Cui,
+\href{https://github.com/DelicateNorman/pc-90157/blob/0fcbfdc50e70efc0ecf81c1ada024f20535c1b78/central72/central72.md}{\emph{The sharp 18/18 fermion split in 72 orbitals}} and
+\href{https://github.com/DelicateNorman/pc-90157/blob/5bdf6fdf69f0eb2c3ae35518a8f158aad21d5afb/more72/README.md}{\emph{Six more sharp Yang pairing triples in 72 orbitals}},
+Physics Commons PC-90157, 31 December 2026.
 
 \bibitem{ZClocal} X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/c040409583e10d9d30d4baf6e349c70fb1002ce3/yang/local.md}{\emph{A local bound for arbitrary complex perturbations of paired states}} and \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/c040409583e10d9d30d4baf6e349c70fb1002ce3/yang/balanced.md}{\emph{The equal-degree case. A one-third overlap test for any higher optimum}}, Physics Commons PC-90157, proposal 1816, December 2026.
 \bibitem{ZCtwenty} X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/pc-90157/blob/f7add6c2b58acf867a8b34a35094869de9684c9b/twenty.md}{\emph{Yang pairing for two six-forms in twenty orbitals}}, Physics Commons PC-90157, proposal 1816, December 2026.

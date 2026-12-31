@@ -1,22 +1,21 @@
 cff-version: 1.2.0
-message: "Cite the version of the preprint used in your work."
-title: "Sharp cuts and a power saving for Yang's eigenvalue conjecture"
-type: software
+message: "Please cite the preprint using the preferred citation."
+title: "Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios"
 authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "6.0"
-date-released: "2026-12-27"
+version: "7.0"
+date-released: "2026-12-31"
 repository-code: "https://github.com/GhoulRabbit/yang-pairing-fixed-order"
 url: "https://ghoulrabbit.github.io/yang-pairing-fixed-order/"
 preferred-citation:
   type: report
-  title: "Sharp cuts and a power saving for Yang's eigenvalue conjecture"
+  title: "Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios"
   authors:
     - family-names: Nie
       given-names: Zirun
   year: 2026
   month: 12
-  version: "6.0"
-  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0"
+  version: "7.0"
+  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0"

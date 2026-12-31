@@ -1,68 +1,58 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sharp cuts and a power saving for Yang's eigenvalue conjecture · Zirun Nie</title>
-<meta name="description" content="For Yang's fermionic eigenvalue conjecture at proportional cuts, the loss over the paired value decreases from order M^(1/2) to O(M^(49/200)) in all parities. The seventh and eighth cuts are sharp for even N and M at all sufficiently large M.">
-<meta name="citation_title" content="Sharp cuts and a power saving for Yang's eigenvalue conjecture">
+<title>Yang&#x27;s eigenvalue conjecture for even cuts with unrestricted degree ratios · Zirun Nie</title>
+<meta name="description" content="For every nontrivial even cut, Yang’s formula holds once the even particle and hole counts are sufficiently large. The full set of maximizers consists of pure pairing states. We remove the growth restriction in the argument of Zhao and Yu by controlling normalized mixed creation and annihilation operators.">
+<meta name="citation_title" content="Yang&#x27;s eigenvalue conjecture for even cuts with unrestricted degree ratios">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf">
 <meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
 <link rel="canonical" href="https://ghoulrabbit.github.io/yang-pairing-fixed-order/">
 <style>
-body{max-width:45rem;margin:4.5rem auto;padding:0 1.35rem;font:1.18rem/1.63 Georgia,serif;color:#161a25;background:white}h1,h2{font-weight:500;line-height:1.13;letter-spacing:-.025em}h1{font-size:clamp(2.25rem,6vw,3.35rem);margin:0 0 .5em}h2{font-size:1.63rem;margin:1.5em 0 .55em}header p,footer,nav{font:1rem/1.65 system-ui,sans-serif;color:#475266}nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:1.7rem 0;padding:1rem 0;border-block:1px solid #cbd1d9}a{color:#115180;text-underline-offset:.23em}footer{margin:2.5rem 0}footer p{overflow-wrap:anywhere}[lang=zh]{line-height:1.95}.formula{text-align:center;font:italic 1.18rem/1.55 Georgia,serif;overflow-wrap:anywhere}sup{line-height:0}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Sharp cuts and a power saving for Yang's eigenvalue conjecture", "author": {"@type": "Person", "name": "Zirun Nie"}, "datePublished": "2026-12-17", "dateModified": "2026-12-27", "version": "6.0", "url": "https://ghoulrabbit.github.io/yang-pairing-fixed-order/", "encoding": {"@type": "MediaObject", "contentUrl": "https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf", "encodingFormat": "application/pdf"}}</script>
-</head><body>
-<header><h1>Sharp cuts and a power saving for Yang's eigenvalue conjecture</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>27 December 2026 · Version 6.0</p></header>
-<nav>
-<a href="paper.pdf">Read PDF</a>
-<a href="paper.tex">LaTeX</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v6.0/VERIFICATION.md">Verification</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0/lean">Lean</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0">Version 2.0</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0">Version 3.0</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0">Version 4.0</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0">Version 5.0</a>
-<a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0">Version 6.0</a>
-<a href="SHA256SUMS">Checksums</a>
-<a href="CITATION.cff">Citation</a>
-</nav>
-<main>
-<h2>Largest eigenvalues of fermionic reduced density matrices</h2>
-<p>What is the largest eigenvalue of a fermionic reduced density matrix? C. N. Yang’s conjecture appears as <a href="https://openquantumproblems.com/p/B26">Open Quantum Problems B26</a>. Equivalently one asks for the maximum squared norm of an exterior product of two unit forms.</p>
-<h2>Proportional cuts and the seventh and eighth cuts</h2>
-<p>Let p be the size of the selected group, q the number of remaining particles and r the number of holes. Set M = p + q + r. Theorem 36.1 assumes that p, q and r are each at least ηM for fixed η &gt; 0. In all parities, the bound improves on <a href="https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/UNIFORM.md">Kuprel’s entropy estimate G</a> by a factor of order M<sup>51/200</sup>. For Yang's fermionic eigenvalue conjecture at proportional cuts, the loss over the paired value decreases from order M^(1/2) to O(M^(49/200)) in all parities. The seventh and eighth cuts are sharp for even N and M at all sufficiently large M.</p>
-<p>Theorems 29.1 and 30.1 give the exact values at the seventh and eighth cuts outside a finite set of even particle and orbital counts. These thresholds are existential. Section 33 treats blocks of at most four orbitals under a sign symmetry condition. The unrestricted conjecture remains open.</p>
-<h2>The fifth cut at every size</h2>
-<p>For <i>N</i> = 2<i>n</i> fermions on <i>M</i> = 2<i>m</i> orbitals with <i>m</i> ≥ <i>n</i> ≥ 3, the maximum at trace C(2<i>n</i>, 5) is</p>
-<p class="formula">C(n − 1, 2) C(m − n + 2, 2) / C(m − 1, 2).</p>
-<p>At <i>m</i> &gt; <i>n</i> ≥ 4 every maximizing state is pure. The proof detects an orbital of occupation one in a maximizing five-form. Removing it leaves a four-form paired with a form of odd degree in odd dimension. See Theorems 20.1, 21.1 and 21.4.</p>
-<h2>Particle numbers and parities</h2>
-<p>At the fifth cut the value holds whenever <i>N</i> − 5 or <i>M</i> − <i>N</i> is even. The case in which both are odd remains open in general. Theorem 24.1 treats the third cut in all parities. Corollary 21.3 classifies maximizers at the fourth cut in odd dimension.</p>
-<p>For even <i>M</i> and <i>N</i> the answer holds at every cut if <i>N</i> ≤ 20 or <i>M</i> ≤ 28. For odd <i>M</i> and <i>N</i> the bounds are 19 and 27 respectively. At fourteen particles and 24 orbitals the two odd cuts singled out in B26 have maxima 63/11 and 224/33. The proof uses the <a href="https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/COLOR.md">three-color construction of Kuprel</a>.</p>
-<p>For even particle and orbital counts the sixth-cut value follows here by transfer. <a href="https://github.com/DelicateNorman/pc-90157">Zhang and Cui</a> previously proved this value and the equality classification, and also obtained the sharp values at the even cuts through 32 particles or 70 orbitals.</p>
-<h2>Growing order and all parities</h2>
-<p>Consider <i>N</i> fermions on <i>M</i> orbitals, with the <i>K</i>-body reduced density normalized to trace binom(<i>N</i>, <i>K</i>). Write <i>K</i> = 2<i>k</i> + τ ≥ 2 with τ = 0 or 1, <i>a</i> = ⌊(<i>N</i>−<i>K</i>)/2⌋ and <i>b</i> = ⌊(<i>M</i>−<i>N</i>)/2⌋. For</p>
-<p class="formula">min(a, b) ≥ 10<sup>23</sup> k<sup>3</sup> (1 + τ log k)</p>
-<p>the largest possible eigenvalue equals</p>
-<p class="formula">(k+a)! (k+b)! (a+b)! / [ k! a! b! (k+a+b)! ].</p>
-<p>The order can grow with the number of particles and holes, and the filling fraction may approach zero or one. Theorem 1.1 and Corollary 12.1 classify the maximizing pure and mixed states. Theorems 10.2 and 11.2 give quantitative stability estimates for even and odd orders.</p>
-<h2>Explicit thresholds and odd orders</h2>
-<p>The <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0">first version</a> proved the formula for every fixed order once the particle and hole counts were sufficiently large. Version 2.0 gave an explicit threshold in all parities, including the odd orders singled out in B26. The proof uses the first two terms of a positive representation due to <a href="https://github.com/DelicateNorman/pc-90157">Zhang and Cui</a> and a bound for the sum of the first 4<i>k</i> eigenvalues at order 2<i>k</i>. For even <i>M</i>, <i>N</i> and <i>K</i>, Zhang and Cui give a smaller constant in their cubic threshold. The unrestricted finite problem remains open.</p>
-<section lang="zh">
-<h2>杨振宁特征值猜想的精确阶数与比例区间的幂次改进</h2>
-<p>当切分阶数、其补阶与空穴数均至少占总轨道数 M 的一个固定正比例时，定理 36.1 将上界相对配对值的损失从 M 的二分之一次幂降到至多常数乘 M 的 49/200 次幂，覆盖全部奇偶情形。粒子数与轨道数均为偶数时，第七、八阶已知精确到只剩有限多组参数。</p>
-<p>第 5 版给出杨振宁猜想在五阶的任意规模解。粒子数和轨道数均为偶数时，确定五粒子约化密度矩阵最大特征值，并在余下的粒子数和空穴数都至少为二时分类极值态。三阶覆盖全部奇偶情形，四阶覆盖所有奇数维数。偶数粒子与偶数轨道下，粒子数至多 20 或轨道数至多 28 时全阶成立。粒子数和轨道数均为奇数时，相应范围为 19 或 27。一般阶另有显式门槛、等号分类与稳定性估计。完整猜想仍开放。</p>
-</section>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios","name":"Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios","description":"For every nontrivial even cut, Yang’s formula holds once the even particle and hole counts are sufficiently large. The full set of maximizers consists of pure pairing states. We remove the growth restriction in the argument of Zhao and Yu by controlling normalized mixed creation and annihilation operators.","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-31","url":"https://ghoulrabbit.github.io/yang-pairing-fixed-order/","version":"7.0","sameAs":"https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf"}}</script></head>
+<body><main><header><p class="series">Research preprint · Version 7.0</p>
+<h1>Yang&#x27;s eigenvalue conjecture for even cuts with unrestricted degree ratios</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · Version 7.0, 31 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0">Version 7.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0">Version 6.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0">Version 5.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0">Version 4.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0">Version 3.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/lean-v4.37.1">Lean 4.37.1</a><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order">Repository</a></nav>
+<p>For every nontrivial even cut, Yang’s formula holds once the even particle and hole counts are sufficiently large. The full set of maximizers consists of pure pairing states. We remove the growth restriction in the argument of Zhao and Yu by controlling normalized mixed creation and annihilation operators.</p>
+<h2>Problem and results</h2>
+<p>What is the largest eigenvalue of a fermionic K-particle reduced density matrix at trace binomial(N,K)? Which states attain it?</p>
+<p>Sort K/2, (N−K)/2 and (M−N)/2 as positive integers r ≤ s ≤ t. If s is sufficiently large, the maximum equals (r+s)!(s+t)!(t+r)! divided by r!s!t!(r+s+t)!. All maximizing states are pure flat pairing states in a unitary frame.</p>
+<p>Zhao and Yu proved the result for large r and s ≤ C r². Theorem 37.1 uses their concentration, transfer and rigidity arguments with a bound independent of s. A second argument reaches the cubic range and joins Theorem 1.1.</p>
+<p>For even particle and orbital counts the fifth cut is sharp at every size, and the seventh and eighth cuts are sharp for sufficiently many orbitals. In every parity, when each degree is at least ηM the loss over the paired value is at most Oη(M^(49/200)).</p>
+<p>The general finite conjecture remains open. For the all-even case only finitely many pairs of the smaller half-degrees remain, with the largest half-degree unbounded.</p>
+<section lang="zh"><h2>无次数比例限制的费米子偶数切分与杨振宁最大特征值猜想</h2><p>三个正偶数 K、N−K、M−N 分别为切分阶数、剩余粒子数和空穴数。只要中位数充分大，猜想值就精确成立，且极值态全为纯配对态。本文沿用 Zhao 与 Yu 的集中、次数转移和刚性论证，去掉中间次数至多二次增长的条件。另一条证明把二次范围扩展至三次，再与本文原有显式界接合。</p></section>
+<h2>Problem sources and related work</h2>
+<ul><li><a href="https://openquantumproblems.com/p/B26">Open Quantum Problems B26</a></li><li><a href="https://github.com/trzstony/yang-even-cuts/blob/f514d0846b9cd2a45988037b82f3c733e3a9b8cc/Yang-B26.pdf">Zhao and Yu, Sharp Yang bounds for growing even fermionic cuts, v2</a></li><li><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0">Sharp cuts and a power saving for Yang’s eigenvalue conjecture, v6</a></li><li><a href="https://github.com/DelicateNorman/pc-90157/tree/5bdf6fdf69f0eb2c3ae35518a8f158aad21d5afb">Zhang and Cui, explicit finite ranges in 72 orbitals</a></li></ul>
+<h2>Supplementary files</h2>
+<ul><li><a href="VERIFICATION.md">VERIFICATION.md</a></li><li><a href="blocks.json">blocks.json</a></li><li><a href="certificates.json">certificates.json</a></li><li><a href="certificates.py">certificates.py</a></li><li><a href="certificates.txt">certificates.txt</a></li><li><a href="check-cones.txt">check-cones.txt</a></li><li><a href="check-equality.txt">check-equality.txt</a></li><li><a href="check-fifth-equality.txt">check-fifth-equality.txt</a></li><li><a href="check-odd4.txt">check-odd4.txt</a></li><li><a href="checks.py">checks.py</a></li><li><a href="checks.txt">checks.txt</a></li><li><a href="checks20.txt">checks20.txt</a></li><li><a href="checks5.txt">checks5.txt</a></li><li><a href="color_check.py">color_check.py</a></li><li><a href="color_check.txt">color_check.txt</a></li><li><a href="edge4.json">edge4.json</a></li><li><a href="eq-rays.json">eq-rays.json</a></li><li><a href="fifth-equality.json">fifth-equality.json</a></li><li><a href="finite-5.json">finite-5.json</a></li><li><a href="finite-7.json">finite-7.json</a></li><li><a href="finite-checks.txt">finite-checks.txt</a></li><li><a href="four-cones.json">four-cones.json</a></li><li><a href="identities.py">identities.py</a></li><li><a href="identities.txt">identities.txt</a></li><li><a href="lean/README.md">lean/README.md</a></li><li><a href="lean/Yang.lean">lean/Yang.lean</a></li><li><a href="lean/Yang/Counts.lean">lean/Yang/Counts.lean</a></li><li><a href="lean/Yang/Exchange.lean">lean/Yang/Exchange.lean</a></li><li><a href="lean/Yang/Gaps.lean">lean/Yang/Gaps.lean</a></li><li><a href="lean/Yang/Gram.lean">lean/Yang/Gram.lean</a></li><li><a href="lean/Yang/Pair.lean">lean/Yang/Pair.lean</a></li><li><a href="lean/Yang/Transfer.lean">lean/Yang/Transfer.lean</a></li><li><a href="lean/checked-sources.sha256">lean/checked-sources.sha256</a></li><li><a href="lean/lakefile.toml">lean/lakefile.toml</a></li><li><a href="lean/lean-toolchain">lean/lean-toolchain</a></li><li><a href="lean/verification-4.37.1.json">lean/verification-4.37.1.json</a></li><li><a href="lean/verification.txt">lean/verification.txt</a></li><li><a href="lean/verify-4.37.1.py">lean/verify-4.37.1.py</a></li><li><a href="lean/verify.py">lean/verify.py</a></li><li><a href="ledger.json">ledger.json</a></li><li><a href="ninth-11-check.txt">ninth-11-check.txt</a></li><li><a href="ninth-11.json">ninth-11.json</a></li><li><a href="orbitals24.json">orbitals24.json</a></li><li><a href="orbitals26.json">orbitals26.json</a></li><li><a href="orbitals28.json">orbitals28.json</a></li><li><a href="parity-results.txt">parity-results.txt</a></li><li><a href="particles16-5.json">particles16-5.json</a></li><li><a href="particles16-7.json">particles16-7.json</a></li><li><a href="particles18-5.json">particles18-5.json</a></li><li><a href="particles18-7.json">particles18-7.json</a></li><li><a href="particles18-9.json">particles18-9.json</a></li><li><a href="particles20-4.json">particles20-4.json</a></li><li><a href="particles20-5.json">particles20-5.json</a></li><li><a href="rawdual0.json.gz">rawdual0.json.gz</a></li><li><a href="rawdual2.json.gz">rawdual2.json.gz</a></li><li><a href="reduction.json">reduction.json</a></li><li><a href="reverse-dual.json.gz">reverse-dual.json.gz</a></li><li><a href="reverse-map.json.gz">reverse-map.json.gz</a></li><li><a href="reverse-results.txt">reverse-results.txt</a></li><li><a href="reverse_channels.py">reverse_channels.py</a></li><li><a href="reverse_tests.py">reverse_tests.py</a></li><li><a href="rotation/check_beyond_powers.py">rotation/check_beyond_powers.py</a></li><li><a href="rotation/check_beyond_powers.txt">rotation/check_beyond_powers.txt</a></li><li><a href="rotation/check_fifth.py">rotation/check_fifth.py</a></li><li><a href="rotation/check_fifth.txt">rotation/check_fifth.txt</a></li><li><a href="rotation/check_moment.py">rotation/check_moment.py</a></li><li><a href="rotation/check_moment.txt">rotation/check_moment.txt</a></li><li><a href="rotation/check_quarter.py">rotation/check_quarter.py</a></li><li><a href="rotation/check_quarter.txt">rotation/check_quarter.txt</a></li><li><a href="rotation/check_sixth.py">rotation/check_sixth.py</a></li><li><a href="rotation/check_sixth.txt">rotation/check_sixth.txt</a></li><li><a href="seventh-13-check.txt">seventh-13-check.txt</a></li><li><a href="seventh-13.json">seventh-13.json</a></li><li><a href="third-odd-check.txt">third-odd-check.txt</a></li><li><a href="third-odd.json">third-odd.json</a></li><li><a href="uniform7-results.txt">uniform7-results.txt</a></li><li><a href="verify_16.py">verify_16.py</a></li><li><a href="verify_18.py">verify_18.py</a></li><li><a href="verify_20.py">verify_20.py</a></li><li><a href="verify_20_four.py">verify_20_four.py</a></li><li><a href="verify_24.py">verify_24.py</a></li><li><a href="verify_26.py">verify_26.py</a></li><li><a href="verify_28.py">verify_28.py</a></li><li><a href="verify_arc.py">verify_arc.py</a></li><li><a href="verify_cones.py">verify_cones.py</a></li><li><a href="verify_equality.py">verify_equality.py</a></li><li><a href="verify_fifth_equality.py">verify_fifth_equality.py</a></li><li><a href="verify_finite.py">verify_finite.py</a></li><li><a href="verify_ninth_11.py">verify_ninth_11.py</a></li><li><a href="verify_odd4.py">verify_odd4.py</a></li><li><a href="verify_parity.py">verify_parity.py</a></li><li><a href="verify_reduction.py">verify_reduction.py</a></li><li><a href="verify_reverse.py">verify_reverse.py</a></li><li><a href="verify_seventh_13.py">verify_seventh_13.py</a></li><li><a href="verify_third_odd.py">verify_third_odd.py</a></li><li><a href="verify_uniform7.py">verify_uniform7.py</a></li><li><a href="repository-attributes.txt">Git attributes</a></li><li><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v7.0/.gitattributes">Repository .gitattributes</a></li></ul>
+<h2>Verification</h2>
+<p>The Lean files cover 28 supporting statements from earlier versions. The uniform even-cut theorem, its equality cases and the alternative cubic argument in Section 37 are proved analytically.</p>
 <h2>Citation</h2>
-<p style="overflow-wrap:anywhere">Zirun Nie (2026). <i>Sharp cuts and a power saving for Yang's eigenvalue conjecture</i>. Version 6.0. <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0">https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0</a></p>
-</main>
-<footer>
-<p>The <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v6.0/VERIFICATION.md">verification guide</a> gives exact certificate checks for Sections 29, 30 and 33 and finite tests of the conventions in Section 36. The estimate at proportional cuts has an analytic proof. The <a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v6.0/lean/README.md">Lean files</a> cover 28 supporting statements of the paired-state argument.</p>
-<p>I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang&#x27;s full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs.</p>
-<p><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order">Repository</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></p>
-</footer>
-</body></html>
+<p class="cite">Zirun Nie. Yang&#x27;s eigenvalue conjecture for even cuts with unrestricted degree ratios. Preprint, version 7.0, 31 December 2026. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<footer><a href="https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v7.0/README.md">Repository overview</a></footer></main></body></html>
