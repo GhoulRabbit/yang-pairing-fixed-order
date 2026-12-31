@@ -24,7 +24,7 @@
 \newcommand{\sV}{\mathcal V}
 \newcommand{\N}{\mathcal N}
 \newcommand{\Q}{\mathcal Q}
-\hypersetup{pdftitle={Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Yang's eigenvalue conjecture for even cuts and families of odd cuts},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
@@ -33,13 +33,13 @@
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for even cuts\\ with unrestricted degree ratios\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Yang's eigenvalue conjecture for even cuts\\ and families of odd cuts\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 7.0, 31 December 2026
+\vspace{3pt}Version 8.0, 31 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We prove Yang's eigenvalue conjecture for every even cut of an even number of fermions with an even number of holes, provided the particle and hole counts are sufficiently large. More generally, for positive even degrees $K,N-K,M-N$ it suffices that the middle of the three be sufficiently large. Every maximizing state is a pure pairing state. For sorted half-degrees $r\le s\le t$ with $r$ large, Zhao and Yu proved the result for $s\le Cr^2$. We remove this restriction by normalizing mixed creation and annihilation operators before applying their exponential estimates. A second proof joins a cubic extension of their range to our earlier fixed-order bounds. We also prove the fifth-cut formula at every size in Open Quantum Problems B26, the seventh and eighth for all sufficiently large even dimensions and even particle counts, and an $O_\eta(M^{49/200})$ loss in all parities when each degree is at least $\eta M$.
+We prove Yang's eigenvalue conjecture for all positive even degrees $K,N-K,M-N$ whose median is sufficiently large. We also obtain the exact maximum and all equality cases for two odd degrees and one even degree in windows wider than the square-root scale about infinitely many proportions, including equal thirds. For the even problem Zhao and Yu treated sorted half-degrees $r\le s\le t$ with $r$ large and $s\le Cr^2$. Normalizing mixed operators removes the restriction on $s$. For odd inputs we cross the two factors in a weighted exterior product and use a quarter turn on two copies to get the sharp constant. A bound on discrete differences transports this estimate back to a single degree. We also prove the fifth-cut formula at every size in Open Quantum Problems B26 and the seventh and eighth for all sufficiently large even dimensions and even particle counts.
 
 \section{Largest eigenvalues of fermionic density matrices}
 
@@ -53,9 +53,27 @@ The equality condition is the same at every cut. The state must be pure and, in 
 
 Write the three degrees in increasing order as $2r,2s,2t$. At large $r$, Zhao and Yu \cite[Theorem~1.1]{ZY} prove the exact result for $s\le Cr^2$ with $C$ fixed and $t$ arbitrary. They use estimates from version 6.0 of this paper \cite{Nie6} and develop a concentration and rigidity argument. Our proof in Section~\ref{sec:yang-large} uses that argument. We control products of normalized test operators at a cost independent of the middle degree. This allows $s$ to grow arbitrarily fast with $r$. A shorter argument at the end of that section reaches $s\le Cr^3$ and then uses Theorem~\ref{main}. Both arguments leave only finitely many pairs $(r,s)$ in the all-even problem, with $t$ still unbounded.
 
+The first new odd family in Section~\ref{sec:two-odd} has
+$N=4r+2$, $M=6r+2$ and $K=2r+1$. The proposed pairing
+has one singleton on each side of the cut. For large $r$ the
+exact maximum is
+\[
+             \frac{(2r)!^3}{r!^3(3r)!}.
+\]
+All maximizing states are pure. Their state vectors consist of
+two occupied orbitals times a uniform choice of $2r$ pairs among
+the remaining $3r$. The result persists under changes of all three
+degrees on a scale larger than $\sqrt M$, preserving parity and
+total dimension. Theorem~\ref{thm:two-odd} also treats an infinite
+sequence of other proportions. At general interior proportions with
+two odd degrees we give the factor in \eqref{eq:odd-interior}.
+For any parities in the interior a bounded factor already follows
+by adjoining one distinct new orbital to each odd input, then
+using the even theorem and comparing factorials.
+
 For other parities a quantitative bound is useful. When $K$, $N-K$ and $M-N$ all grow in proportion to $M$, the entropy comparison of Kuprel \cite[Theorem A of the uniform bounds]{Kuprel} exceeds the proposed value by a factor of order $\sqrt M$.
 
-We reduce this factor to $O_\eta(M^{49/200})$ when each of the three degrees is at least $\eta M$. Theorem~\ref{thm:powersave} applies without a parity assumption or a restriction on the supports of the forms. In the two-copy comparison a determinant can have rotation coefficient one at every angle. We use stationarity of a maximizing triple to rule out concentration on a determinant in any basis. A bound on small spherical caps alone would then give a factor $M^{1/4}$ over the conjectured value by summing absolute values of the spin coefficients. To go further we estimate the width of a peak at the specified angle and use cancellation on an interval about it.
+The independent two-copy argument in Section~\ref{sec:powersave} reduces this factor to $O_\eta(M^{49/200})$ when each of the three degrees is at least $\eta M$. Theorem~\ref{thm:powersave} applies without a parity assumption or a restriction on the supports of the forms. In the two-copy comparison a determinant can have rotation coefficient one at every angle. We use stationarity of a maximizing triple to rule out concentration on a determinant in any basis. A bound on small spherical caps alone would then give a factor $M^{1/4}$ over the conjectured value by summing absolute values of the spin coefficients. To go further we estimate the width of a peak at the specified angle and use cancellation on an interval about it.
 
 For $K=7,8$ and even $N,M$ we obtain Yang's exact value for all sufficiently large $M$, uniformly for $K\le N\le M$ (Theorems~\ref{thm:uniform7} and \ref{thm:reverse7}). Thus only finitely many parameter pairs remain at these two cuts. The thresholds in this assertion are existential. We prove the claim for the seventh cut first at large particle number and then in the reverse regime of fixed particle number with many holes.
 
@@ -8203,8 +8221,432 @@ There is an absolute integer $s_0$ such that the formula and all equality conclu
 Take an integer $r_0$ as in Theorem~\ref{thm:yang-large} and put $s_0=10^{23}r_0^3$. If $r<r_0$, then $t\ge s\ge10^{23}r^3$. Use Theorem~\ref{main} with the smallest degree first. The symmetry of the volume coefficient gives the common pairing frame in every ordering. The argument with a fixed top eigenvector at the end of the proof of Theorem~\ref{thm:yang-large} applies also when $r=1$, since $1\le k<n$. If $r\ge r_0$, Theorem~\ref{thm:yang-large} applies directly. Finally at least one of $K,N-K$ is at least $N/2$, so two of the three degrees are at least $2s_0$ under the stated conditions.
 \end{proof}
 
+\section{Odd cuts near a sequence of proportions}\label{sec:two-odd}
+For integers $j\ge3$ put
+\[
+ \theta=\frac{\pi}{2j},\qquad c=\tan^2\theta,\qquad a=b=\frac{1-c}{2}.
+\]
+The first choice gives $a=b=c=1/3$. The restriction on the angle will enter at exactly one point. A quarter turn exchanges the two odd inputs. On the negative eigenspace of that exchange a turn by $\theta$ has real part at most $\cos(2\theta)$.
+
+\begin{theorem}\label{thm:two-odd}
+Fix $j\ge3$ and $0<\delta<1/4800$. Let $r+s+t=m$ and
+\[
+ |r-ma|+|s-mb|+|t-mc|\le m^{1/2+\delta}.
+\]
+For all sufficiently large $m$, the squared maximum in dimension $2m+2$ at degrees $(2r+1,2s+1,2t)$ is $Y(r,s,t)$. Up to phases and a common frame, the maximizing triples are
+\[
+ e_1 F_r,\qquad e_2 F_s,\qquad F_t ,
+\]
+where the flat powers use $m$ pairs orthogonal to $e_1,e_2$.
+\end{theorem}
+
+For instance the cuts $K=2r+1$ of $N=4r+2$ fermions on
+$M=6r+2$ orbitals are covered for all large $r$. We first
+obtain a sharp norm on sums of odd forms. To use it for a single
+degree we adapt the pair concentration argument of Zhao and Yu
+\cite{ZY}, then bound a discrete derivative of the shifted
+volumes on both sides of their original degrees.
+
+\subsection{The weighted inequality for two odd inputs}
+
+We use the volume normalization of \cite[\S2]{ZY}. For $d=2n$ and positive fractions $(a,b,c)$ of sum one put $v(x)=[x(1-x)]^{1/4}$,
+\[
+ {\cal W}(X,Y,Z)=
+ \frac{[(D_{v(a)}X)(D_{v(b)}Y)(D_{v(c)}Z)]}
+      {[(1-a)(1-b)(1-c)]^{d/4}},
+\]
+where $D_\lambda$ acts on degree $k$ by $\lambda^k$. After optimization over the third unit input the absolute value becomes
+\[
+ {\cal L}(X,Y)=g^{-n}\|(D_A X)(D_B Y)\|,\qquad
+ A=\frac{v(a)}{v(c)},\quad B=\frac{v(b)}{v(c)},\quad
+ g^2=\frac{(1-a)(1-b)}c .
+\]
+Write $R_\varphi$ for the rotation of two copies of the orbital space, acting on their joint exterior algebra. Denote by $U_{XY}(\varphi)$ its expectation in the unit vector $X(e)Y(e')$, and by $U_X$ the case of identical inputs. For definite parities this expectation is real since conjugation by parity in the second copy reverses the angle.
+
+\begin{lemma}\label{lem:odd-cross}
+For $a=b=(1-c)/2$ and arbitrary unit odd vectors $X,Y$, allowing sums of degrees,
+\[
+ {\cal L}(X,Y)^2\le U_{XY}(\arctan\sqrt c).
+\]
+For $c=\tan^2(\pi/(2j))$, $j\ge3$, one has the sharp inequality
+\[
+ {\cal L}(X,Y)^2\le K^2,\qquad K^2=\frac{1}{1+c}.
+\]
+If the squared value is at least $K^2-\epsilon$, then $1-U_X(\theta)+1-U_Y(\theta)=O(\epsilon)$.
+\end{lemma}
+\begin{proof}
+We cross the two bra factors in the signed factorization of \cite[\S8.1]{ZY}. Set
+\[
+ u=a/\sqrt c,\quad w=\sqrt c,\quad Q=u+w,\quad
+ \sigma=(1+c)^{-1/2},\quad \tau=\sqrt c\,\sigma ,
+\]
+so $g^2=1+u^2$, $A=B$, $A^2=g\sigma=Q\sigma$.
+On the ordinary tensor square write $C=\sum_i\iota_i\otimes\iota_i$, $U=C^*$, $\Delta_h=D_h\otimes D_h$. The squared product norm before division by $g^{2n}$ is the inner product of
+\[
+ e^{-uU}e^{C/Q}\Delta_{A\sqrt Q}(\bar X\otimes Y),
+ \qquad
+ e^{-wC}\Delta_{A/\sqrt Q}(\bar X\otimes Y).
+\]
+Indeed moving $e^{-uU}$ to the right leaves $e^{-QC}$ on that side. With increasing lists $I,J,K',L$ the expansion has coefficients
+\[
+ (-1)^{|L|} A^{2(|K'|+|L|+|I|+|J|)}
+ X_{K'I}\overline{Y_{K'J}}\,\overline{X_{LI}}Y_{LJ}
+\]
+with wedge signs within lists. These are the determinant matchings for $XY$ against $YX$, with both factors dilated by $A$. The shuffle between $K'ILJ$ and $K'JLI$ has sign $(-1)^{|I|}$ because $|I|,|J|$ have the same parity. This is $-(-1)^{|L|}$. The extra minus cancels $YX=-XY$. Repeated coordinates across the two factors occur with all their cancelling matchings.
+
+The two-by-two factorization of \cite[\S2]{ZY} gives each vector the same norm after dividing the first by $g^{2n}$. Indeed $Q/(g\sqrt{1+w^2})=\sigma$ and $(1-uw)/(g\sqrt{1+w^2})=\tau$. The first normalized vector is a unitary image of
+\[
+ H_{IJ}=\sigma^{(|I|+|J|)/2}\sum_{K'}\tau^{|K'|}
+             \overline{X_{K'I}}Y_{K'J}.
+\]
+The second differs from $H$ only by row signs $(-1)^{1+|I|}$. Cauchy--Schwarz gives the bound $\|H\|_{\HS}^2$. Interchange the roles of retained and contracted lists in this sum. The shuffle sign disappears since $|I|+|J|$ is even. We obtain
+\[
+ \sum_{K',L}\tau^{|K'|+|L|}
+ \left(\sum_I \sigma^{|I|}\overline{X_{IK'}}X_{IL}\right)
+ \left(\sum_J \sigma^{|J|}Y_{JK'}\overline{Y_{JL}}\right).
+\]
+This is the exchange expansion for $U_{XY}(\arctan\sqrt c)$, since the moved sets $K',L$ have equal parity.
+
+Take the specified angle and start with orthonormal $X,Y$. Write $v=X(e)Y(e')$, $v'=Y(e)X(e')$. On odd inputs the sign from the quarter turn is cancelled by the interchange of the two odd factors. Hence $v_\pm=(v\pm v')/\sqrt2$ are unit eigenvectors of $R_{\pi/2}$ with eigenvalues $\pm1$. Both eigenspaces are preserved by every rotation and $R_\theta^j=R_{\pi/2}$. On the negative space the eigenvalues of $R_\theta$ are among the $j$th roots of $-1$. Thus
+\[
+ U_{XY}(\theta)\le\tfrac12(1+\cos(\pi/j))=\cos^2\theta=K^2.
+\]
+For general $X,Y$ subtract from $Y$ its component along $X$, which leaves the product unchanged. This gives $\mathcal L(X,Y)^2\le(1-|\langle X,Y\rangle|^2)K^2$. Sharpness follows by putting the two odd singletons on one plane and the common flat Gaussian products with occupations $a,b,c$ on all other planes.
+
+For the inverse assertion suppose first that $X,Y$ are orthonormal. Every orthonormal change of basis in their span preserves $\mathcal L$ by alternation. For each such basis the positive quarter-turn vector satisfies $\|(R_\theta-I)v_+\|^2\le4\epsilon$. Apply this to the pairs $(X+Y,X-Y)/\sqrt2$ and $(X+\mathrm iY,X-\mathrm iY)/\sqrt2$. Their positive vectors are $(X\otimes X\mp Y\otimes Y)/\sqrt2$ in two-copy ordering. This bounds both identical-input displacements by $O(\sqrt\epsilon)$. In the general case Gram--Schmidt changes $Y$ by $O(\sqrt\epsilon)$ and preserves the lower bound after normalization. Squaring the displacement estimates proves the result.
+\end{proof}
+
+
+\subsection{The forced singletons}
+
+Let $n=m+1$, let $f_i$ denote the determinants of $m$ orthonormal planes, and write
+\[
+ G_p=\prod_{i=1}^m(\sqrt{1-p}+\sqrt p\, f_i).
+\]
+Suppose unit vectors $X,Y,Z$ of parities odd, odd, even have $|\mathcal W|\ge K-O(m^{-\nu})$ for some fixed $\nu>0$, at the fractions of Theorem~\ref{thm:two-odd}. Then in a common unitary frame and up to separate phases,
+\begin{equation}\label{eq:forced-singletons}
+ X=e_1G_a+o(1),\qquad Y=e_2G_a+o(1),\qquad Z=G_c+o(1)
+\end{equation}
+in norm, where the $m$ planes are orthogonal to $e_1,e_2$.
+
+Indeed $1-U_X(\theta)=O(m^{-\nu})$ by Lemma~\ref{lem:odd-cross}. Toggle one mode to obtain an even vector with the same return. Apply the rotation inverse estimate of \cite[\S8.2]{ZY} with $B_0=\sin^2\theta>0$. The degree expectation is at most $2m+2$, so its vacuum deficit $\Delta$ tends to zero. Otherwise the logarithmic factor there would be $O(\log m)$ along a subsequence with $\Delta$ bounded below. The gap $1-e^{-B_0}$ away from the vacuum gives convergence in norm to the vacuum orbit. Undoing the toggle places $X$ within $o(1)$ of an odd pure Gaussian.
+
+To see its form, take an orthonormal basis of modes and write the $2n$ independent annihilators of a pure Gaussian as linear combinations of creations and removals, by conjugating vacuum annihilators. If their removal matrix is invertible, there is a basis of annihilators $\iota_i+\sum_j H_{ij}L_{e_j}$ with $H$ skew by anticommutation. The lowest nonzero degree must then be zero, since every coordinate contraction annihilates it. Thus for the odd Gaussian a nonzero pure creation annihilates the state, giving a filled orbital $e_1$. Remove that orbital. More explicitly, extend its normalized creation to an orthonormal basis of annihilators by the canonical anticommutation relations. The rest involve no operator on $e_1$ and descend to the complement. Continue until the removal matrix is invertible. At that stage the state is proportional to $\exp(-\sum_{i<j}H_{ij}e_ie_j)$ by direct differentiation. The filled orbitals number an odd integer, and in the remaining odd dimension a skew matrix has a null direction. Pair all but the first filled orbital and leave a vacant orbital $e_2$. The standard two-form decomposition now gives
+\[
+ X=e_1\prod_{i=1}^m(\sqrt{1-p_i}+\sqrt{p_i} f_i)+o(1),
+ \qquad 0\le p_i\le1.
+\]
+Replacing $X$ by this unit model costs $o(1)$ by Lemma~\ref{lem:odd-cross}.
+
+The normalized multiplication on the exceptional plane kills terms containing $e_1$. Its two remaining squared singular values, on the vacuum and $e_2$, are respectively $A^2/g^2$ and $A^4/g^2=K^2$. Since $c\le1/3$, $A\ge1$. On each ordinary plane the even and odd blocks before division by $g$ are
+\[
+ M(p)=\begin{pmatrix}\sqrt{1-p}&0\\ A^2\sqrt p&A^2\sqrt{1-p}\end{pmatrix},
+ \qquad A\sqrt{1-p}\,I.
+\]
+The blocks after division are contractions by \cite[Lemma~2.1]{ZY} on even inputs and $A^2/g^2=2\sqrt c/(1+c)^{3/2}<1$ on odd inputs. Direct expansion gives
+\[
+ \det(g^2 I-M^*M)=A^4(p-a)^2 .
+\]
+The smaller even squared singular value after normalization is at most $A^4/g^2=K^2<1$ by the second column. Consequently, with a constant $\kappa<1$ depending only on $j$, every unit input orthogonal to the product of $e_2$ with the leading even right lines has squared output at most $\kappa K^2$ on the odd domain. Indeed a term using the exceptional vacuum must use an odd block on an ordinary plane. The tensor structure holds with the exceptional plane placed first, since every ordinary multiplying factor is even. Near equality therefore implies that $Y$ is $o(1)$ from this product up to phase and that the product of all leading even squared singular values tends to one. The determinant identity bounds each leading deficit below by a constant times $(p_i-a)^2$. Thus $\sum_i(p_i-a)^2=o(1)$.
+
+The normalized leading right vector at $p=a$ is $(\sqrt{1-a},\sqrt a)$, as one checks by multiplication. It depends smoothly on $p$ near $a$ by simplicity. The squared distance between products of unit vectors with nonnegative inner products is at most the sum of the local squared distances. We obtain the first two assertions of \eqref{eq:forced-singletons}. For these exact models the normalized complementary output is $G_c$, since the ratio of vacant to filled coefficients on each output plane is $(1-a)/(2A^2\sqrt{a(1-a)})=\sqrt{c/(1-c)}$. Equality in the limit in the complementary Cauchy--Schwarz inequality gives the last assertion.
+
+
+\subsection{Concentration at two odd degrees}
+
+Write $r_1=r,r_2=s,r_3=t$, $(\epsilon_1,\epsilon_2,\epsilon_3)=(1,1,0)$, $p_i=2r_i+\epsilon_i$, $\widehat r_i=p_i/2$ and $n=m+1$. Let $F$ denote the squared maximum. In this subsection assume only that all three $r_i$ lie between $\eta m$ and $(1-\eta)m$, with fixed $\eta>0$.
+
+We first have a bounded comparison on this entire range. Append two unused orbitals, wedge one into each odd input, and leave the even input intact. The all-even theorem, Theorem~\ref{thm:yang-large}, gives
+\begin{equation}\label{eq:odd-crude}
+ \begin{aligned}
+ 1\le \rho^2:=\frac{F}{Y(r,s,t)}
+ &\le\frac{Y(r+1,s+1,t)}{Y(r,s,t)}\\
+ &=\frac{(r+s+2)(r+s+1)(r+t+1)(s+t+1)}
+ {(r+1)(s+1)(m+1)(m+2)}=O_\eta(1).
+ \end{aligned}
+\end{equation}
+The lower bound uses the paired example with distinct singletons.
+
+Use the notation of \cite[\S\S2--7]{ZY} for the spectral truncations and the shifts. We detail the dependence on parity. In their entropy, one-body and pair estimates take $d=2n$ and the actual half-degrees $\widehat r_i$, so the fractions there are $\widehat r_i/n$ and the scales are $\widehat R_i=\widehat r_i(1-\widehat r_i/n)$. Initially order the slots by increasing degree. Permutations contribute only a global sign.
+\begin{itemize}
+\item The weighted multiplication and volume inequalities of \cite[\S2]{ZY}, including coordinate-dependent weights, apply with constant one to arbitrary inputs of definite parity. Apply the even inequality to two copies on disjoint blocks. The sign from moving the middle factors past one another is fixed by parity, so taking square roots gives the assertion. Stirling's formula with the paired lower bound gives $W/F=O_\eta(\sqrt m)$, since shifting all factorial arguments by bounded amounts in the interior changes the entropy at its actual fractions by bounded factors. Integer transfers of half-degrees preserve parity, and the same entropy concavity gives the transfer bound (2.5) of \cite{ZY}, with the integral part of the donating half-degree as upper limit. The one-body estimate (2.6) follows without change.
+\item The exchange expansion (3.1) holds at either parity. The sign from moving $h$ entries each way, including the rotation signs, is $(-1)^{2p_i h-h^2+h}=1$. A quarter turn fixes identical copies also at odd parity. The doubled vectors $P_f$ in \cite[\S3]{ZY} have even degree parity. Multiplication of two such vectors has the extra constant sign $(-1)^{p_i p_j}$ from regrouping copies, immaterial in norm. This proves the same starting return bound. The many-copy estimate uses even moment forms on the label space at either parity. Indeed an odd number of Majoranas in any copy has zero expectation. In the remaining terms each parity string from a later copy occurs an even number of times after grouping by copy. In successive compressions against fresh odd copies the intervening parities can reverse the rotation angle, which gives the same compression by parity on the fresh copy. The compressed operator preserves the parity of the first copy. Thus the small-angle argument and the primitive projection proof of (3.6) apply. The middle degree $q$ still satisfies $q<d/2$.
+\item In Lemma~4.2 of \cite{ZY} take all mixed variations with the inputs kept in their original slots. More explicitly, let $\omega=[x_1x_2x_3]/\sqrt F$. Define
+$(u,T_{ij}v)_{\mathbb R}$ as the real part of the volume with
+$u,v$ replacing entries $i,j$ in order, multiplied by
+$\bar\omega/\sqrt F$. Use the same phase for the shifted map.
+Then $T_{ji}=T_{ij}^*$ over the reals and $T_{ij}x_j=x_i$. Multiplication by powers of the two-form is even, so the transfers have the same signs. The tests in (5.2) follow directly since $q\asymp_\eta m$ and $\sigma=O_\eta(m^{-1/2}\log m)$ there. The classes of test vectors in \cite[\S5]{ZY} already admit both parities and the coefficient induction uses the parity of the operator, independently of that of the tested vector. Thus Proposition~5.1 and the comparison with (3.6) give a common unit two-form $w$ with
+\[
+ \|\iota_w x_i\|^2/\widehat R_i\ge 1-O_\eta(m^{-1/1100})
+\]
+for every maximizing triple $(x_i)$.
+\item The two affine bounds in \cite[(6.2)]{ZY} hold at half-integral half-degree $h$ as written. The summing contraction and creation maps there have squared norms $2(n-h+1)$ and at most $2h+2$ respectively, by the ordinary degree count. In the central windows $h>1$, so the bounds intersect to give $\|\iota_w x\|^2\le h(n-h+1)/n$ for a unit $x$. Consequently truncation at width $m^{-1/1200}$ costs $O_A(m^{-A})$ for every fixed $A$ as in \cite[\S6]{ZY}.
+\end{itemize}
+
+\subsection{A two-sided bound for shifts beyond the central scale}
+
+We give a replacement for the interpolation in \cite[\S7.2]{ZY}.
+A forward shift damps the positive part of a spectral difference,
+and a backward shift damps its negative part. Applying this to a
+first difference makes the costs of the multipliers summable up to
+a logarithm. This will allow the center of the binomial weights to
+move by more than a standard deviation.
+
+Use the integral parameters
+\[
+ a_i'=r_i/m,\quad R_i=r_i(1-a_i'),\quad
+ P_i=L_w/\sqrt{R_i},\quad B_i=P_iP_i^* .
+\]
+Put $\epsilon=m^{-1/1200}$, $L=\lfloor m^{1/2+1/4800}\rfloor$
+and $S=m^{1/2+\delta}$ with $0<\delta<1/4800$. Set
+$\nu=(1/4800-\delta)/2>0$.
+Use the normalized central projections $X_i$ onto $|B_i-1|\le
+2\epsilon$ at the original degrees. Replacing $\widehat R_i$
+by $R_i$ costs $O_\eta(1)$ in the scale and $O_\eta(1/m)$ in
+the normalized operator. Write $V_{i,l}$ for the product of the
+polar partial isometries of $P_i$ from shift zero to shift $l$,
+using adjoints for negative shifts. All these maps are contractions.
+
+\begin{lemma}\label{lem:odd-shift}
+For $l_1+l_2+l_3=0$ and $\max_i|l_i|\le 4S$, one has
+\[
+ \frac{[(V_{1,l_1}X_1)(V_{2,l_2}X_2)(V_{3,l_3}X_3)]}
+      {\sqrt{Y(r_1+l_1,r_2+l_2,r_3+l_3)}}
+  = \frac{[x_1x_2x_3]}{\sqrt{Y(r_1,r_2,r_3)}}+
+                  O_{\eta,\delta}(m^{-\nu}).
+\]
+\end{lemma}
+\begin{proof}
+We first check the one-step estimate of \cite[\S7.1]{ZY} on the
+larger window $|l|\le 5L$. Suppress $i$, put $b=r_i$, $R=R_i$,
+$B_l=B_i$ on layer $l$ and $C'=P_i^*P_i R-B_iR$.
+Then $\|C'\|\le1$. The polar identity gives
+$\|B_lV_l-V_lB_0\|\le |l|/R$. The affine bounds with
+$h=b+l+\epsilon_i/2$ and $n=m+1$ give
+\[
+ E_l=1+C_\eta L/m-B_l\succeq0,\qquad
+ -C_\eta' E_l\preceq C'_l-(1-2b/m)I\preceq C_\eta' E_l .
+\]
+Indeed $h(n-h+1)/(nR)=1+O_\eta(L/m)$ and
+$h/n=b/m+O(L/m)$. The two denominators in the affine comparison
+are of order $m$. On the central domain $\|E_lV_l\|=O_\eta(\epsilon)$
+since $L/m=o(\epsilon)$. Factoring the middle operator through
+$E_l^{1/2}$ therefore gives
+$\|(C'_l-(1-2b/m)I)V_l\|=O_\eta(\sqrt\epsilon)$.
+Sum the polar intertwining errors along the path to $l$. This yields
+\[
+ \|B_lV_l-V_l(B_0+(1-2b/m)l/R)\|
+       =O_\eta(|l|\sqrt\epsilon/m).
+\]
+For negative shifts the error acts on the vector after the adjoint
+step, so this uses the same estimate on $V_l$.
+With $d_l^2=(b+l+1)(m-b-l)/(b(m-b))$, expansion gives
+\[
+ \|P_i V_l-d_l V_{l+1}\sqrt{B_0}\|\lesssim_\eta
+ \frac{1+L\sqrt\epsilon}m+\frac{L^2}{m^2}=:E .
+\]
+In fact $d_l^2 B_0$ differs from $B_0+(1-2b/m)(l+1)/R$
+on the domain by $O_\eta((1+L\epsilon)/m+L^2/m^2)$.
+For $l\ge0$ compare before the polar step using $B_l+C'_l/R$,
+and for $l<0$ compare after that step using $B_{l+1}$.
+The square-root comparison costs a bounded factor since
+$d_l^2 B_0\ge I/2$ on the central domain.
+
+For a lattice point $u=(u_1,u_2)$ put
+$l=(u_1,u_2,-u_1-u_2)$. Expand the $X_i$ into spectral components
+with arguments $z_i$ for $\tfrac12\log B_i$.
+Define $T_u(f)$ to be the left side in the lemma, inserting in
+the sum over spectral components the multiplier
+$f(v)$, $v=(z_1-z_3,z_2-z_3)$. By \eqref{eq:odd-crude},
+$|T_u(f)|\lesssim_\eta\|f\|_{\mathcal A}$, where the norm is the
+infimum of the total variations of measures representing $f$ on
+the spectral arguments as a Fourier transform. Indeed an exponential
+acts by separate unitaries in the three slots. For $i=1,2$ the
+one-step estimate gives
+\begin{equation}\label{eq:odd-difference}
+ |T_{u+e_i}(f)-T_u(e^{-v_i} f)|
+       \lesssim_\eta E\|f\|_{\mathcal A}.
+\end{equation}
+To see this, start with the third shift lowered by one and insert
+$L_w$ in slot $i$ or slot three. It has even degree. Use
+$B_i^{-1/2}$ on the central input in slot $i$. The ratio of the
+new to old square roots of $Y$ is
+\[
+ \sqrt{\frac{(r_3+l_3)(m-r_3-l_3+1)}
+ {(r_i+l_i+1)(m-r_i-l_i)}} .
+\]
+This cancels the ratio of the two scalar factors from the one-step
+estimate. The surviving spectral ratio is $e^{z_3-z_i}$.
+Apply this argument to each separated exponential and integrate.
+
+On the spectral interval split $e^{-v_i}-1=f_+(v_i)+f_-(v_i)$
+at zero, using the positive and negative half-lines respectively.
+For integers $k\ge0$,
+\[
+ \|e^{-kv_i}f_+\|_{\mathcal A}
+       +\|e^{kv_i}f_-\|_{\mathcal A}\lesssim (k+1)^{-1}.
+\]
+For a proof, multiply the half-line functions by a fixed smooth
+cutoff on $[-2,2]$ equal to one on $[-1,1]$. Their $L^2$ norms
+are $O((k+1)^{-3/2})$ and their first derivatives have $L^2$
+norms $O((k+1)^{-1/2})$, since both vanish at zero.
+Cauchy--Schwarz in Fourier space with weight
+$1+\xi^2/(k+1)^2$ gives the bound. The same measures can be used
+on the coordinate axes in two dimensions.
+
+Iterate \eqref{eq:odd-difference} for $f_+$ toward $u-Le_i$
+and for $f_-$ toward $u+Le_i$. At the latter steps use
+$e^{(k+1)v_i}f_-$ in the recurrence. Each terminal term is
+$O_\eta(1/L)$, and all intermediate errors sum to
+$O_\eta(E\log(2L))$. Thus
+\[
+ |T_{u+e_i}(1)-T_u(1)|\lesssim_\eta L^{-1}+E\log(2L).
+\]
+All arguments stay in the larger window for $\max_i|l_i|\le 9S$
+and sufficiently large $m$. Summing at most $8S$ differences,
+the total error is $O_{\eta,\delta}(m^{-\nu})$ since
+$S/L=O(m^{-2\nu})$ and $SE\log(2L)=O(m^{-2\nu}\log m)$.
+The central projections have negligible cost, proving the lemma.
+\end{proof}
+
+\subsection{Binomial weights and return to the original degrees}
+
+Take fractions $b_1,b_2,b_3$ with sum one,
+$|mb_i-r_i|\le S$. For each slot define
+\[
+ g_i(l)^2=\binom m{r_i+l}b_i^{r_i+l}(1-b_i)^{m-r_i-l},
+ \qquad Z_i=\sum_{|l|\le 4S}g_i(l)V_{i,l}X_i,
+\]
+taking positive square roots. Each norm is at most one. Choose
+the phases of the original maximizers for positive volume.
+At these fractions we claim that
+\begin{equation}\label{eq:odd-transport}
+ {\cal W}_{b}(Z_1,Z_2,Z_3)=K_b \rho+O_{\eta,\delta}(m^{-\nu}),
+ \qquad K_b=\frac{v(b_1)v(b_2)}
+                      {\prod_i\sqrt{1-b_i}} .
+\end{equation}
+Indeed, for $h_i=r_i+l_i$ with sum $m$, direct cancellation gives
+\[
+ \sqrt{Y(h_1,h_2,h_3)}
+ \prod_i\frac{g_i(l_i)v(b_i)^{2h_i+\epsilon_i}}{(1-b_i)^{(m+1)/2}}
+ =K_b\frac{m!}{\prod_i h_i!}\prod_i b_i^{h_i}.
+\]
+All other triples make zero contribution to the volume.
+The mass omitted from this multinomial distribution is at most
+$6\exp(-18S^2/m)$ by the binomial tail bound on each coordinate.
+Use Lemma~\ref{lem:odd-shift} term by term to obtain
+\eqref{eq:odd-transport}. In particular for arbitrary interior
+proportions $A=r/m,B=s/m,C=t/m$, taking these as the fractions
+and applying the parity-independent bound $|{\cal W}_b|\le1$ gives
+\begin{equation}\label{eq:odd-interior}
+ \frac{F}{Y(r,s,t)}
+ \le (A+B)\sqrt{\frac{(1-A)(1-B)}{AB}}+
+                  O_{\eta,\delta}(m^{-\nu}).
+\end{equation}
+The leading factor is the square root of the one from simply
+appending the two new orbitals in \eqref{eq:odd-crude}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-odd}]
+Now take $b_1=b_2=a$ and $b_3=c$. Here $K_b=K$.
+Since $\rho\ge1$, Lemma~\ref{lem:odd-cross} and
+\eqref{eq:odd-transport} imply $\|Z_i\|=1-O_{j,\delta}(m^{-\nu})$
+for each $i$. Apply \eqref{eq:forced-singletons} to the normalized
+vectors and absorb the normalization into $o(1)$.
+
+In their common frame put $Q_{i,h}=e_iF_h$ for $i=1,2$ and
+$Q_{3,h}=F_h$. Write $v_0=m^{-1/2}\sum_{k=1}^m f_k$.
+Orthogonality of distinct layers gives
+\[
+ \sum_{|l|\le4S}g_i(l)^2
+ \left(1-|\langle V_{i,l}X_i,Q_{i,r_i+l}\rangle|^2\right)=o(1).
+\]
+Indeed the sum of the lost squared norms is bounded by
+$1-\|Z_i\|^2$ and the perpendicular components cost $o(1)$.
+Choose a layer for each slot with overlap modulus tending to one.
+
+These layers can be farther than $\sqrt m$ from the starting
+degrees. We need a rate for the direction of $w$, even though
+the approximate Gaussian models were obtained without a rate.
+Fix any one of the chosen layers. Suppress the slot index, set
+$h=r_i+l$, $\psi=V_{i,l}X_i$ and $Q_h=Q_{i,h}$. The polar identity
+and the central spectral truncation give
+\[
+ \|(B_i-1)\psi\|\le 2\epsilon+|l|/R_i=O_\eta(\epsilon).
+\]
+Decompose $w=\lambda v_0+z$ with $z\perp v_0$. For
+$|h-r_i|\le4S+2$ one has
+\[
+ \iota_{v_0}Q_h=\sqrt{h(m-h+1)/m}\ Q_{h-1},
+ \qquad L_{v_0}Q_h=\sqrt{(h+1)(m-h)/m}\ Q_{h+1}.
+\]
+For the orthogonal direction $z$ both norms are $O(\|z\|)$.
+On the regular planes this is the complementary two-particle
+eigenvalue of a flat power in the proof of Corollary~\ref{mixed}.
+Terms involving either exceptional orbital remove at most one
+ordinary orbital and are bounded by the one-particle contraction
+bound. The creation estimate follows from the pair commutator.
+By the affine estimates the normalized operators are bounded.
+Consequently
+\[
+ \big\|(B_i-|\lambda|^2h(m-h+1)/(mR_i))Q_h\big\|
+            =O_\eta(m^{-1/2}).
+\]
+Evaluate $\langle\psi,B_i Q_h\rangle$ in both ways. The overlap
+modulus is at least $1/2$ for large $m$ and the ratio
+$h(m-h+1)/(mR_i)=1+O_\eta(S/m)$. Thus
+$1-|\lambda|^2=O_\eta(\epsilon)$ and $\|z\|=O_\eta(\sqrt\epsilon)$.
+
+In every slot and throughout the indicated range,
+\[
+ \|P_iQ_h-\beta_h Q_{h+1}\|
+ +\|P_i^*Q_{h+1}-\overline{\beta_h}Q_h\|
+      =O_\eta(\sqrt{\epsilon/m}),
+ \qquad \beta_h=\lambda\sqrt{\frac{(h+1)(m-h)}{mR_i}} .
+\]
+The same bound holds for the polar maps with $\beta_h$ replaced
+by its phase. Indeed the squared operators act up to this error
+with scalar $|\beta_h|^2$, and $|\beta_h|$ is bounded below.
+Apply $|\sqrt x-|\beta_h||\le |x-|\beta_h|^2|/|\beta_h|$ and the
+polar identities for $P_i$ and $P_i^*$. Applying the adjoints
+of the chosen shifts to the model vectors now costs at most
+$O_\eta(S\sqrt{\epsilon/m})=o(1)$ by telescoping. Hence
+$|\langle X_i,Q_{i,r_i}\rangle|=1-o(1)$ for every slot.
+The original three inputs have the same limiting overlaps.
+
+By Theorem~\ref{thm:normalgap}, every critical triple of normalized
+value at least one outside the indicated orbit has product of
+overlap moduli bounded away from one, uniformly at these
+proportions. The maximizing triple is therefore on the orbit.
+The paired example gives the value and proves the converse.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-states}
+With the degrees of Theorem~\ref{thm:two-odd} in any order as
+$K,N-K,M-N$, every maximizing state for odd $K$ is pure.
+For even $K$ the maximizing states are exactly the density
+matrices supported on
+\[
+ \{u F_{t+h}:u\in E\},
+\]
+where $N-K=2h+1$, $E$ is an arbitrary two-plane, and the flat
+powers use a single frame on $E^\perp$.
+\end{corollary}
+\begin{proof}
+Fix a maximizing $K$-particle eigenvector $f$.
+As in Corollary~\ref{mixed}, all support vectors maximize for
+this same $f$. The occupied singleton of $f$, when present, and
+its vacant space are determined by its one-body density.
+Its paired component determines the common pair line by the
+simple top eigenvalue of its two-body density.
+For odd $K$ the remaining exceptional orbital is uniquely specified
+up to phase, leaving a single state line. For even $K$ the vacant
+two-plane of $f$ is $E$ and any unit orbital there can be used in
+the second slot. All vectors in the displayed space give the
+maximum for the same $f$ by Theorem~\ref{thm:two-odd}.
+\end{proof}
+
 \section*{Acknowledgment}
-I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs. I also thank Astra for studying the subsequent work of Zhao and Yu, deriving and checking the normalized operator estimate and the alternative cubic argument, and incorporating both proofs and the equality cases into this version.
+I asked Astra, an AI assistant from OpenAI, to take the later results reported for B26 as starting points for an attack on Yang's full conjecture. In particular, I wanted to know how much of the remaining finite problem could be settled by combining these results. This led to the comparisons of odd cuts and to the unrestricted fifth-cut problem highlighted in B26. The same aim led us to study the regime in which all three degrees grow together. I thank Astra for selecting the original problem, developing and checking the arguments for the exact cuts and the proportional regime, and preparing the manuscript, Lean files, certificates and verification programs. I also thank Astra for studying the subsequent work of Zhao and Yu, deriving and checking the normalized operator estimate and the alternative cubic argument, and incorporating both proofs and the equality cases into version 7.0. I thank Astra also for deriving and checking the crossed rotation estimate, the two-sided transport argument and the classification for the new odd families, and for preparing this revision.
 
 \begingroup\fontsize{11bp}{15bp}\selectfont
 \begin{thebibliography}{10}

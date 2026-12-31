@@ -1,21 +1,21 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the preferred citation."
-title: "Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios"
+title: "Yang's eigenvalue conjecture for even cuts and families of odd cuts"
 authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "7.0"
+version: "8.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/GhoulRabbit/yang-pairing-fixed-order"
 url: "https://ghoulrabbit.github.io/yang-pairing-fixed-order/"
 preferred-citation:
   type: report
-  title: "Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios"
+  title: "Yang's eigenvalue conjecture for even cuts and families of odd cuts"
   authors:
     - family-names: Nie
       given-names: Zirun
   year: 2026
   month: 12
-  version: "7.0"
-  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0"
+  version: "8.0"
+  url: "https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v8.0"

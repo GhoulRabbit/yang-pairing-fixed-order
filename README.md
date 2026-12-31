@@ -1,10 +1,10 @@
-# Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios
+# Yang's eigenvalue conjecture for even cuts and families of odd cuts
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 7.0, 31 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 8.0, 31 December 2026
 
-[Paper](https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Version 7.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0) · [Version 6.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0) · [Version 5.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0) · [Version 4.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0) · [Version 3.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0) · [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) · [Lean 4.37.1](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/lean-v4.37.1)
+[Paper](https://ghoulrabbit.github.io/yang-pairing-fixed-order/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/yang-pairing-fixed-order/) · [Version 8.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v8.0) · [Version 7.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0) · [Version 6.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v6.0) · [Version 5.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v5.0) · [Version 4.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v4.0) · [Version 3.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v3.0) · [Version 2.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) · [Lean 4.37.1](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/lean-v4.37.1)
 
-For every nontrivial even cut, Yang’s formula holds once the even particle and hole counts are sufficiently large. The full set of maximizers consists of pure pairing states. We remove the growth restriction in the argument of Zhao and Yu by controlling normalized mixed creation and annihilation operators.
+We prove Yang’s formula at every nontrivial even cut for sufficiently large even particle and hole counts. For odd cuts we obtain the exact maximum and all maximizers near infinitely many proportions, including equal thirds. The ranges extend beyond the square-root scale.
 
 ## Problem and results
 
@@ -12,15 +12,17 @@ What is the largest eigenvalue of a fermionic K-particle reduced density matrix 
 
 Sort K/2, (N−K)/2 and (M−N)/2 as positive integers r ≤ s ≤ t. If s is sufficiently large, the maximum equals (r+s)!(s+t)!(t+r)! divided by r!s!t!(r+s+t)!. All maximizing states are pure flat pairing states in a unitary frame.
 
+At the odd cut K = 2r + 1 with N = 4r + 2 particles and M = 6r + 2 orbitals, the exact maximum for large r is (2r)!³ divided by r!³(3r)!. Every maximizing state is pure, with two occupied orbitals and a flat pairing state on their complement.
+
+For degrees 2r + 1, 2s + 1, 2t in any order, write m = r + s + t. Fix an integer j ≥ 3, put c = tan²(π/(2j)), a = (1−c)/2, and fix 0 &lt; δ &lt; 1/4800. Theorem 38.1 gives the paired value for large m whenever |r−am| + |s−am| + |t−cm| ≤ m^(1/2+δ). Corollary 38.4 classifies the states.
+
 Zhao and Yu proved the result for large r and s ≤ C r². Theorem 37.1 uses their concentration, transfer and rigidity arguments with a bound independent of s. A second argument reaches the cubic range and joins Theorem 1.1.
 
-For even particle and orbital counts the fifth cut is sharp at every size, and the seventh and eighth cuts are sharp for sufficiently many orbitals. In every parity, when each degree is at least ηM the loss over the paired value is at most Oη(M^(49/200)).
+For even particle and orbital counts the fifth cut is sharp at every size, and the seventh and eighth cuts are sharp for sufficiently many orbitals. The general odd problem remains open.
 
-The general finite conjecture remains open. For the all-even case only finitely many pairs of the smaller half-degrees remain, with the largest half-degree unbounded.
+## 杨振宁最大特征值猜想的偶数切分与无穷多族奇数切分
 
-## 无次数比例限制的费米子偶数切分与杨振宁最大特征值猜想
-
-三个正偶数 K、N−K、M−N 分别为切分阶数、剩余粒子数和空穴数。只要中位数充分大，猜想值就精确成立，且极值态全为纯配对态。本文沿用 Zhao 与 Yu 的集中、次数转移和刚性论证，去掉中间次数至多二次增长的条件。另一条证明把二次范围扩展至三次，再与本文原有显式界接合。
+切分阶数、剩余粒子数和空穴数全为正偶数时，只要中位数充分大，杨氏配对公式就精确成立。第八版处理其中两项为奇数的情形。在三等分及另外无穷多组比例附近，证明了精确最大值和全部取等者。范围超过平方根尺度。一般内部比例给出显式常数上界。
 
 ## Problem sources and related work
 
@@ -128,30 +130,30 @@ The general finite conjecture remains open. For the all-even case only finitely 
 - [verify_third_odd.py](verify_third_odd.py)
 - [verify_uniform7.py](verify_uniform7.py)
 - [Git attributes](repository-attributes.txt)
-- [Repository .gitattributes](https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v7.0/.gitattributes)
+- [Repository .gitattributes](https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/v8.0/.gitattributes)
 
 ## Verification
 
-The Lean files cover 28 supporting statements from earlier versions. The uniform even-cut theorem, its equality cases and the alternative cubic argument in Section 37 are proved analytically.
+Lean covers 28 supporting statements from earlier versions. The even theorem in Section 37 and the weighted inequality, transport and equality cases in Section 38 are analytic.
 
 ## Search terms
 
-- Yang conjecture largest eigenvalue fermionic reduced density matrices even cuts
-- fermion pairing all even orders equality cases growing degrees
-- 杨振宁猜想 费米子 约化密度矩阵 最大特征值 偶数阶
+- Yang conjecture fermionic reduced density matrix largest eigenvalue odd cut equal thirds
+- fermion pairing even order growing degrees maximum equality cases
+- 杨振宁猜想 费米子 约化密度矩阵 最大特征值 奇数阶
 
 ## Citation
 
-Zirun Nie. Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios. Preprint, version 7.0, 31 December 2026. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0
+Zirun Nie. Yang's eigenvalue conjecture for even cuts and families of odd cuts. Preprint, version 8.0, 31 December 2026. https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v8.0
 
 [Citation file](CITATION.cff) · [File checksums](SHA256SUMS)
 
 ```bibtex
 @misc{Nie2026YangPairingFixedOrder,
   author = {Nie, Zirun},
-  title = {{Yang's eigenvalue conjecture for even cuts with unrestricted degree ratios}},
+  title = {{Yang's eigenvalue conjecture for even cuts and families of odd cuts}},
   year = {2026},
-  note = {Preprint, version 7.0},
-  url = {https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v7.0}
+  note = {Preprint, version 8.0},
+  url = {https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v8.0}
 }
 ```
